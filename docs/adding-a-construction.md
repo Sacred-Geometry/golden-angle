@@ -9,7 +9,9 @@ error yourself.
 
 - Unit grid, vertex **O = (0, 0)**. `O` always exists; you don't define it.
 - The angle is measured **clockwise from the upward ray** (+y) to the result ray **OQ**.
-- The golden angle is G = 360° / φ² = 137.50776405…°.
+- The golden angle is G = 360° × φ² = 360° / Φ² = 137.50776405…°, where Φ = 1.618… and
+  φ = 0.618… (capital Φ for the golden ratio, small φ for its reciprocal, everywhere on the site).
+- Credit the site's author as **Giacomo Aureo**.
 
 ## Quick start
 
@@ -118,6 +120,15 @@ Segments and rays can also be used in `on` (they act as full lines there).
 | `{len:T,S}` | Distance T–S |
 | `{angle:U,O,P}` | Clockwise angle from OU to OP |
 | `{result}` / `{error}` | Final angle / error |
+
+## "Exact with other tools" walkthroughs
+
+These use curves that compass and straightedge can't draw (a spiral, the quadratrix, a rolled
+circle), so they aren't in `data/constructions.json`. Their captions live in
+[`data/exact-methods.json`](../data/exact-methods.json) (`id`, `name`, `summary`, `steps[].text`,
+optional `note`) and can be edited freely. Each id has a matching drawing in
+`js/exact-drawings.js` with the same number of steps; `node tools/validate.mjs` checks that they
+line up. Adding a new tool therefore needs a drawing there as well as a JSON entry.
 
 ## When the page says a construction "could not be drawn"
 

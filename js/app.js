@@ -5,6 +5,8 @@ import { buildConstruction, GOLDEN_ANGLE, fmtSci, fmtDistance, minus } from './g
 import { Figure } from './figure.js';
 import { Ladder } from './ladder.js';
 import { initPhyllotaxis } from './phyllotaxis.js';
+import { initCalipers, drawGoldenCircle } from './calipers.js';
+import { initExact } from './exact.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -19,6 +21,18 @@ const figure = new Figure($('#figure'), { readout: $('#readout') });
 const ladder = new Ladder($('#ladder'), $('#ladder-tip'), { onSelect: (id) => { select(id); $('#explorer').scrollIntoView({ behavior: 'smooth' }); } });
 
 initPhyllotaxis($('#phyllotaxis'), $('#alpha'), $('#alpha-readout'), $('#alpha-reset'));
+initCalipers($('#calipers'), $('#calipers-open'), $('#calipers-readout'));
+drawGoldenCircle($('#golden-circle'));
+initExact($('#exact-tools'));
+
+// Links that leave the page open in a new tab, including any added later from data.
+function openExternalLinksInNewTab(root = document) {
+  root.querySelectorAll('a[href]').forEach((a) => {
+    if (a.origin !== location.origin) { a.target = '_blank'; a.rel = 'noopener'; }
+  });
+}
+openExternalLinksInNewTab();
+new MutationObserver(() => openExternalLinksInNewTab()).observe(document.body, { childList: true, subtree: true });
 $('#g-value').textContent = `${GOLDEN_ANGLE.toFixed(8)}…°`;
 
 $('#zoom-in').addEventListener('click', () => figure.zoom(1.5));
@@ -109,7 +123,7 @@ const arcsec = (v) => `${minus((v >= 0 ? '+' : '') + (Math.abs(v) < 0.01 ? v.toP
 
 function tier(err) {
   const e = Math.abs(err);
-  if (e < 0.01) return ['fine', 'Finer than a pencil can show'];
+  if (e < 0.01) return ['fine', 'Finer than most pencil drawings can show'];
   if (e < 0.05) return ['edge', 'At the limit of a careful paper drawing'];
   return ['coarse', 'Visible in a careful drawing'];
 }
@@ -200,7 +214,7 @@ function goStep(i) {
 
 document.addEventListener('keydown', (e) => {
   if (state.step === null || !state.current) return;
-  if (e.target.closest('input, textarea, select')) return;
+  if (e.target.closest('input, textarea, select, #exact-tools')) return;
   if (e.key === 'ArrowRight') { e.preventDefault(); goStep(state.step + 1); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); goStep(state.step - 1); }
   if (e.key === 'Escape') { state.step = null; showOverview(false); }

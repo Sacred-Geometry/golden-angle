@@ -6,6 +6,7 @@
   <title>The Golden Angle · constructions and precision</title>
   <meta name="description" content="Compass-and-straightedge constructions of the golden angle, 137.50776°, ranked by precision, with step-by-step drawings.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Ccircle r='8' fill='none' stroke='%23a8741a' stroke-width='1.6'/%3E%3Cpath d='M0 0V-8M0 0L5.4 5.9' stroke='%23a8741a' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+  <meta name="author" content="Giacomo Aureo">
   <link rel="stylesheet" href="css/style.css">
   <script type="module" src="js/app.js"></script>
 </head>
@@ -15,9 +16,10 @@
   <header class="site-header">
     <a class="brand" href="#top">Sacred Geometry <span>· Golden Angle</span></a>
     <nav aria-label="Sections">
+      <a href="#phi">Φ and φ</a>
       <a href="#explorer">Constructions</a>
       <a href="#precision">Precision</a>
-      <a href="#exact">Why not exact</a>
+      <a href="#exact">Exact?</a>
       <a href="#contribute">Add yours</a>
     </nav>
   </header>
@@ -25,11 +27,11 @@
   <main id="top">
     <section class="hero">
       <div class="hero-text">
-        <p class="eyebrow keep-case">G = 360° / φ²</p>
+        <p class="eyebrow keep-case">G = 360° × φ² = 360° / Φ²</p>
         <h1>The Golden Angle</h1>
         <p class="g-value num" id="g-value">137.50776405…°</p>
-        <p class="lede">Split a circle into two arcs whose lengths are in the golden ratio, φ = 1.618…. The smaller arc spans the golden angle. Sunflower seeds, pinecone scales and many leaf arrangements turn by about this angle from one to the next, which packs them evenly with no spokes or gaps.</p>
-        <p>No compass-and-straightedge construction can hit G exactly. This page collects constructions that come very close, measures each one, and walks through how to draw it.</p>
+        <p class="lede">Split a circle into two arcs whose lengths are in the golden ratio, Φ = 1.618…. The smaller arc spans the golden angle. Many plants set each new seed, scale or leaf close to this angle from the last. Because the golden ratio is so hard to approximate with simple fractions, the pieces seldom line up: gaps stay small and spread evenly, and leaves shade the ones below them less, which is thought to help each one catch light.</p>
+        <p>A published paper argues that no compass-and-straightedge construction can hit G exactly (more on that <a href="#exact">below</a>). This page collects constructions that come very close, measures each one, and walks through how to draw it.</p>
         <a class="primary" href="#explorer">Explore the constructions <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="hero-figure">
@@ -39,9 +41,44 @@
           <input type="range" id="alpha">
           <span class="alpha-row"><span id="alpha-readout" aria-live="polite"></span>
           <button type="button" class="link" id="alpha-reset">Reset to G</button></span>
-          <span class="muted small">Move the slider off G and the seeds line up into spokes.</span>
+          <span class="muted small">Move the slider away from G and the seeds start lining up into spokes, with wider gaps between them.</span>
         </figcaption>
       </figure>
+    </section>
+
+    <section id="phi" class="phi" aria-labelledby="phi-title">
+      <div class="section-head">
+        <h2 id="phi-title">Φ and φ: two golden numbers</h2>
+        <p>This page writes the golden ratio two ways. Capital <strong>Φ</strong> is the larger number, about 1.618; small <strong>φ</strong> is its reciprocal, about 0.618. Golden-ratio calipers show both: wherever you open them, the middle tip splits the span into a longer part <span class="key-a">a</span> and a shorter part <span class="key-b">b</span> in the same proportion.</p>
+      </div>
+      <div class="phi-grid">
+        <figure class="phi-card calipers-card">
+          <svg id="calipers" class="calipers" role="img" aria-label="Golden-ratio calipers"></svg>
+          <figcaption>
+            <label for="calipers-open">Open the calipers</label>
+            <input type="range" id="calipers-open">
+            <span id="calipers-readout" class="num small" aria-live="polite"></span>
+          </figcaption>
+        </figure>
+        <dl class="phi-defs">
+          <div>
+            <dt><span class="sym">Φ</span> capital phi</dt>
+            <dd><span class="num">(1 + √5) / 2 = 1.6180339887…</span><br>The golden ratio: longer part to shorter, <span class="key-a">a</span> / <span class="key-b">b</span>, and also the whole to the longer part, (<span class="key-a">a</span> + <span class="key-b">b</span>) / <span class="key-a">a</span>.</dd>
+          </div>
+          <div>
+            <dt><span class="sym">φ</span> small phi</dt>
+            <dd><span class="num">(√5 − 1) / 2 = 0.6180339887…</span><br>Shorter part to longer, <span class="key-b">b</span> / <span class="key-a">a</span>. It equals 1 / Φ and also Φ − 1: the two share every decimal after the point.</dd>
+          </div>
+          <div>
+            <dt><span class="sym">φ²</span> small phi squared</dt>
+            <dd><span class="num">1 − φ = 0.3819660112…</span><br>The shorter part's share of the whole, <span class="key-b">b</span> / (<span class="key-a">a</span> + <span class="key-b">b</span>).</dd>
+          </div>
+        </dl>
+        <figure class="phi-card circle-card">
+          <svg id="golden-circle" class="golden-circle" role="img" aria-label="A circle split into a longer arc a and a shorter arc b; arc b spans the golden angle G."></svg>
+          <figcaption>Wrap the span <span class="key-a">a</span> + <span class="key-b">b</span> around a circle. The shorter arc <span class="key-b">b</span> takes φ² of the full turn, so it spans <strong>G = 360° × φ² = 360° / Φ² = 137.50776…°</strong>.</figcaption>
+        </figure>
+      </div>
     </section>
 
     <section id="explorer" class="explorer" aria-labelledby="explorer-title">
@@ -74,7 +111,7 @@
     <section id="precision" class="precision" aria-labelledby="precision-title">
       <div class="section-head">
         <h2 id="precision-title">How close each one gets</h2>
-        <p>Angle error on a log scale: each step left is ten times closer. A careful drawing on paper holds about 0.01° to 0.05°, so everything left of the shaded band is already finer than a pencil can show. The differences beyond that matter only in CAD or GeoGebra.</p>
+        <p>Angle error on a log scale: each step left is ten times closer. A careful drawing on paper typically holds about 0.01° to 0.05°, so anything left of the shaded band is finer than most pencil drawings can show. Differences that small mostly matter in CAD or GeoGebra.</p>
       </div>
       <div class="ladder-wrap">
         <div id="ladder" class="ladder"></div>
@@ -93,29 +130,22 @@
 
     <section id="exact" class="exact" aria-labelledby="exact-title">
       <div class="section-head">
-        <h2 id="exact-title">Why no construction is exact</h2>
+        <h2 id="exact-title">Can a construction be exact?</h2>
       </div>
       <div class="prose">
-        <p>Every angle θ you can draw with compass and straightedge has a cosine built from whole numbers using +, −, ×, ÷ and square roots, so e<sup>iθ</sup> is an algebraic number. For the golden angle, e<sup>iG</sup> = (−1)<sup>3 − √5</sup>. The exponent 3 − √5 is irrational and algebraic, so by the Gelfond–Schneider theorem e<sup>iG</sup> is transcendental, and G is out of reach.</p>
-        <p>Pedro J. Freitas proves this in <a href="https://arxiv.org/abs/2101.10818">“The Golden Angle is not Constructible”</a> (2021), which also discusses the Portuguese artist Almada Negreiros’s pentagram-based approximation of about 137.40°, an error of 0.08%.</p>
-        <p>Origami and marked-ruler (neusis) constructions don’t help: they solve cubic and quartic equations, so they still reach only algebraic angles.</p>
+        <p>A published paper says no. In <a href="https://arxiv.org/abs/2101.10818" target="_blank" rel="noopener">“The Golden Angle is not Constructible”</a> (2021, posted on arXiv), Pedro J. Freitas argues as follows. Every angle θ that compass and straightedge can draw has a cosine built from whole numbers using +, −, ×, ÷ and square roots, so e<sup>iθ</sup> is an algebraic number. For the golden angle, e<sup>iG</sup> = (−1)<sup>3 − √5</sup>. The exponent 3 − √5 is irrational and algebraic, so by the Gelfond–Schneider theorem e<sup>iG</sup> is transcendental, and G could not be drawn exactly. The paper also discusses the Portuguese artist Almada Negreiros’s pentagram-based approximation of about 137.40°, an error of 0.08%.</p>
+        <p class="aside">We report this as the paper’s claim and have not yet checked it independently. Whether combining two or more constructions, for example by intersecting or triangulating them, could reach G is a question we plan to come back to.</p>
+        <p>By the same reasoning, the paper’s argument would also cover origami and marked-ruler (neusis) constructions, which solve cubic and quartic equations and so reach only algebraic values.</p>
       </div>
 
       <h3 class="subhead">Exact with other tools</h3>
-      <p class="prose">The ratio G / 360° = 2 − φ = 0.381966… is itself a constructible length ratio, so any tool that turns a length ratio into an angle ratio gives G exactly.</p>
-      <div class="cards">
-        <article class="card">
-          <h4>Archimedean spiral</h4>
-          <p>Draw one full turn of r = aθ from O; it ends at radius R. Divide R in the golden ratio and keep the smaller part, R(2 − φ). The circle of that radius about O meets the spiral exactly G from the start ray.</p>
-        </article>
-        <article class="card">
-          <h4>Quadratrix of Hippias</h4>
-          <p>It divides a right angle in any length ratio. Write G = 90° + 90° × (7 − 4φ), where 7 − 4φ = 0.527864… is constructible. Mark that fraction of the quadratrix’s height for the 47.5078° part, then add the right angle.</p>
-        </article>
-        <article class="card">
-          <h4>Rolling the circle</h4>
-          <p>Roll the circle once along a line to get its circumference L, cut off L(2 − φ) by the golden section, and wrap that length back onto the circle. Exact in principle; only as good as the rolling.</p>
-        </article>
+      <p class="prose">The ratio G / 360° = φ² = 0.381966… is itself a compass-and-straightedge length ratio. So any tool that turns a length ratio into an angle ratio gives G exactly, in principle. Step through three of them:</p>
+      <div id="exact-tools" class="exact-tools">
+        <div class="exact-tabs" role="group" aria-label="Choose a tool"></div>
+        <div class="exact-grid">
+          <div class="stage"><svg class="exact-figure figure-static" role="img" aria-label="Exact method drawing"></svg></div>
+          <aside class="panel exact-panel" aria-live="polite"><p class="muted">Loading…</p></aside>
+        </div>
       </div>
     </section>
 
@@ -125,15 +155,15 @@
         <p>Found one that is closer, simpler or more beautiful? Each construction on this page is one entry in <code>data/constructions.json</code>: a caption for each step, plus the points, circles and lines it draws. The page measures the angle itself, so a new entry takes its place in the ranking automatically.</p>
       </div>
       <p class="actions">
-        <a class="primary" href="https://github.com/Sacred-Geometry/golden-angle/blob/main/docs/adding-a-construction.md">How to add one</a>
-        <a class="secondary" href="https://github.com/Sacred-Geometry/golden-angle/issues/new">Suggest one on GitHub</a>
+        <a class="primary" href="https://github.com/Sacred-Geometry/golden-angle/blob/main/docs/adding-a-construction.md" target="_blank" rel="noopener">How to add one</a>
+        <a class="secondary" href="https://github.com/Sacred-Geometry/golden-angle/issues/new" target="_blank" rel="noopener">Suggest one on GitHub</a>
       </p>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Part of <a href="https://github.com/Sacred-Geometry">Sacred Geometry</a>. Source on <a href="https://github.com/Sacred-Geometry/golden-angle">GitHub</a>.</p>
-    <p class="muted small">Constructions A, B, C and E came from a computer search in this project; no earlier published source was found for A, B or C. Errors are computed in double precision from each construction’s geometry.</p>
+    <p>By Giacomo Aureo. Part of <a href="https://github.com/Sacred-Geometry" target="_blank" rel="noopener">Sacred Geometry</a>. Source on <a href="https://github.com/Sacred-Geometry/golden-angle" target="_blank" rel="noopener">GitHub</a>.</p>
+    <p class="muted small">Notation: Φ = 1.618…, φ = 0.618…. Constructions A, B, C and E came from a computer search in this project; no earlier published source was found for A, B or C. Errors are computed in double precision from each construction’s geometry.</p>
   </footer>
 </body>
 </html>

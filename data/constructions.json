@@ -9,7 +9,7 @@
       "summary": "Builds half of the golden angle on a circle of radius 19, then doubles it with one compass step. It is the most precise compass-and-straightedge construction found in this project.",
       "grid": 20,
       "tools": "3 circles, 1 line",
-      "credit": "Found by a computer search in this project (December 2026). No earlier published source was found.",
+      "credit": "Found by a computer search in Giacomo Aureo’s Sacred Geometry project (December 2026). No earlier published source was found.",
       "notes": [
         "Why step 3 works: the arc about T has radius √173, and the line x = 1 is 1 unit from T's vertical, so the half-chord is √(173 − 1) = √172. The crossing is at height 20 − √172.",
         "Step 4 then gives cos(UOP) = (20 − √172)/19, so angle UOP is G/2 to within about 1.3 × 10⁻⁷°. Copying the chord UP once more doubles it."
@@ -72,7 +72,7 @@
       "summary": "Two circles, each opened from its centre to a grid point, cross almost exactly on the golden ray. Every compass setting goes from one grid point to another, so nothing has to be measured.",
       "grid": 15,
       "tools": "2 circles",
-      "credit": "Found by a computer search in this project (December 2026).",
+      "credit": "Found by a computer search in Giacomo Aureo’s Sacred Geometry project (December 2026).",
       "notes": [
         "Both radii come straight from the grid: (6, 4) is √52 from O, and (8, −5) is √205 from (5, 9)."
       ],
@@ -118,7 +118,7 @@
       "summary": "Matches the precision of the (131, −143) lattice point on a grid eleven times smaller, using one circle, one compass swing and one line.",
       "grid": 13,
       "tools": "2 circles, 1 line",
-      "credit": "Found by a computer search in this project (December 2026). No earlier published source was found.",
+      "credit": "Found by a computer search in Giacomo Aureo’s Sacred Geometry project (December 2026). No earlier published source was found.",
       "notes": [
         "Q lies on Γ (radius 13) at height √2 − 11, so the cosine of the angle from the upward ray is (√2 − 11)/13."
       ],
@@ -176,10 +176,10 @@
       "summary": "One straight line from the origin to a grid point. Simple to state, but it needs a grid 143 units deep.",
       "grid": 143,
       "tools": "2 lines",
-      "credit": "Found with Gemini AI.",
+      "credit": "Found by Giacomo Aureo with Gemini AI.",
       "notes": [
         "131/143 is a continued-fraction convergent of tan(180° − G) = 0.91608191550… = [0; 1, 10, 1, 10, 1, 23, 1, 1, 8, …]. The large partial quotient 23 is why it is unusually good for its size.",
-        "The next better lattice points are (3133, −3420) and (3264, −3563); nothing in between beats 131/143."
+        "The next better lattice points are (3133, −3420) and (3264, −3563); the search found nothing in between that beats 131/143."
       ],
       "expected": { "angle": 137.507702 },
       "result": { "vertex": "O", "from": "R", "to": "Q" },
@@ -218,7 +218,7 @@
       "summary": "The simplest high-precision construction found: a single circle through a grid point, cut by a grid line.",
       "grid": 6,
       "tools": "1 circle",
-      "credit": "Found by a computer search in this project (December 2026). No earlier published source was found.",
+      "credit": "Found by a computer search in Giacomo Aureo’s Sacred Geometry project (December 2026). No earlier published source was found.",
       "notes": [
         "The circle meets y = −1 where (x + 5)² + 1 = 36, so x = √35 − 5 = 0.91608…, which is tan(180° − G) to six digits.",
         "Q lies close to O, so drawing errors are magnified. For a physical drawing, scale everything by 10: C = (−50, 0), radius 60, line y = −10."
@@ -260,10 +260,10 @@
       "label": "D",
       "name": "Two circles, radii 4 and 2",
       "formula": "r = 4 at O,  r = 2 at (1, −4)",
-      "summary": "A small two-circle drawing that fits on a 4-unit grid and is finer than any pencil can show.",
+      "summary": "A small two-circle drawing that fits on a 4-unit grid and is finer than most pencil drawings can show.",
       "grid": 4,
       "tools": "2 circles",
-      "credit": "Refined in this project from an earlier two-circle drawing (centre (8, 0), radius √37), which was off by 0.28°. Moving the second circle cut the error to 0.001°.",
+      "credit": "Refined from Giacomo Aureo’s two-circle drawing (centre (8, 0), radius √37), which was off by 0.28°. Moving the second circle cut the error to 0.001°.",
       "notes": [
         "The second circle's centre sits one unit to the right of the bottom of the first circle."
       ],
@@ -306,7 +306,7 @@
       "summary": "The quickest approximation: one grid point and a ruler. Good to about a fiftieth of a degree.",
       "grid": 12,
       "tools": "2 lines",
-      "credit": "A continued-fraction convergent of tan(180° − G); the starting point for this project's drawings.",
+      "credit": "A continued-fraction convergent of tan(180° − G); the starting point for Giacomo Aureo’s drawings.",
       "notes": [
         "The convergents of tan(180° − G) are 1/1, 10/11, 11/12, 120/131, 131/143, … Each one is the best lattice point for its size."
       ],
