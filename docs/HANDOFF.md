@@ -11,6 +11,7 @@ Live on GitHub Pages from `main`. The page has: a phyllotaxis hero; "Φ and φ" 
 - Earlier drawings, each computed and matching the angle printed on it: Atalanta Fugiens (+0.058°), pentagram (−0.11°), Aureo's 2023 two-circle drawing (+0.28°), three circles (+0.39°), Hunter Hughes (−0.45°, supplied with the images, not in the brief).
 - Atalanta: rebuilt, not just labelled. A triangle with apex 5(2 + √2) above the square's centre gives 137.566022°, equal to the labelled 137.56602° (resolves I2). It is a reading of the drawing; the outer circle is not drawn.
 - Accuracy: `fmtAccuracy(error)` in geometry.js = 100 × (1 − |error| ÷ G), two significant figures of the shortfall (99.987%, 99.99999914%). Shown in the picker, the info panel and the table; the table has a note giving the formula.
+- Ladder: dotted gold lines at 99%+, 99.9%+ … 99.99999%+ (error = G × (1 − p), labels alternate in height; a phone shows the first three). The scale now reaches 10° so the 99% line fits.
 - Audit fixes: `scope="rowgroup"`, list-item role kept on the picker heading, `response.ok` check in `staged.js`.
 
 ## Known problems

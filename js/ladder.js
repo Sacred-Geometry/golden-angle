@@ -1,6 +1,6 @@
 // "Precision ladder": a dot plot of each construction's angle error on a log scale.
 
-import { fmtSci, minus } from './geometry.js';
+import { fmtSci, minus, GOLDEN_ANGLE } from './geometry.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const el = (name, attrs = {}, parent) => {
@@ -30,13 +30,13 @@ export class Ladder {
     if (!width || !this.list.length) return;
     const narrow = width < 560;
     const rowH = 38;
-    const top = 46;
+    const top = 78;
     const left = narrow ? 44 : 230;
     const right = narrow ? 64 : 92;
     const height = top + this.list.length * rowH + 50;
     const errs = this.list.map((c) => Math.abs(c.result.error)).filter((e) => e > 0);
     const lo = Math.floor(Math.log10(Math.min(...errs)));
-    const hi = Math.max(Math.ceil(Math.log10(Math.max(...errs))), -1);
+    const hi = Math.max(Math.ceil(Math.log10(Math.max(...errs))), Math.ceil(Math.log10(GOLDEN_ANGLE / 100)), -1);
     const x = (e) => left + ((Math.log10(e) - lo) / (hi - lo)) * (width - left - right);
 
     const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, width, height, class: 'ladder-svg', role: 'img',
@@ -59,6 +59,15 @@ export class Ladder {
       el('path', { d: `M${x(10 ** e)} ${top - 8}V${plotBottom}`, class: 'decade' }, svg);
       el('text', { x: x(10 ** e), y: plotBottom + 20, class: 'axis-label', 'text-anchor': 'middle' }, svg).textContent = minus(decade(e));
     }
+
+    // Accuracy lines: 99%+, 99.9%+, … (accuracy = 100 × (1 − error ÷ G)). Labels alternate in height so they never touch.
+    (narrow ? [99, 99.9, 99.99] : [99, 99.9, 99.99, 99.999, 99.9999, 99.99999]).forEach((pct, i) => {
+      const e = GOLDEN_ANGLE * (1 - pct / 100);
+      if (e < 10 ** lo || e > 10 ** hi) return;
+      const ly = top - (i % 2 ? 48 : 62);
+      el('path', { d: `M${x(e)} ${ly + 4}V${plotBottom}`, class: 'acc-line' }, svg);
+      el('text', { x: x(e), y: ly, class: 'acc-label', 'text-anchor': 'middle' }, svg).textContent = `${pct}%+`;
+    });
 
     this.list.forEach((c, i) => {
       const cy = top + i * rowH + rowH / 2;

@@ -337,6 +337,8 @@ main > section + section { border-top: 1px solid var(--line); }
 .ladder-svg { display: block; overflow: visible; font-family: var(--sans); }
 .ladder .band { fill: var(--gold-soft); }
 .ladder .band-label { font-size: 11px; fill: var(--muted); }
+.ladder .acc-line { stroke: var(--gold); stroke-width: 1; stroke-dasharray: 2 4; opacity: 0.7; }
+.ladder .acc-label { font-size: 11px; font-weight: 600; fill: var(--gold); }
 .ladder .decade { stroke: var(--grid-major); stroke-width: 1; }
 .ladder .arcsec { stroke: var(--axis); stroke-width: 1; stroke-dasharray: 3 3; }
 .ladder .axis-label { font-size: 12px; fill: var(--muted); }
