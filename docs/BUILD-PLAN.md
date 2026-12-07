@@ -13,7 +13,7 @@ Mirrors the public steps in the owner's ledger. One step is one session and one 
 
 ## Phase 2 · Player and precision
 - [ ] S6 Step player: drawing animation and the ×10 drawing (Sonnet · medium)
-- [ ] S7 Precision lens on the figure (Sonnet · high)
+- [x] S7 Precision lens on the figure (Sonnet · high)
 
 ## Phase 3 · Background and more constructions
 - [ ] S8 About the golden angle: a short reading section (Sonnet · medium)

@@ -308,6 +308,8 @@ export class Figure {
       class: 'wedge',
     }, g);
     el('path', { d: `M${this.toX(F.x)} ${this.toY(F.y)}L${vx} ${vy}L${this.toX(T.x)} ${this.toY(T.y)}`, class: 'result-ray', pathLength: 1 }, g);
+    // The precision lens looks at this tip.
+    el('circle', { cx: this.toX(T.x), cy: this.toY(T.y), r: 11, class: 'lens-ring' }, g);
     // Label on the bisector, outside the wedge.
     const fromBearing = Math.atan2(F.x - V.x, F.y - V.y);
     const mid = fromBearing + ((r.angle / 2) * Math.PI) / 180;

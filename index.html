@@ -99,6 +99,19 @@
             <button type="button" id="zoom-fit" aria-label="Fit to view">Fit</button>
           </div>
           <output id="readout" class="readout num" aria-hidden="true"></output>
+          <div id="lens" class="lens" hidden>
+            <div class="lens-head">
+              <h3>Precision lens</h3>
+              <span class="lens-level num" aria-live="polite">×1</span>
+              <span class="lens-buttons">
+                <button type="button" class="lens-out" aria-label="Zoom the lens out by ten">−</button>
+                <button type="button" class="lens-in" aria-label="Zoom the lens in by ten">+</button>
+                <button type="button" class="lens-replay">Replay</button>
+              </span>
+            </div>
+            <svg class="lens-svg" role="img" aria-label="Precision lens on the tip of the constructed ray"></svg>
+            <div class="lens-caption" aria-live="polite"></div>
+          </div>
           <p class="stage-hint muted small">Drag to pan. Pinch or Ctrl + scroll to zoom. Hover a point for exact coordinates.</p>
         </div>
 
@@ -111,7 +124,7 @@
     <section id="precision" class="precision" aria-labelledby="precision-title">
       <div class="section-head">
         <h2 id="precision-title">How close each one gets</h2>
-        <p>Angle error on a log scale: each step left is ten times closer. A careful drawing on paper typically holds about 0.01° to 0.05°, so anything left of the shaded band is finer than most pencil drawings can show. Differences that small mostly matter in CAD or GeoGebra.</p>
+        <p>Angle error on a log scale: each step left is ten times closer. A careful drawing on paper typically holds about 0.01° to 0.05°, so anything left of the shaded band is finer than most pencil drawings can show. Differences that small mostly matter in CAD or GeoGebra. Click a dot to open that construction with the precision lens, which zooms in on the tip of its ray until the gap to the true golden angle shows.</p>
       </div>
       <div class="ladder-wrap">
         <div id="ladder" class="ladder"></div>

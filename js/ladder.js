@@ -64,7 +64,7 @@ export class Ladder {
       const cy = top + i * rowH + rowH / 2;
       const err = Math.abs(c.result.error);
       const row = el('g', { class: `row${c.id === this.selected ? ' is-selected' : ''}`, tabindex: 0, role: 'button',
-        'aria-label': `${c.name}: error ${fmtSci(c.result.error)} degrees. Show it.` }, svg);
+        'aria-label': `${c.name}: error ${fmtSci(c.result.error)} degrees. Open it with the precision lens.` }, svg);
       el('rect', { x: 0, y: cy - rowH / 2, width, height: rowH, class: 'row-hit' }, row);
       el('path', { d: `M${left} ${cy}H${width - right + 40}`, class: 'guide' }, row);
       const badge = el('text', { x: 8, y: cy + 5, class: 'row-badge' }, row);
@@ -93,7 +93,8 @@ export class Ladder {
     t.innerHTML = `<strong>${c.label} · ${c.name}</strong>
       <span>Angle ${c.result.angle.toFixed(9)}°</span>
       <span>Error ${fmtSci(c.result.error)}° (${minus((c.result.errorArcsec >= 0 ? '+' : '') + c.result.errorArcsec.toPrecision(2))}″)</span>
-      <span>Grid ${c.grid ?? '—'}${c.tools ? ` · ${c.tools}` : ''}</span>`;
+      <span>Grid ${c.grid ?? '—'}${c.tools ? ` · ${c.tools}` : ''}</span>
+      <span class="tip-hint">Click to open it with the precision lens</span>`;
     t.hidden = false;
     const w = this.host.clientWidth;
     t.style.left = `${Math.min(px + 14, w - t.offsetWidth - 4)}px`;
