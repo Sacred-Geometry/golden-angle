@@ -92,6 +92,8 @@
         <ul id="picker" class="picker" aria-label="Choose a construction"></ul>
 
         <div class="stage">
+          <p class="stage-hint muted small">Drag to pan. Pinch or Ctrl + scroll to zoom. Hover a point for exact coordinates.</p>
+          <div class="figure-wrap">
           <svg id="figure" class="figure" role="img" aria-label="Construction drawing"></svg>
           <div class="figure-tools">
             <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
@@ -100,6 +102,7 @@
           </div>
           <label class="switch"><input type="checkbox" id="math-mode"> <span>Math convention: counterclockwise from +x <span class="muted">(mirrors the figure)</span></span></label>
           <output id="readout" class="readout num" aria-hidden="true"></output>
+          </div>
           <div id="lens" class="lens" hidden>
             <div class="lens-head">
               <h3>Precision lens</h3>
@@ -113,7 +116,6 @@
             <svg class="lens-svg" role="img" aria-label="Precision lens on the tip of the constructed ray"></svg>
             <div class="lens-caption" aria-live="polite"></div>
           </div>
-          <p class="stage-hint muted small">Drag to pan. Pinch or Ctrl + scroll to zoom. Hover a point for exact coordinates.</p>
         </div>
 
         <aside id="panel" class="panel" aria-live="polite">
