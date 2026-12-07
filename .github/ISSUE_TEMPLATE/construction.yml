@@ -1,0 +1,51 @@
+name: Submit a construction
+description: Suggest a compass-and-straightedge construction of the golden angle (137.50776…°).
+title: "Construction: "
+labels: ["construction"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Describe the construction in plain words; it will be turned into a data entry for the page, and the page measures the angle itself.
+        The golden angle is G = 360° × φ² = 360° / Φ² ≈ 137.50776°, with Φ = 1.618… and φ = 0.618…. The page measures it clockwise from the upward ray. Prefer a pull request? See [docs/adding-a-construction.md](https://github.com/Sacred-Geometry/golden-angle/blob/main/docs/adding-a-construction.md).
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps
+      description: One step per line. Start from O = (0, 0) and one unit of length. Say which tool each step uses (compass, straightedge) and name every point you create.
+      placeholder: |
+        1. Draw a circle with centre O and radius 1.
+        2. Draw the vertical line through O; it meets the circle at A (above) and B (below).
+        3. …
+    validations:
+      required: true
+  - type: input
+    id: angle
+    attributes:
+      label: Claimed angle
+      description: The angle your construction gives, in degrees, and how you measured it (by calculation or on paper).
+      placeholder: "137.5078° (calculated)"
+    validations:
+      required: true
+  - type: textarea
+    id: drawing
+    attributes:
+      label: Drawing
+      description: Drag in a photo, scan or screenshot, or paste a GeoGebra link. A clear sketch is enough.
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Credit wanted
+      description: The name to show on the page, and a link if you like. Write "none" to stay unnamed. If the idea is from a book or paper, give the source.
+      placeholder: "Your name, or source such as author and year"
+    validations:
+      required: true
+  - type: checkboxes
+    id: terms
+    attributes:
+      label: Permission
+      options:
+        - label: I agree that the construction may be shown on the page under the credit given above.
+          required: true

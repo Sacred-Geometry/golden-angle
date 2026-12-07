@@ -22,7 +22,7 @@ Mirrors the public steps in the owner's ledger. One step is one session and one 
 - [x] S16 Triangular grid option and a hexagonal-packing note (Sonnet · medium)
 
 ## Phase 4 · Submissions and export
-- [ ] S10 Submit a construction (Sonnet · medium)
+- [x] S10 Submit a construction (Sonnet · medium)
 - [ ] S11 Export: print sheet, SVG and GeoGebra commands (Sonnet · medium)
 - [~] S14 Ongoing: add a new construction (Sonnet · low)
 

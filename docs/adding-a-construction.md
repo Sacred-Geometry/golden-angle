@@ -151,4 +151,14 @@ crossings exist.
 
 ## Which lattice points are listed
 
-The ranking lists a lattice point (a point (x, −y) on the grid joined to O) only if it is a continued-fraction convergent of tan(180° − G) and its error is under 0.02°, the order of a careful pencil drawing. Multiples such as (655, −715), which lie on the same ray as (131, −143), and non-convergents such as (199, −217) are left out. By this rule the page lists (11, −12), (120, −131), (131, −143), (3133, −3420) and (3264, −3563). The submission form (S10) should apply the same check.
+The ranking lists a lattice point (a point (x, −y) on the grid joined to O) only if it is a continued-fraction convergent of tan(180° − G) and its error is under 0.02°, the order of a careful pencil drawing. Multiples such as (655, −715), which lie on the same ray as (131, −143), and non-convergents such as (199, −217) are left out. By this rule the page lists (11, −12), (120, −131), (131, −143), (3133, −3420) and (3264, −3563). Submissions apply the same check.
+
+## What happens to a submission
+
+Most people use the [Submit a construction](https://github.com/Sacred-Geometry/golden-angle/issues/new?template=construction.yml) form
+(`.github/ISSUE_TEMPLATE/construction.yml`); it opens an issue labelled `construction`. Pull requests that add an entry directly are welcome too and skip steps 1–3.
+
+1. **Read.** A maintainer redraws the steps from the plain-words description and the drawing. Unclear steps are asked about in the issue.
+2. **Check.** The maintainer writes the entry (this guide) and runs `node tools/validate.mjs`. The angle on the page is the computed one; if it differs from the claimed angle, the issue says so. A lattice point (a point (x, −y) joined to O) is listed only under the rule in "Which lattice points are listed".
+3. **Decide.** The entry is added if it can be drawn with compass and straightedge and its steps are clear. It is ranked by its error, so a less accurate construction still has a place if it is simpler or new. A source the submitter names is reported as that source's claim, not as settled fact.
+4. **Add.** The entry goes in through a pull request that mentions the issue, with the credit as asked (`credit` field; "Giacomo Aureo" only for the site's own work). The issue is closed when the pull request is merged.
