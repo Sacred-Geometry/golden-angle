@@ -23,7 +23,7 @@ Mirrors the public steps in the owner's ledger. One step is one session and one 
 
 ## Phase 4 · Submissions and export
 - [x] S10 Submit a construction (Sonnet · medium)
-- [ ] S11 Export: print sheet, SVG and GeoGebra commands (Sonnet · medium)
+- [x] S11 Export: print sheet, SVG and GeoGebra commands (Sonnet · medium)
 - [~] S14 Ongoing: add a new construction (Sonnet · low)
 
 ## Phase 5 · Share and publish

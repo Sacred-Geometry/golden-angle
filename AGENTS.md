@@ -24,6 +24,7 @@ The session that builds the page adds its own notes below: files, the data forma
 
 - **Groups (S9).** An entry may carry `"group": "Earlier drawings"`; app.js lists grouped entries after the ranking under their own heading and ranks them among themselves (`c.rank`, `c.rankOf`). The validator checks that `group` is non-empty text.
 - **Triangular grid (S16).** `#tri-grid` switch under the figure calls `Figure.setTriangular(on)`; `drawGrid` then draws lines at 0°, 60°, 120° (node spacing = the square grid's step, via `px`, so it follows the math convention). Background only. Note section `#packing` in index.html.
+- **Export (S11).** `js/export.js` (pure, shared with the validator): `svgDocument(c)`, `geogebraCommands(c)`. Row `.export` with `#export-print`, `#export-svg`, `#export-ggb`; print sheet `#print-sheet` filled on `beforeprint`. `tools/ggb-replay.mjs` replays the commands in the validator.
 
 ## House style (owner's conventions)
 
