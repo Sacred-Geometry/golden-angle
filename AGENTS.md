@@ -4,7 +4,7 @@ Canonical notes for any coding agent. Claude Code reads them through CLAUDE.md. 
 
 ## Project
 
-**Golden Angle**: Compass-and-straightedge constructions of the golden angle (360°/φ² ≈ 137.50776°), ranked by accuracy, each with a step-by-step player.
+**Golden Angle**: Compass-and-straightedge constructions of the golden angle (360° × φ² = 360°/Φ² ≈ 137.50776°), ranked by accuracy, each with a step-by-step player. By Giacomo Aureo.
 Live: https://sacred-geometry.github.io/golden-angle/ (GitHub Pages, `main`, root).
 
 Part of the Sacred Geometry pages with [Nine Square](https://github.com/Sacred-Geometry/nine-square). The pages share one page shell, figure engine and step player: a shared feature is built once in the lead page, then ported with the same element ids, CSS classes and function names.
@@ -19,6 +19,14 @@ The session that builds the page adds its own notes below: files, the data forma
 - **Main names.** geometry.js: `GOLDEN_ANGLE`, `PHI`, `buildConstruction`, `clockwiseAngle`, `bearing`, `fmtNum`, `fmtSci`, `fmtPoint`, `fmtDistance`, `minus`, `ConstructionError`. figure.js: `class Figure` with `set(c)`, `show(count, completed, animate)`, `fit()`, `zoom(f)`, `render()`. app.js: `select(id)`, `showOverview()`, `goStep(i)` (i = 0…n−1 steps, n = Completed). ladder.js: `class Ladder` with `set(list)`, `select(id)`.
 - **Ids/classes the CSS relies on.** `#picker .pick[aria-pressed]`, `#figure`, `.figure-tools`, `#panel`, `.stats`, `.dots .dot.now/.past/.end`, `.step-nav`, `#ladder`, shape classes `.shape.style-*`, `.is-new`, `.enter`, `.result .wedge/.result-ray/.angle-label`.
 - **Local preview** needs a server (`python3 -m http.server`); the page fetches the JSON and uses ES modules.
+- **Added after review (Dec 7).** `#phi` section: `js/calipers.js` (`initCalipers`, `drawGoldenCircle`; the calipers are a true parallelogram linkage). `#exact` section: `data/exact-methods.json` (captions) + `js/exact-drawings.js` (`DRAWINGS[id].steps[]`, pure, imported by the validator) + `js/exact.js` (`initExact`). Exact-figure styles: `.style-part-a` (blue, longer part a), `.style-part-b` (gold, shorter part b), `.style-guide`, `.style-result`. `app.js` opens every link that leaves the page in a new tab (also links added later).
+
+## House style (owner's conventions)
+
+- Author: **Giacomo Aureo**. Use this name in credits, READMEs and page text.
+- Capital **Φ = 1.618…** (golden ratio), small **φ = 0.618…** (= 1/Φ). So G = 360° × φ² = 360° / Φ². In code, `PHI` is Φ.
+- Links that leave the page open in a new tab (`target="_blank" rel="noopener"`); in-page anchors don't.
+- No absolute claims ("no gaps", "never"). Outside sources such as Freitas 2021 are reported as the source's claim, not settled fact.
 
 ## Ground rules
 

@@ -1,0 +1,40 @@
+{
+  "version": 1,
+  "methods": [
+    {
+      "id": "spiral",
+      "name": "Archimedean spiral",
+      "summary": "On the spiral r = R·θ/360°, distance from O grows in step with the angle turned. So a length ratio becomes an angle ratio, and the golden section of a length gives the golden angle.",
+      "steps": [
+        { "text": "Draw one full turn of the Archimedean spiral r = R·θ/360°, starting at O and turning clockwise from the upward ray. It ends at E on the upward ray, at radius R." },
+        { "text": "Divide OE in the golden ratio with compass and straightedge. Keep the smaller part: OF = R·φ² ≈ 0.382 R (gold), with FE = R·φ ≈ 0.618 R (blue)." },
+        { "text": "Draw the circle with centre O through F. Its radius is R·φ²." },
+        { "text": "The circle meets the spiral once, at Q. There r = R·φ², so the spiral has turned φ² of a full turn: θ = 360° × φ² = G. The geometry itself adds no approximation." }
+      ],
+      "note": "The spiral is not a compass-and-straightedge curve; it has to be drawn by another tool."
+    },
+    {
+      "id": "quadratrix",
+      "name": "Quadratrix of Hippias",
+      "summary": "The quadratrix turns a depth into an angle in direct proportion, so it divides a right angle in any length ratio. G is a right angle plus 90° × (4φ² − 1), and that factor is a compass-and-straightedge length.",
+      "steps": [
+        { "text": "In the unit square below the right-hand ray, let a radius from O turn steadily from OA down to OC while a horizontal line drops steadily from OA to the bottom, both finishing together. Where they meet traces the quadratrix (one moment of the motion is shown dotted)." },
+        { "text": "Construct the length 4φ² − 1 = 0.527864… (it is built from √5) and mark it down the side of the square: D = (0, −0.5279)." },
+        { "text": "The horizontal line through D meets the quadratrix at X. Depth and angle grow together, so ray OX lies 0.527864 × 90° = 47.5078° below the right-hand ray." },
+        { "text": "Add the right angle from the upward ray: 90° + 90° × (4φ² − 1) = 360° × φ² = G." }
+      ],
+      "note": "Like the spiral, the quadratrix itself has to be drawn by a mechanism or by plotting."
+    },
+    {
+      "id": "rolling",
+      "name": "Rolling the circle",
+      "summary": "Rolling a circle along a line turns its circumference into a straight length, which can be divided in the golden ratio and wrapped back on.",
+      "steps": [
+        { "text": "Mark a point S on the rim where the circle touches a straight line, then roll the circle one full turn until S touches down again at E. The point traces a cycloid (dotted). SE is the circumference L = 2πr." },
+        { "text": "Divide SE in the golden ratio and keep the smaller part: SF = L·φ² ≈ 0.382 L (gold)." },
+        { "text": "Wrap SF back around the circle, starting at the top T and going clockwise. Its end lands at Q. An arc of length L·φ² is φ² of a full turn, so angle TCQ = 360° × φ² = G." }
+      ],
+      "note": "Exact in principle. In practice it is only as good as the rolling and the wrapping."
+    }
+  ]
+}

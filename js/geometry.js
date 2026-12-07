@@ -9,8 +9,9 @@
 // reference ray points straight up (+y), and the angle is measured CLOCKWISE
 // from that ray to the result ray OQ, on a unit grid.
 
+/** Capital Φ, the golden ratio (1 + √5)/2 ≈ 1.618. Small φ = Φ − 1 = 1/Φ ≈ 0.618 on this site. */
 export const PHI = (1 + Math.sqrt(5)) / 2;
-/** The golden angle, 360° / φ², in degrees. */
+/** The golden angle, 360° / Φ² = 360° × φ², in degrees. */
 export const GOLDEN_ANGLE = 360 / (PHI * PHI); // 137.50776405003785…
 
 const KINDS = ['point', 'circle', 'line', 'segment', 'ray'];

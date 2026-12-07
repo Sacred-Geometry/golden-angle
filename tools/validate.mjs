@@ -11,6 +11,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildConstruction, GOLDEN_ANGLE, fmtSci } from '../js/geometry.js';
+import { DRAWINGS } from '../js/exact-drawings.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const quiet = process.argv.includes('--quiet');
@@ -70,9 +71,23 @@ if (!quiet && built.length) {
   console.table(rows);
 }
 
+// "Exact with other tools": each method in data/exact-methods.json needs a drawing with as many steps.
+try {
+  const exact = JSON.parse(await readFile(join(root, 'data/exact-methods.json'), 'utf8'));
+  for (const m of exact.methods || []) {
+    const d = DRAWINGS[m.id];
+    if (!d) problems.push(`Exact method "${m.id}" has no drawing in js/exact-drawings.js.`);
+    else if (d.steps.length !== (m.steps || []).length) {
+      problems.push(`Exact method "${m.id}": ${(m.steps || []).length} captions in data/exact-methods.json but ${d.steps.length} drawn steps in js/exact-drawings.js.`);
+    }
+  }
+} catch (err) {
+  problems.push(`data/exact-methods.json: ${err.message}`);
+}
+
 if (problems.length) {
   console.error(`\n${problems.length} problem(s):`);
   for (const p of problems) console.error(`  • ${p}`);
   process.exit(1);
 }
-console.log(`\nAll ${built.length} constructions build and match their expected angles.`);
+console.log(`\nAll ${built.length} constructions build and match their expected angles; exact-method steps match their drawings.`);
