@@ -162,3 +162,13 @@ Most people use the [Submit a construction](https://github.com/Sacred-Geometry/g
 2. **Check.** The maintainer writes the entry (this guide) and runs `node tools/validate.mjs`. The angle on the page is the computed one; if it differs from the claimed angle, the issue says so. A lattice point (a point (x, −y) joined to O) is listed only under the rule in "Which lattice points are listed".
 3. **Decide.** The entry is added if it can be drawn with compass and straightedge and its steps are clear. It is ranked by its error, so a less accurate construction still has a place if it is simpler or new. A source the submitter names is reported as that source's claim, not as settled fact.
 4. **Add.** The entry goes in through a pull request that mentions the issue, with the credit as asked (`credit` field; "Giacomo Aureo" only for the site's own work). The issue is closed when the pull request is merged.
+
+## Export (print, SVG, GeoGebra)
+
+Under the figure, **Export** offers three things for the construction that is open (the ×10 drawing when that switch is on). All three are generated from the draw items, so a new entry gets them with no extra work.
+
+- **Print sheet** prints the figure, the numbered steps and the accuracy on one page (also what Ctrl + P prints).
+- **Copy SVG** puts a standalone SVG of the finished figure on the clipboard. It always uses the default convention (clockwise from the upward ray), whatever the math switch says.
+- **Copy GeoGebra commands** copies one command per line: each draw item in order, then `angleDrawn`, `golden` and `angleError`. Paste them into the Input Bar of GeoGebra Classic or the Calculator Suite. Meetings use `Intersect(a, b, (x, y))` with the computed point as the starting guess (GeoGebra then solves it numerically, so its last digits can differ from the page). The page treats a segment, ray or arc as the whole line or circle it lies on, GeoGebra does not, so each one that takes part in a meeting also gets a hidden whole line or circle (`whole_1`, …). Names GeoGebra would misread (`A1`, `e`, `x=1`) are renamed (`A_1`, `obj_1`).
+
+`node tools/validate.mjs` replays the commands for every construction (`tools/ggb-replay.mjs`) and fails if they do not give the page's angle, or if the SVG holds a bad number.

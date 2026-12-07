@@ -13,6 +13,8 @@ import { dirname, join } from 'node:path';
 import { buildConstruction, scaleEntry, GOLDEN_ANGLE, fmtSci } from '../js/geometry.js';
 import { DRAWINGS } from '../js/exact-drawings.js';
 import { stages } from '../js/staged.js';
+import { svgDocument, geogebraCommands } from '../js/export.js';
+import { replay } from './ggb-replay.mjs';
 import { lensModel, separationLevel, MAX_LEVEL } from '../js/lens-math.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -58,6 +60,20 @@ for (const entry of data.constructions || []) {
     c.lensLevel = separationLevel(lensModel(r, L), 300);
     if (c.lensLevel === null) problems.push(`Construction ${name}: the precision lens cannot separate the two rays within ×10^${MAX_LEVEL} (error ${r.error}°).`);
     built.push(c);
+    // Export: the GeoGebra commands must draw the same angle again, and the SVG must be well formed.
+    for (const [tag, cc] of [['', c], ['×10 ', (() => { const b = scaleEntry(entry); return b && buildConstruction(b); })()]]) {
+      if (!cc) continue;
+      try {
+        const cmds = geogebraCommands(cc);
+        const env = replay(cmds);
+        const got = env.get('angleDrawn');
+        if (Math.abs(got - cc.result.angle) > 1e-9) problems.push(`Construction ${name}: the ${tag}GeoGebra commands give ${got.toFixed(10)}° but the page gives ${cc.result.angle.toFixed(10)}°.`);
+        const svg = svgDocument(cc);
+        if (!svg.startsWith('<svg ') || !svg.endsWith('</svg>') || /NaN|undefined|Infinity/.test(svg)) problems.push(`Construction ${name}: the ${tag}SVG export has a bad number.`);
+      } catch (err) {
+        problems.push(`Construction ${name}: ${tag}export failed: ${err.message}`);
+      }
+    }
     const big = scaleEntry(entry);
     if (big) {
       const b = buildConstruction(big);

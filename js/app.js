@@ -9,6 +9,7 @@ import { initPhyllotaxis } from './phyllotaxis.js';
 import { initCalipers, drawGoldenCircle } from './calipers.js';
 import { initExact } from './exact.js';
 import { initStaged } from './staged.js';
+import { svgDocument, geogebraCommands } from './export.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -353,3 +354,68 @@ mathBox.addEventListener('change', () => {
 
 const triBox = $('#tri-grid');
 triBox.addEventListener('change', () => figure.setTriangular(triBox.checked));
+
+// ---------- export: print sheet, SVG, GeoGebra commands (S11) ----------
+
+const exportStatus = (text) => {
+  const out = $('#export-status');
+  out.textContent = text;
+  clearTimeout(exportStatus.timer);
+  exportStatus.timer = setTimeout(() => { out.textContent = ''; }, 4000);
+};
+
+async function copyText(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    return true;
+  } catch {
+    // Older browsers, or a page that is not secure: select a hidden field and copy.
+    const box = document.createElement('textarea');
+    box.value = text;
+    box.setAttribute('readonly', '');
+    box.style.cssText = 'position:fixed;left:-9999px;top:0';
+    document.body.append(box);
+    box.select();
+    box.setSelectionRange(0, text.length);
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch { ok = false; }
+    box.remove();
+    return ok;
+  }
+}
+
+/** Fills the hidden print sheet from the construction that is open (the ×10 drawing when it is on). */
+function buildPrintSheet() {
+  const c = view();
+  if (!c) return;
+  const r = c.result;
+  $('#print-sheet').innerHTML = `
+    <h1>${esc(c.label)} · ${esc(c.name)}</h1>
+    <p class="ps-sub">Golden Angle: ${state.current.group ? `${esc(state.current.group)} · ` : 'rank '}${state.current.rank} of ${state.current.rankOf}${c.formula ? ` · ${esc(c.formula)}` : ''}</p>
+    <div class="ps-figure">${svgDocument(c)}</div>
+    <dl>
+      <div><dt>Angle drawn</dt><dd class="num">${r.angle.toFixed(7)}°</dd></div>
+      <div><dt>Golden angle</dt><dd class="num">${GOLDEN_ANGLE.toFixed(7)}°</dd></div>
+      <div><dt>Error</dt><dd class="num">${fmtSci(r.error)}° (${arcsec(r.errorArcsec)})</dd></div>
+      <div><dt>Accuracy</dt><dd class="num">${fmtAccuracy(r.error)}</dd></div>
+      <div><dt>1 mm off after</dt><dd class="num">${fmtDistance(r.oneMillimetreAt)}</dd></div>
+      <div><dt>Grid</dt><dd>${esc(c.grid ?? '—')} units</dd></div>
+    </dl>
+    <h2>Steps</h2>
+    <ol>${c.steps.map((st) => `<li>${esc(st.caption)}</li>`).join('')}</ol>
+    ${c.tools ? `<p><strong>Uses:</strong> ${esc(c.tools)}</p>` : ''}
+    <p class="ps-foot">${esc(c.credit)}<br>Golden Angle by Giacomo Aureo · ${esc(location.origin + location.pathname)}#${encodeURIComponent(state.current.id)}</p>`;
+}
+
+// Ctrl+P and the browser's own Print menu use the same sheet.
+window.addEventListener('beforeprint', buildPrintSheet);
+$('#export-print').addEventListener('click', () => { buildPrintSheet(); window.print(); });
+$('#export-svg').addEventListener('click', async () => {
+  if (!state.current) return;
+  exportStatus(await copyText(svgDocument(view())) ? 'SVG copied.' : 'Could not copy. Your browser blocked the clipboard.');
+});
+$('#export-ggb').addEventListener('click', async () => {
+  if (!state.current) return;
+  const lines = geogebraCommands(view());
+  exportStatus(await copyText(lines.join('\n')) ? `Copied ${lines.length} commands. Paste them into GeoGebra's input bar.` : 'Could not copy. Your browser blocked the clipboard.');
+});
