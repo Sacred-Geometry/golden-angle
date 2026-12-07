@@ -82,6 +82,15 @@
       <p class="prose small muted">Next: <a href="#explorer">the constructions</a> that draw G, and <a href="#exact">why none of them can be exact</a>.</p>
     </section>
 
+    <section id="packing" class="packing" aria-labelledby="packing-title">
+      <div class="section-head">
+        <h2 id="packing-title">Hexagonal packing and the triangular grid</h2>
+        <p>Equal circles packed as tightly as the plane allows sit at the corners of a triangular lattice, so each circle touches six others. Gauss showed this for lattice packings, and Thue (1910) and Fejes Tóth (1940) are credited with the proof for every arrangement; the circles then cover π ÷ √12 ≈ 90.7% of the plane.</p>
+      </div>
+      <p class="prose">Seeds in a sunflower head are not placed on a lattice, but where they crowd together they tend to look hexagonal, and the visible spirals (parastichies) count out as neighbouring Fibonacci numbers. In Vogel's 1979 model, seed n sits at distance c·√n from the centre and n × G around it (c is any scale; angles are in degrees, G = 137.50776…°). Turn by G and the seeds keep nearly even spacing. Turn by a rational part of a circle and they bunch into spokes, which is what the slider above shows. Reports of the golden angle as the best angle for packing come from the literature on phyllotaxis; this page does not prove it.</p>
+      <p class="prose">The <strong>Triangular grid</strong> switch under the figure swaps the square background for a triangular one. Lines run at 0°, 60° and 120° in the drawing's own coordinates, and each grid step is one length unit of the drawing (the same unit as the construction's lengths and the tick labels), with rows √3 ÷ 2 of a unit apart. It changes only the background: the construction, its computed angle and the precision lens stay as they were. Constructions that start from a hexagon or a pentagon inside a hexagon are the natural ones to read against it.</p>
+    </section>
+
     <section id="explorer" class="explorer" aria-labelledby="explorer-title">
       <div class="section-head">
         <h2 id="explorer-title">Constructions</h2>
@@ -102,6 +111,7 @@
             <button type="button" id="zoom-fit" aria-label="Fit to view">Fit</button>
           </div>
           <label class="switch"><input type="checkbox" id="math-mode"> <span>Math convention: counterclockwise from +x <span class="muted">(mirrors the figure)</span></span></label>
+          <label class="switch"><input type="checkbox" id="tri-grid"> <span>Triangular grid <span class="muted">(background only; the drawing and its numbers stay the same)</span></span></label>
           <output id="readout" class="readout num" aria-hidden="true"></output>
           </div>
           <p class="conv-note small muted">Two ways to measure the same angle. The default reads <strong>clockwise from the upward ray</strong>, as a compass bearing does. The switch above reads <strong>counterclockwise from +x</strong>, the textbook way, and mirrors the figure to match; the angle itself does not change. Constructions are built from Φ and φ (<a href="#phi">see the calipers</a>), and <a href="#exact">the exact methods</a> show what it takes to draw G with no error.</p>

@@ -34,6 +34,7 @@ export class Figure {
     this.size = { w: 600, h: 600 };
     this.userMoved = false;
     this.math = false; // true: mirrored so the angle runs counterclockwise from +x
+    this.tri = false; // true: triangular (hexagonal) background grid instead of the square one
 
     this.layers = {};
     for (const name of ['grid', 'axes', 'shapes', 'angle', 'points']) {
@@ -60,6 +61,13 @@ export class Figure {
     this.math = !!on;
     this.userMoved = false;
     this.fit(false);
+  }
+
+  /** Background grid: square (default) or triangular. Only the background changes. */
+  setTriangular(on) {
+    if (this.tri === !!on) return;
+    this.tri = !!on;
+    this.render(false);
   }
 
   /** Math (x, y) to the screen-space pair (a, b) the view works in. */
@@ -203,7 +211,30 @@ export class Figure {
     const br = this.fromScreen(w, h);
     const g = this.layers.grid;
     const ax = this.layers.axes;
+    // Triangular grid: three families of lines at 0°, 60° and 120°; nodes are `step` apart (math units).
+    const tri = (step, cls) => {
+      const cx = (tl.x + br.x) / 2;
+      const cy = (tl.y + br.y) / 2;
+      const R = Math.hypot(w, h) / s / 2 + step; // covers the screen from its centre
+      const rowH = (step * Math.sqrt(3)) / 2;
+      let d = '';
+      for (const deg of [0, 60, 120]) {
+        const a = (deg * Math.PI) / 180;
+        const dir = [Math.cos(a), Math.sin(a)];
+        const nor = [-Math.sin(a), Math.cos(a)];
+        const t0 = cx * nor[0] + cy * nor[1];
+        const along = cx * dir[0] + cy * dir[1];
+        for (let k = Math.ceil((t0 - R) / rowH); k * rowH <= t0 + R; k++) {
+          const t = k * rowH;
+          const [x0, y0] = this.px(nor[0] * t + dir[0] * (along - R), nor[1] * t + dir[1] * (along - R));
+          const [x1, y1] = this.px(nor[0] * t + dir[0] * (along + R), nor[1] * t + dir[1] * (along + R));
+          d += `M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}`;
+        }
+      }
+      el('path', { d, class: cls }, g);
+    };
     const lines = (step, cls) => {
+      if (this.tri) return tri(step, cls);
       let d = '';
       for (let x = Math.ceil(tl.x / step) * step; x <= br.x; x += step) d += `M${this.toX(x).toFixed(1)} 0V${h}`;
       for (let y = Math.ceil(br.y / step) * step; y <= tl.y; y += step) d += `M0 ${this.toY(y).toFixed(1)}H${w}`;
