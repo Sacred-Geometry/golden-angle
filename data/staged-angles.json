@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "note": "Angles of the form 360° × num / den with den = 2^a · 3^b: reachable by bisecting (a times) and trisecting (b times). Angle, error and stage counts are computed by the page.",
+  "angles": [
+    {"num": 3, "den": 8},
+    {"num": 31, "den": 81},
+    {"num": 55, "den": 144},
+    {"num": 17821, "den": 46656},
+    {"num": 2887003, "den": 7558272}
+  ]
+}

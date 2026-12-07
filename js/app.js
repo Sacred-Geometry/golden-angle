@@ -8,6 +8,7 @@ import { Lens } from './lens.js';
 import { initPhyllotaxis } from './phyllotaxis.js';
 import { initCalipers, drawGoldenCircle } from './calipers.js';
 import { initExact } from './exact.js';
+import { initStaged } from './staged.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -30,6 +31,7 @@ initPhyllotaxis($('#phyllotaxis'), $('#alpha'), $('#alpha-readout'), $('#alpha-r
 initCalipers($('#calipers'), $('#calipers-open'), $('#calipers-readout'));
 drawGoldenCircle($('#golden-circle'));
 initExact($('#exact-tools'));
+initStaged($('#staged'));
 
 // Links that leave the page open in a new tab, including any added later from data.
 function openExternalLinksInNewTab(root = document) {

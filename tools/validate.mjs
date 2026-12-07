@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildConstruction, scaleEntry, GOLDEN_ANGLE, fmtSci } from '../js/geometry.js';
 import { DRAWINGS } from '../js/exact-drawings.js';
+import { stages } from '../js/staged.js';
 import { lensModel, separationLevel, MAX_LEVEL } from '../js/lens-math.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -97,6 +98,17 @@ try {
   }
 } catch (err) {
   problems.push(`data/exact-methods.json: ${err.message}`);
+}
+
+// "Trisecting in stages": every denominator must be 2^a · 3^b.
+try {
+  const st = JSON.parse(await readFile(join(root, 'data/staged-angles.json'), 'utf8'));
+  for (const { num, den } of st.angles || []) {
+    if (!stages(den)) problems.push(`data/staged-angles.json: denominator ${den} is not 2^a · 3^b.`);
+    else if (!Number.isInteger(num) || num <= 0 || num >= den) problems.push(`data/staged-angles.json: ${num}/${den} is not a fraction of a turn.`);
+  }
+} catch (err) {
+  problems.push(`data/staged-angles.json: ${err.message}`);
 }
 
 if (problems.length) {
