@@ -429,3 +429,5 @@ th.num, td.num { text-align: right; }
 .step-nav { flex-wrap: wrap; }
 
 .conv-note { margin: 0.6rem 0 0; max-width: 60ch; line-height: 1.45; }
+.staged-wrap { max-width: 760px; margin-top: 0.8rem; }
+.staged caption { text-align: left; padding-bottom: 0.4rem; caption-side: top; }

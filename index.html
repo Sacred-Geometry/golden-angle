@@ -152,7 +152,7 @@
       </div>
       <div class="prose">
         <p>A published paper says no. In <a href="https://arxiv.org/abs/2101.10818" target="_blank" rel="noopener">“The Golden Angle is not Constructible”</a> (2021, posted on arXiv), Pedro J. Freitas argues as follows. Every angle θ that compass and straightedge can draw has a cosine built from whole numbers using +, −, ×, ÷ and square roots, so e<sup>iθ</sup> is an algebraic number. For the golden angle, e<sup>iG</sup> = (−1)<sup>3 − √5</sup>. The exponent 3 − √5 is irrational and algebraic, so by the Gelfond–Schneider theorem e<sup>iG</sup> is transcendental, and G could not be drawn exactly. The paper also discusses the Portuguese artist Almada Negreiros’s pentagram-based approximation of about 137.40°, an error of 0.08%.</p>
-        <p class="aside">We report this as the paper’s claim and have not yet checked it independently. Whether combining two or more constructions, for example by intersecting or triangulating them, could reach G is a question we plan to come back to.</p>
+        <p class="aside">We report this as the paper’s claim. The steps are short enough to follow: the exponent 3 − √5 is algebraic and irrational, so Gelfond–Schneider applies. Combining several constructions does not change this, because intersecting lines and circles only ever gives constructible numbers. Only other tools, such as the three below, can reach G exactly.</p>
         <p>By the same reasoning, the paper’s argument would also cover origami and marked-ruler (neusis) constructions, which solve cubic and quartic equations and so reach only algebraic values.</p>
       </div>
 
@@ -167,6 +167,13 @@
           <aside class="panel exact-panel" aria-live="polite"><p class="muted">Loading…</p></aside>
         </div>
       </div>
+
+      <h3 class="subhead">Trisecting in stages: close, never exact</h3>
+      <div class="prose">
+        <p>A trisector (origami, a marked ruler or a tomahawk) splits any angle into three equal parts. Used again and again, together with bisecting, it reaches every angle of 360° × m / (2<sup>a</sup>·3<sup>b</sup>), and these fractions come as close to G as you like. They never reach it: each trisection solves a cubic, so every angle stays algebraic, and the argument above still applies. The table shows the nearest fraction for a few denominators.</p>
+        <p>Plain compass and straightedge cannot trisect, so 137.5° (55/144 of a turn) is out of its reach; its nearest angles are multiples of 3°. Each stage also adds drawing error, so the deeper rows are limits on paper, not on a real sheet.</p>
+      </div>
+      <div id="staged" class="staged-wrap"></div>
     </section>
 
     <section id="contribute" class="contribute" aria-labelledby="contribute-title">
