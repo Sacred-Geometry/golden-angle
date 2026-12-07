@@ -361,6 +361,8 @@ export class Figure {
     const [fX, fY] = this.px(F.x, F.y);
     const [tX, tY] = this.px(T.x, T.y);
     el('path', { d: `M${fX} ${fY}L${vx} ${vy}L${tX} ${tY}`, class: 'result-ray', pathLength: 1 }, g);
+    // The precision lens looks at this tip.
+    el('circle', { cx: tX, cy: tY, r: 11, class: 'lens-ring' }, g);
     // Label on the bisector, outside the wedge.
     let bx = fx + tx;
     let by = fy + ty;

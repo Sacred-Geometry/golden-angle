@@ -213,6 +213,30 @@ main > section + section { border-top: 1px solid var(--line); }
 }
 .figure-tools button:hover { border-color: var(--gold); }
 .readout { position: absolute; left: 12px; top: 12px; font-size: 0.78rem; color: var(--muted); white-space: pre; pointer-events: none; }
+.lens { border-top: 1px solid var(--line); padding: 0.7rem 0.9rem 0.3rem; font-family: var(--sans); }
+.lens[hidden] { display: none; }
+.lens-head { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; }
+.lens-head h3 { font: 600 0.95rem var(--sans); margin: 0; }
+.lens-level { font-size: 0.95rem; color: var(--gold-strong); font-weight: 600; min-width: 3.4em; }
+.lens-buttons { margin-left: auto; display: flex; gap: 6px; }
+.lens-buttons button { min-width: 34px; height: 34px; padding: 0 0.7em; background: var(--surface); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; font: 0.9rem var(--sans); cursor: pointer; }
+.lens-buttons button:hover:not(:disabled) { border-color: var(--gold); }
+.lens-buttons button:disabled { opacity: 0.4; cursor: default; }
+.lens-svg { display: block; width: 100%; height: 210px; margin-top: 0.4rem; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; }
+.lens-pencil { fill: var(--muted); opacity: 0.2; }
+.lens-ray { fill: none; stroke-linecap: round; }
+.lens-built { stroke: var(--gold); stroke-width: 3.2; }
+.lens-true { stroke: var(--accent); stroke-width: 1.5; }
+.lens-tip-built { fill: var(--gold); stroke: var(--surface); stroke-width: 1.5; }
+.lens-tip-true { fill: var(--surface); stroke: var(--accent); stroke-width: 1.5; }
+.lens-label { font: 600 12px var(--sans); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.lens-label.built { fill: var(--gold-strong); }
+.lens-label.true { fill: var(--accent); }
+.lens-bar { fill: none; stroke: var(--ink); stroke-width: 1.5; }
+.lens-bar-label { font: 12px var(--sans); fill: var(--ink); font-variant-numeric: tabular-nums; paint-order: stroke; stroke: var(--bg); stroke-width: 4px; stroke-linejoin: round; }
+.lens-caption p { margin: 0.5rem 0 0; font-size: 0.86rem; line-height: 1.45; color: var(--ink-soft); }
+.lens-ring { fill: none; stroke: var(--accent); stroke-width: 1.4; stroke-dasharray: 3 3; }
+.tip-hint { color: var(--muted); font-size: 0.8em; }
 .stage-hint { margin: 0; padding: 0.45rem 0.9rem 0.6rem; border-top: 1px solid var(--line); font-family: var(--sans); }
 
 .panel {

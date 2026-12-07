@@ -12,6 +12,7 @@ import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
 import { buildConstruction, scaleEntry, GOLDEN_ANGLE, fmtSci } from '../js/geometry.js';
 import { DRAWINGS } from '../js/exact-drawings.js';
+import { lensModel, separationLevel, MAX_LEVEL } from '../js/lens-math.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const quiet = process.argv.includes('--quiet');
@@ -49,6 +50,11 @@ for (const entry of data.constructions || []) {
         problems.push(`Construction ${name}: computed angle ${c.result.angle.toFixed(10)}° but "expected" says ${exp}° (tolerance ${tol}°).`);
       }
     }
+    // The precision lens must be able to show this construction's gap (at a 300 px wide lens).
+    const r = c.result;
+    const L = Math.max(Math.hypot(r.from.x - r.vertex.x, r.from.y - r.vertex.y), Math.hypot(r.to.x - r.vertex.x, r.to.y - r.vertex.y));
+    c.lensLevel = separationLevel(lensModel(r, L), 300);
+    if (c.lensLevel === null) problems.push(`Construction ${name}: the precision lens cannot separate the two rays within ×10^${MAX_LEVEL} (error ${r.error}°).`);
     built.push(c);
     const big = scaleEntry(entry);
     if (big) {
@@ -74,6 +80,7 @@ if (!quiet && built.length) {
       'error (°)': fmtSci(c.result.error),
       'error (″)': c.result.errorArcsec.toPrecision(2),
       steps: c.steps.length,
+      lens: c.lensLevel === null ? '—' : `×10^${c.lensLevel}`,
     }));
   console.table(rows);
 }

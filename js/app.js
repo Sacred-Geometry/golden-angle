@@ -4,6 +4,7 @@
 import { buildConstruction, scaleEntry, GOLDEN_ANGLE, fmtSci, fmtDistance, minus } from './geometry.js';
 import { Figure } from './figure.js';
 import { Ladder } from './ladder.js';
+import { Lens } from './lens.js';
 import { initPhyllotaxis } from './phyllotaxis.js';
 import { initCalipers, drawGoldenCircle } from './calipers.js';
 import { initExact } from './exact.js';
@@ -22,6 +23,7 @@ const state = {
 };
 
 const figure = new Figure($('#figure'), { readout: $('#readout') });
+const lens = new Lens($('#lens'));
 const ladder = new Ladder($('#ladder'), $('#ladder-tip'), { onSelect: (id) => { select(id); $('#explorer').scrollIntoView({ behavior: 'smooth' }); } });
 
 initPhyllotaxis($('#phyllotaxis'), $('#alpha'), $('#alpha-readout'), $('#alpha-reset'));
@@ -128,6 +130,13 @@ function select(id, { updateHash = true } = {}) {
   showOverview(true);
 }
 
+// ---------- precision lens ----------
+
+/** The lens belongs to the finished figure: it opens when a construction is shown or completed. */
+function showLens() {
+  lens.set(state.current, figure.resultRays().L);
+}
+
 // ---------- panel ----------
 
 const arcsec = (v) => `${minus((v >= 0 ? '+' : '') + (Math.abs(v) < 0.01 ? v.toPrecision(1) : v.toPrecision(2)))}″`;
@@ -162,6 +171,7 @@ function showOverview(animate) {
   const r = c.result;
   const [tierClass, tierText] = tier(r.error);
   figure.show(c.steps.length, true, animate);
+  showLens();
   $('#figure').setAttribute('aria-label', `${c.name}: finished construction, angle ${r.angle.toFixed(7)} degrees.`);
   $('#panel').innerHTML = `
     <div class="panel-head">
@@ -233,6 +243,7 @@ function goStep(i, { auto = false, quiet = false } = {}) {
   if (quiet) { /* redraw in place */ }
   const done = i === n;
   figure.show(done ? n : i + 1, done, forward && !quiet);
+  if (done) showLens(); else lens.hide();
 
   const dots = c.steps.map((_, k) => `<button type="button" class="dot${k < i ? ' past' : ''}${k === i ? ' now' : ''}" data-step="${k}" aria-label="Step ${k + 1}"></button>`).join('')
     + `<button type="button" class="dot end${done ? ' now' : ''}" data-step="${n}" aria-label="Completed"></button>`;
