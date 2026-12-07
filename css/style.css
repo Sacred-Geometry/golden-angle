@@ -188,6 +188,8 @@ main > section + section { border-top: 1px solid var(--line); }
 }
 .pick:hover { border-color: var(--gold); }
 .pick[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); box-shadow: inset 3px 0 0 var(--gold); }
+.pick-group { margin: 0.5rem 0 0; padding: 0.2rem 0.1rem; font-size: 0.78rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
+.group-row th { text-align: left; padding-top: 0.9rem; font-size: 0.8rem; letter-spacing: 0.04em; text-transform: uppercase; color: var(--muted); }
 .pick-text { display: grid; gap: 0.15rem; min-width: 0; }
 .pick-name { font-weight: 600; font-size: 0.9rem; line-height: 1.25; }
 .pick-meta { font-size: 0.78rem; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -389,6 +391,7 @@ th.num, td.num { text-align: right; }
   .explorer-grid { grid-template-columns: minmax(0, 1fr) 330px; }
   .picker { grid-column: 1 / -1; display: flex; overflow-x: auto; padding-bottom: 0.3rem; scroll-snap-type: x proximity; }
   .picker li { flex: 0 0 220px; scroll-snap-align: start; }
+  .picker .pick-group { flex: 0 0 auto; align-self: center; margin: 0; writing-mode: horizontal-tb; }
 }
 @media (max-width: 1050px) {
   .phi-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }

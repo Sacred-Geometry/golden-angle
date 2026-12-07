@@ -14,7 +14,9 @@ export function stages(den) {
 export async function initStaged(root) {
   let data;
   try {
-    data = await (await fetch('data/staged-angles.json', { cache: 'no-cache' })).json();
+    const res = await fetch('data/staged-angles.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    data = await res.json();
   } catch (err) {
     root.innerHTML = '<p class="error">Could not load <code>data/staged-angles.json</code>.</p>';
     return;

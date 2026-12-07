@@ -70,8 +70,20 @@ async function load() {
       state.list.push(c);
     } catch (err) { broken.push(err.message); console.error(err); }
   }
-  state.list.sort((a, b) => Math.abs(a.result.error) - Math.abs(b.result.error));
-  state.list.forEach((c, i) => { c.rank = i + 1; });
+  // Ranked constructions first, then each named group (data field "group"); every list is ordered by |error|.
+  const groupOrder = [];
+  for (const c of state.list) if (c.group && !groupOrder.includes(c.group)) groupOrder.push(c.group);
+  const groupIndex = (c) => (c.group ? groupOrder.indexOf(c.group) + 1 : 0);
+  state.list.sort((a, b) => groupIndex(a) - groupIndex(b) || Math.abs(a.result.error) - Math.abs(b.result.error));
+  const sizes = new Map();
+  state.list.forEach((c) => sizes.set(c.group || '', (sizes.get(c.group || '') || 0) + 1));
+  const seen = new Map();
+  state.list.forEach((c) => {
+    const key = c.group || '';
+    seen.set(key, (seen.get(key) || 0) + 1);
+    c.rank = seen.get(key);
+    c.rankOf = sizes.get(key);
+  });
   state.list.forEach((c) => { if (c.big) c.big.rank = c.rank; });
 
   if (broken.length) {
@@ -83,7 +95,7 @@ async function load() {
   renderPicker();
   renderTable();
   ladder.set(state.list);
-  $('#count').textContent = state.list.length;
+  $('#count').textContent = sizes.get('') || 0;
 
   const fromHash = decodeURIComponent(location.hash.slice(1));
   select(state.list.some((c) => c.id === fromHash) ? fromHash : state.list[0]?.id, { updateHash: false });
@@ -91,7 +103,16 @@ async function load() {
 
 function renderPicker() {
   const ul = $('#picker');
-  ul.replaceChildren(...state.list.map((c) => {
+  let lastGroup = '';
+  ul.replaceChildren(...state.list.flatMap((c) => {
+    const items = [];
+    if ((c.group || '') !== lastGroup && c.group) {
+      const h = document.createElement('li');
+      h.className = 'pick-group';
+      h.textContent = c.group;
+      items.push(h);
+    }
+    lastGroup = c.group || '';
     const li = document.createElement('li');
     li.innerHTML = `<button type="button" class="pick" data-id="${esc(c.id)}" aria-pressed="false">
         <span class="badge">${esc(c.label)}</span>
@@ -99,19 +120,25 @@ function renderPicker() {
         <span class="pick-meta">${fmtSci(c.result.error)}° · grid ${esc(c.grid ?? '—')}</span></span>
       </button>`;
     li.firstElementChild.addEventListener('click', () => select(c.id));
-    return li;
+    items.push(li);
+    return items;
   }));
 }
 
 function renderTable() {
-  $('#ranking-table tbody').innerHTML = state.list.map((c) => `<tr>
+  let lastGroup = '';
+  $('#ranking-table tbody').innerHTML = state.list.map((c) => {
+    const head = c.group && c.group !== lastGroup ? `<tr class="group-row"><th colspan="6" scope="rowgroup">${esc(c.group)}</th></tr>` : '';
+    lastGroup = c.group || '';
+    return head + `<tr>
       <td>${c.rank}</td>
       <td><a href="#${esc(c.id)}">${esc(c.label)} · ${esc(c.name)}</a></td>
       <td class="num">${c.result.angle.toFixed(9)}°</td>
       <td class="num">${fmtSci(c.result.error)}°</td>
       <td class="num">${arcsec(c.result.errorArcsec)}</td>
       <td class="num">${esc(c.grid ?? '—')}</td>
-    </tr>`).join('');
+    </tr>`;
+  }).join('');
 }
 
 window.addEventListener('hashchange', () => {
@@ -179,7 +206,7 @@ function showOverview(animate) {
     <div class="panel-head">
       <span class="badge large">${esc(c.label)}</span>
       <div>
-        <p class="eyebrow">Rank ${c.rank} of ${state.list.length}</p>
+        <p class="eyebrow">${c.group ? `${esc(c.group)} · ` : 'Rank '}${c.rank} of ${c.rankOf}</p>
         <h3>${esc(c.name)}</h3>
         ${c.formula ? `<p class="formula">${esc(c.formula)}</p>` : ''}
       </div>
