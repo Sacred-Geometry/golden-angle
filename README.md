@@ -40,6 +40,12 @@ python3 -m http.server 8000  # preview at http://localhost:8000
 
 The same check runs on GitHub for every push and pull request.
 
+**Not comfortable with JSON?** Use the [Submit a construction](https://github.com/Sacred-Geometry/golden-angle/issues/new?template=construction.yml)
+form (the page links to it too). Steps in plain words, the angle you claim, a drawing and the
+credit you want are enough; it is labelled `construction`. A maintainer turns an accepted
+submission into a data entry (see "What happens to a submission" in the guide). Pull requests are
+welcome as well.
+
 ## Files
 
 | Path | Purpose |
