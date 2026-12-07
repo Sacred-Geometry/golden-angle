@@ -130,6 +130,25 @@
         <h2 id="explorer-title">Constructions</h2>
         <p><span id="count">—</span> constructions, ranked by precision, then a group of earlier drawings. Each angle is measured <strong id="convention">clockwise from the upward ray</strong>, with the vertex at the origin O of a unit grid. The page computes every angle from the construction's own geometry.</p>
       </div>
+      <noscript>
+        <p class="small muted">The explorer, ranking chart and precision lens need JavaScript. The most precise constructions are listed here without it; the full data is in <a href="data/constructions.json" target="_blank" rel="noopener"><code>data/constructions.json</code></a>.</p>
+        <!-- static-top:start -->
+        <div class="table-scroll"><table>
+          <caption>Most precise constructions (angle measured clockwise from the upward ray; G = 137.507764°)</caption>
+          <thead><tr><th>#</th><th>Construction</th><th>Tools</th><th class="num">Angle</th><th class="num">Error</th><th class="num">Arcsec</th><th class="num">Grid</th></tr></thead>
+          <tbody>
+            <tr><td>1</td><td>A · Half-angle, doubled</td><td>3 circles, 1 line</td><td class="num">137.507764°</td><td class="num">−2.6 × 10⁻⁷°</td><td class="num">−0.00093″</td><td class="num">20</td></tr>
+            <tr><td>2</td><td>L3 · Lattice point (3264, −3563)</td><td>2 lines</td><td class="num">137.507763°</td><td class="num">−1.2 × 10⁻⁶°</td><td class="num">−0.0043″</td><td class="num">3563</td></tr>
+            <tr><td>3</td><td>L5 · Lattice point (3133, −3420)</td><td>2 lines</td><td class="num">137.507765°</td><td class="num">+1.4 × 10⁻⁶°</td><td class="num">0.0050″</td><td class="num">3420</td></tr>
+            <tr><td>4</td><td>E · Two lattice circles</td><td>2 circles</td><td class="num">137.507736°</td><td class="num">−2.8 × 10⁻⁵°</td><td class="num">−0.10″</td><td class="num">15</td></tr>
+            <tr><td>5</td><td>B · Square-root-of-two drop</td><td>2 circles, 1 line</td><td class="num">137.507705°</td><td class="num">−5.9 × 10⁻⁵°</td><td class="num">−0.21″</td><td class="num">13</td></tr>
+            <tr><td>6</td><td>L1 · Lattice point (131, −143)</td><td>2 lines</td><td class="num">137.507702°</td><td class="num">−6.2 × 10⁻⁵°</td><td class="num">−0.22″</td><td class="num">143</td></tr>
+            <tr><td>7</td><td>C · One circle, one line</td><td>1 circle</td><td class="num">137.507830°</td><td class="num">+6.6 × 10⁻⁵°</td><td class="num">0.24″</td><td class="num">6</td></tr>
+            <tr><td>8</td><td>F · 7.5° plus a 7 : 10 slope</td><td>6 circles, 4 lines</td><td class="num">137.507980°</td><td class="num">+2.2 × 10⁻⁴°</td><td class="num">0.78″</td><td class="num">10</td></tr>
+          </tbody>
+        </table></div>
+        <!-- static-top:end -->
+      </noscript>
       <div id="data-errors" class="error" hidden></div>
 
       <div class="explorer-grid">
@@ -156,6 +175,16 @@
           <output id="readout" class="readout num" aria-hidden="true"></output>
           </div>
           <p class="conv-note small muted">Two ways to measure the same angle. The default reads <strong>clockwise from the upward ray</strong>, as a compass bearing does. The switch above reads <strong>counterclockwise from +x</strong>, the textbook way, and mirrors the figure to match; the angle itself does not change. Constructions are built from Φ and φ (<a href="#phi">see the calipers</a>), and <a href="#exact">the exact methods</a> show what it takes to draw G with no error.</p>
+          <figure class="conv-diagram">
+            <svg viewBox="0 0 320 150" role="img" aria-labelledby="conv-diagram-cap" focusable="false">
+              <g class="cd-axes"><line x1="80" y1="80" x2="80" y2="14"/><line x1="240" y1="80" x2="306" y2="80"/></g>
+              <g class="cd-ray"><line x1="80" y1="80" x2="120.5" y2="124.3"/><line x1="240" y1="80" x2="195.7" y2="39.5"/></g>
+              <g class="cd-arc"><path d="M80 50 A30 30 0 0 1 100.3 102.1"/><path d="M270 80 A30 30 0 0 0 217.9 59.7"/></g>
+              <g class="cd-dots"><circle cx="80" cy="80" r="3"/><circle cx="240" cy="80" r="3"/></g>
+              <g class="cd-text"><text x="80" y="9" text-anchor="middle">up</text><text x="312" y="84" text-anchor="end">+x</text><text x="80" y="146" text-anchor="middle">clockwise from up</text><text x="240" y="146" text-anchor="middle">counterclockwise from +x</text><text x="58" y="112" text-anchor="end">137.5°</text><text x="262" y="48" text-anchor="start">137.5°</text></g>
+            </svg>
+            <figcaption id="conv-diagram-cap" class="small muted">The same 137.5° read both ways: the default (left) turns clockwise from the upward ray; the math convention (right) turns counterclockwise from +x.</figcaption>
+          </figure>
           <div id="lens" class="lens" hidden>
             <div class="lens-head">
               <h3>Precision lens</h3>

@@ -471,3 +471,14 @@ th.num, td.num { text-align: right; }
 .fold > summary .fold-close, .fold[open] > summary .fold-open { display: none; }
 .fold[open] > summary .fold-close { display: inline; }
 .fold[open] > summary { margin-bottom: 0.6rem; }
+
+/* Angle-convention diagram */
+.conv-diagram { margin: 0.6rem 0.9rem 0.7rem; max-width: 420px; }
+.conv-diagram svg { width: 100%; height: auto; display: block; font-family: var(--sans); }
+.conv-diagram .cd-axes line { stroke: var(--axis); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.conv-diagram .cd-ray line { stroke: var(--gold); stroke-width: 2.4; stroke-linecap: round; }
+.conv-diagram .cd-arc path { fill: none; stroke: var(--gold-strong); stroke-width: 1.6; }
+.conv-diagram .cd-dots circle { fill: var(--ink); }
+.conv-diagram .cd-text text { fill: var(--ink-soft); font-size: 10px; }
+.conv-diagram figcaption { margin-top: 0.3rem; line-height: 1.4; }
+noscript .table-scroll { overflow-x: auto; }
