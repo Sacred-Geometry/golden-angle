@@ -79,6 +79,7 @@
           <figcaption>Wrap the span <span class="key-a">a</span> + <span class="key-b">b</span> around a circle. The shorter arc <span class="key-b">b</span> takes φ² of the full turn, so it spans <strong>G = 360° × φ² = 360° / Φ² = 137.50776…°</strong>.</figcaption>
         </figure>
       </div>
+      <p class="prose small muted">Next: <a href="#explorer">the constructions</a> that draw G, and <a href="#exact">why none of them can be exact</a>.</p>
     </section>
 
     <section id="explorer" class="explorer" aria-labelledby="explorer-title">
@@ -103,6 +104,7 @@
           <label class="switch"><input type="checkbox" id="math-mode"> <span>Math convention: counterclockwise from +x <span class="muted">(mirrors the figure)</span></span></label>
           <output id="readout" class="readout num" aria-hidden="true"></output>
           </div>
+          <p class="conv-note small muted">Two ways to measure the same angle. The default reads <strong>clockwise from the upward ray</strong>, as a compass bearing does. The switch above reads <strong>counterclockwise from +x</strong>, the textbook way, and mirrors the figure to match; the angle itself does not change. Constructions are built from Φ and φ (<a href="#phi">see the calipers</a>), and <a href="#exact">the exact methods</a> show what it takes to draw G with no error.</p>
           <div id="lens" class="lens" hidden>
             <div class="lens-head">
               <h3>Precision lens</h3>
@@ -153,6 +155,8 @@
         <p class="aside">We report this as the paper’s claim and have not yet checked it independently. Whether combining two or more constructions, for example by intersecting or triangulating them, could reach G is a question we plan to come back to.</p>
         <p>By the same reasoning, the paper’s argument would also cover origami and marked-ruler (neusis) constructions, which solve cubic and quartic equations and so reach only algebraic values.</p>
       </div>
+
+      <p class="prose small muted">The approximate constructions are in <a href="#explorer">the explorer</a>, each with its error; the numbers behind G are in <a href="#phi">Φ and φ</a>.</p>
 
       <h3 class="subhead">Exact with other tools</h3>
       <p class="prose">The ratio G / 360° = φ² = 0.381966… is itself a compass-and-straightedge length ratio. So any tool that turns a length ratio into an angle ratio gives G exactly, in principle. Step through three of them:</p>
