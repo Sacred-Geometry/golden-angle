@@ -8,7 +8,7 @@ Live on GitHub Pages from `main`. The page has: a phyllotaxis hero; "Φ and φ" 
 ## S9
 - Added L3 (3264, −3563), F (180° − 7.5° − atan(7/10), 7.5° by three bisections, copied with the compass) and G (cos G = −(1 + √24)/8). L1, L2 and E were already in.
 - New optional `group` field on an entry. Grouped entries come after the ranking, with their own heading in the picker, table and ladder, and rank among themselves (`rank`, `rankOf` in app.js). Documented in `docs/adding-a-construction.md`.
-- Earlier drawings, each computed and matching the angle printed on it: Atalanta Fugiens (+0.058°), pentagram (−0.11°), Aureo's 2023 two-circle drawing (+0.28°), GDI 9971 (+0.39°), Hunter Hughes (−0.45°, supplied with the images, not in the brief).
+- Earlier drawings, each computed and matching the angle printed on it: Atalanta Fugiens (+0.058°), pentagram (−0.11°), Aureo's 2023 two-circle drawing (+0.28°), three circles (+0.39°), Hunter Hughes (−0.45°, supplied with the images, not in the brief).
 - Atalanta: rebuilt, not just labelled. A triangle with apex 5(2 + √2) above the square's centre gives 137.566022°, equal to the labelled 137.56602° (resolves I2). It is a reading of the drawing; the outer circle is not drawn.
 - Audit fixes: `scope="rowgroup"`, list-item role kept on the picker heading, `response.ok` check in `staged.js`.
 
@@ -16,7 +16,8 @@ Live on GitHub Pages from `main`. The page has: a phyllotaxis hero; "Φ and φ" 
 - Point labels can overlap where points sit close together (F near the bottom of the circle, B near (0, −10), A's U and T); zoom separates them.
 - The exact-tool figures have no pan or zoom.
 - Math view: step captions still say "upward axis" and use (x, y).
-- The author of the pentagram drawing is not recorded; its credit says so. GDI 9971 is Giacomo Aureo's.
+- The pentagram is credited to Johannes Memmer (Facebook comment). Freitas 2021 reports a pentagram construction by Almada Negreiros at 137.40°; not compared step by step.
+- Lattice points beyond L1, L2, L3 were considered and not added (see the S9 notes in the ledger).
 
 ## Next
 S16: triangular grid option and a hexagonal-packing note (`docs/BUILD-PLAN.md`).
