@@ -1,6 +1,6 @@
 # Handoff · golden-angle
 
-Updated 7 Dec 2026, after S6 and S7 (both merged).
+Updated 7 Dec 2026, after S8 (merged, PR 8).
 
 ## State
 Live on GitHub Pages from `main`. The page has: a phyllotaxis hero; a "Φ and φ" section (calipers, definitions, golden circle); the constructions explorer (ranked picker, SVG figure with pan and zoom, info panel, step player); the precision lens; the log-scale precision ladder; "Can a construction be exact?" (Freitas 2021 reported as the paper's claim) with three exact tools; and "Add a construction". Seven constructions: A, E, B, L1 (131, −143), C, D, L2 (11, −12). `node tools/validate.mjs` checks both data files, the ×10 drawing and the lens, and runs in CI.
@@ -13,12 +13,13 @@ Live on GitHub Pages from `main`. The page has: a phyllotaxis hero; a "Φ and φ
 ## S7
 - `js/lens-math.js` + `js/lens.js`: a lens under the figure zooms ×1 to ×10¹² at the tip of the constructed ray until the true golden-angle ray is 10 px away. Validator fails if a gap does not show within ×10¹².
 
+## S8
+- The page already had the Gelfond–Schneider paragraph (Freitas as the paper's claim) and the D2 switch, so S8 added only: a note under the figure (`.conv-note`) on both angle conventions, and links between the figure, `#phi` and `#exact`.
+
 ## Known problems
 - Point labels can overlap where points sit close together (B near (0, −10), A's U and T); zoom separates them.
-- Touch: one-finger drag scrolls the page rather than panning the figure; zoom buttons work.
 - The exact-tool figures have no pan or zoom.
 - Math view: step captions still say "upward axis" and use (x, y).
-- The lens pencil comparison assumes a 100 mm ray.
 
 ## Next
-S8 About the golden angle: a short reading section.
+S9: see `docs/BUILD-PLAN.md`.
