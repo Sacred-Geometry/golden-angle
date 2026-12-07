@@ -10,6 +10,7 @@ Live on GitHub Pages from `main`. The page has: a phyllotaxis hero; "Φ and φ" 
 - New optional `group` field on an entry. Grouped entries come after the ranking, with their own heading in the picker, table and ladder, and rank among themselves (`rank`, `rankOf` in app.js). Documented in `docs/adding-a-construction.md`.
 - Earlier drawings, each computed and matching the angle printed on it: Atalanta Fugiens (+0.058°), pentagram (−0.11°), Aureo's 2023 two-circle drawing (+0.28°), three circles (+0.39°), Hunter Hughes (−0.45°, supplied with the images, not in the brief).
 - Atalanta: rebuilt, not just labelled. A triangle with apex 5(2 + √2) above the square's centre gives 137.566022°, equal to the labelled 137.56602° (resolves I2). It is a reading of the drawing; the outer circle is not drawn.
+- Accuracy: `fmtAccuracy(error)` in geometry.js = 100 × (1 − |error| ÷ G), two significant figures of the shortfall (99.987%, 99.99999914%). Shown in the picker, the info panel and the table; the table has a note giving the formula.
 - Audit fixes: `scope="rowgroup"`, list-item role kept on the picker heading, `response.ok` check in `staged.js`.
 
 ## Known problems
