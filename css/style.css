@@ -88,7 +88,7 @@ h1, h2, h3, h4 { font-weight: 500; line-height: 1.15; margin: 0; letter-spacing:
 .site-header nav a { color: var(--muted); text-decoration: none; font-size: 0.88rem; }
 .site-header nav a:hover { color: var(--ink); }
 
-main > section { max-width: 1280px; margin: 0 auto; padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 4vw, 2.5rem); }
+main > section { max-width: 1280px; margin: 0 auto; padding: clamp(1.25rem, 3vw, 2.25rem) clamp(1rem, 4vw, 2.5rem); }
 main > section + section { border-top: 1px solid var(--line); }
 
 .site-footer { max-width: 1280px; margin: 0 auto; padding: 2rem clamp(1rem, 4vw, 2.5rem) 3rem; border-top: 1px solid var(--line); font-size: 0.95rem; }
