@@ -1,0 +1,78 @@
+#!/usr/bin/env node
+// Checks data/constructions.json: every construction must build, every name
+// must resolve, and each computed angle must match its "expected" value.
+//
+//   node tools/validate.mjs            check and print the ranking
+//   node tools/validate.mjs --quiet    check only
+//
+// It runs the same geometry engine as the page (js/geometry.js).
+
+import { readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import { dirname, join } from 'node:path';
+import { buildConstruction, GOLDEN_ANGLE, fmtSci } from '../js/geometry.js';
+
+const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+const quiet = process.argv.includes('--quiet');
+const REQUIRED = ['id', 'label', 'name', 'summary', 'credit', 'steps'];
+const DEFAULT_TOLERANCE = 1e-6; // degrees
+
+let data;
+try {
+  data = JSON.parse(await readFile(join(root, 'data/constructions.json'), 'utf8'));
+} catch (err) {
+  console.error(`data/constructions.json is not valid JSON:\n  ${err.message}`);
+  process.exit(1);
+}
+
+const problems = [];
+const built = [];
+const seen = new Set();
+
+if (!Array.isArray(data.constructions)) problems.push('The file needs a "constructions" list.');
+
+for (const entry of data.constructions || []) {
+  const name = entry && entry.id ? `"${entry.id}"` : '(no id)';
+  for (const key of REQUIRED) if (!entry || entry[key] === undefined) problems.push(`Construction ${name} is missing "${key}".`);
+  if (entry && entry.id) {
+    if (!/^[A-Za-z0-9_-]+$/.test(entry.id)) problems.push(`Construction ${name}: "id" may use only letters, digits, - and _ (it becomes the page link #${entry.id}).`);
+    if (seen.has(entry.id)) problems.push(`Two constructions share the id ${name}.`);
+    seen.add(entry.id);
+  }
+  try {
+    const c = buildConstruction(entry);
+    const exp = entry.expected && entry.expected.angle;
+    if (typeof exp === 'number') {
+      const tol = entry.expected.tolerance ?? DEFAULT_TOLERANCE;
+      if (Math.abs(c.result.angle - exp) > tol) {
+        problems.push(`Construction ${name}: computed angle ${c.result.angle.toFixed(10)}° but "expected" says ${exp}° (tolerance ${tol}°).`);
+      }
+    }
+    built.push(c);
+  } catch (err) {
+    problems.push(err.message);
+  }
+}
+
+if (!quiet && built.length) {
+  console.log(`Golden angle G = ${GOLDEN_ANGLE.toFixed(12)}°\n`);
+  const rows = built
+    .sort((a, b) => Math.abs(a.result.error) - Math.abs(b.result.error))
+    .map((c, i) => ({
+      rank: i + 1,
+      id: c.id,
+      name: c.name,
+      angle: c.result.angle.toFixed(10),
+      'error (°)': fmtSci(c.result.error),
+      'error (″)': c.result.errorArcsec.toPrecision(2),
+      steps: c.steps.length,
+    }));
+  console.table(rows);
+}
+
+if (problems.length) {
+  console.error(`\n${problems.length} problem(s):`);
+  for (const p of problems) console.error(`  • ${p}`);
+  process.exit(1);
+}
+console.log(`\nAll ${built.length} constructions build and match their expected angles.`);
