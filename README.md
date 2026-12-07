@@ -47,6 +47,7 @@ The same check runs on GitHub for every push and pull request.
 | `js/phyllotaxis.js` | Seed-spiral figure at the top. |
 | `tools/validate.mjs` | Data check (Node 18+, no dependencies). |
 | `docs/adding-a-construction.md` | Data format reference. |
+| `AGENTS.md`, `CLAUDE.md`, `.claude/commands/`, `docs/BUILD-PLAN.md`, `docs/HANDOFF.md` | Session kit for coding agents (`/start-session S<n>`, `/end-session`). |
 
 No build step and no dependencies: it is plain HTML, CSS and JavaScript modules.
 
