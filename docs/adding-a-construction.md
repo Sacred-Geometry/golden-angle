@@ -8,7 +8,7 @@ error yourself.
 ## Conventions
 
 - Unit grid, vertex **O = (0, 0)**. `O` always exists; you don't define it.
-- The angle is measured **clockwise from the upward ray** (+y) to the result ray **OQ**.
+- The angle is measured **clockwise from the upward ray** (+y) to the result ray **OQ**. The page has a switch for the math convention (counterclockwise from +x); it reflects the figure in the line y = x for display, so data is always written in the convention above.
 - The golden angle is G = 360° × φ² = 360° / Φ² = 137.50776405…°, where Φ = 1.618… and
   φ = 0.618… (capital Φ for the golden ratio, small φ for its reciprocal, everywhere on the site).
 - Credit the site's author as **Giacomo Aureo**.
@@ -111,6 +111,17 @@ Segments and rays can also be used in `on` (they act as full lines there).
   opening), `"grid"` (dotted: an existing grid line), `"hidden"` (used in `on` but not drawn).
 - `"labelAt"` on points: `n`, `ne` (default), `e`, `se`, `s`, `sw`, `w`, `nw`.
 - `"label"` on points: different text from the name, or `false` for no label.
+
+### Optional ×10 drawing
+
+An entry can add a `scaled` block, which gives the page a "Draw at ×10 for paper" switch:
+
+```json
+"scaled": { "factor": 10, "label": "×10 drawing", "grid": 60,
+            "notes": ["…"], "steps": ["caption 1", "caption 2", "…"] }
+```
+
+The page multiplies every `at`, `radius` and line `x`/`y` by `factor`. `steps` gives one caption per step with the scaled numbers (same count as `steps`; omit it to keep the originals). `grid` and `notes` are optional overrides. The validator builds the scaled drawing and checks that it gives the same angle.
 
 ### Caption placeholders
 

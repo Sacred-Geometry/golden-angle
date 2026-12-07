@@ -10,7 +10,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { buildConstruction, GOLDEN_ANGLE, fmtSci } from '../js/geometry.js';
+import { buildConstruction, scaleEntry, GOLDEN_ANGLE, fmtSci } from '../js/geometry.js';
 import { DRAWINGS } from '../js/exact-drawings.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -50,6 +50,13 @@ for (const entry of data.constructions || []) {
       }
     }
     built.push(c);
+    const big = scaleEntry(entry);
+    if (big) {
+      const b = buildConstruction(big);
+      if (Math.abs(b.result.angle - c.result.angle) > 1e-9) {
+        problems.push(`Construction ${name}: the "scaled" drawing gives ${b.result.angle.toFixed(10)}° but the unit drawing gives ${c.result.angle.toFixed(10)}°.`);
+      }
+    }
   } catch (err) {
     problems.push(err.message);
   }

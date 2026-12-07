@@ -33,6 +33,7 @@ export class Figure {
     this.view = { cx: 0, cy: 0, scale: 20 };
     this.size = { w: 600, h: 600 };
     this.userMoved = false;
+    this.math = false; // true: mirrored so the angle runs counterclockwise from +x
 
     this.layers = {};
     for (const name of ['grid', 'axes', 'shapes', 'angle', 'points']) {
@@ -52,6 +53,19 @@ export class Figure {
     if (!this.userMoved) this.fit(false);
     else this.render(false);
   }
+
+  /** Math convention: reflect in the line y = x, so the angle reads counterclockwise from +x. */
+  setMath(on) {
+    if (this.math === !!on) return;
+    this.math = !!on;
+    this.userMoved = false;
+    this.fit(false);
+  }
+
+  /** Math (x, y) to the screen-space pair (a, b) the view works in. */
+  tp(x, y) { return this.math ? [y, x] : [x, y]; }
+  /** Math (x, y) to pixels. */
+  px(x, y) { const [a, b] = this.tp(x, y); return [this.toX(a), this.toY(b)]; }
 
   /** Show a construction. */
   set(c) {
@@ -80,7 +94,8 @@ export class Figure {
 
   bounds() {
     const b = { x0: 0, x1: 0, y0: 0, y1: 0 };
-    const add = (x, y) => {
+    const add = (mx, my) => {
+      const [x, y] = this.tp(mx, my);
       b.x0 = Math.min(b.x0, x); b.x1 = Math.max(b.x1, x);
       b.y0 = Math.min(b.y0, y); b.y1 = Math.max(b.y1, y);
     };
@@ -135,7 +150,9 @@ export class Figure {
     this.svg.addEventListener('pointermove', (e) => {
       const r = this.svg.getBoundingClientRect();
       if (this.readout && e.pointerType !== 'touch') {
-        const p = this.fromScreen(e.clientX - r.left, e.clientY - r.top);
+        const q = this.fromScreen(e.clientX - r.left, e.clientY - r.top);
+        const [mx, my] = this.tp(q.x, q.y);
+        const p = { x: mx, y: my };
         const d = Math.max(0, Math.min(4, Math.ceil(-Math.log10(1 / this.view.scale)) + 1));
         this.readout.textContent = minus(`x ${p.x.toFixed(d)}   y ${p.y.toFixed(d)}`);
       }
@@ -199,6 +216,11 @@ export class Figure {
     const ox = this.toX(0);
     const oy = this.toY(0);
     el('path', { d: `M0 ${oy}H${w}M${ox} 0V${h}`, class: 'axis' }, ax);
+    // Name the axes, since the reflected view puts x on the vertical.
+    const xEnd = this.math ? [Math.min(Math.max(ox + 10, 10), w - 10), 12] : [w - 12, Math.min(Math.max(oy - 8, 12), h - 6)];
+    const yEnd = this.math ? [w - 12, Math.min(Math.max(oy - 8, 12), h - 6)] : [Math.min(Math.max(ox + 10, 10), w - 10), 12];
+    el('text', { x: xEnd[0], y: xEnd[1], class: 'axis-name' }, ax).textContent = 'x';
+    el('text', { x: yEnd[0], y: yEnd[1], class: 'axis-name' }, ax).textContent = 'y';
     const ly = Math.min(Math.max(oy + 14, 14), h - 6);
     const lx = Math.min(Math.max(ox - 6, 30), w - 4);
     for (let x = Math.ceil(tl.x / major) * major; x <= br.x; x += major) {
@@ -219,7 +241,11 @@ export class Figure {
   }
 
   /** Clip the line p + t·d to the view: returns [tMin, tMax] or null. */
-  clip(p, d, tMin = -Infinity, tMax = Infinity) {
+  clip(p0, d0, tMin = -Infinity, tMax = Infinity) {
+    const [px, py] = this.tp(p0.x, p0.y);
+    const [dx, dy] = this.tp(d0.x, d0.y);
+    const p = { x: px, y: py };
+    const d = { x: dx, y: dy };
     const r = this.rect();
     for (const [pv, dv, lo, hi] of [[p.x, d.x, r.x0, r.x1], [p.y, d.y, r.y0, r.y1]]) {
       if (Math.abs(dv) < 1e-15) { if (pv < lo || pv > hi) return null; continue; }
@@ -233,29 +259,43 @@ export class Figure {
   }
 
   pathLine(p, d, t0, t1) {
-    return `M${this.toX(p.x + t0 * d.x)} ${this.toY(p.y + t0 * d.y)}L${this.toX(p.x + t1 * d.x)} ${this.toY(p.y + t1 * d.y)}`;
+    const [x0, y0] = this.px(p.x + t0 * d.x, p.y + t0 * d.y);
+    const [x1, y1] = this.px(p.x + t1 * d.x, p.y + t1 * d.y);
+    return `M${x0} ${y0}L${x1} ${y1}`;
   }
 
   drawShape(o, cls) {
     let d = '';
     if (o.kind === 'circle') {
-      const cx = this.toX(o.cx);
-      const cy = this.toY(o.cy);
+      const [cx, cy] = this.px(o.cx, o.cy);
       const r = o.r * this.view.scale;
+      // On screen the pen starts at (cx + r, cy) and turns counterclockwise; reflected, it turns the other way.
+      const flag = this.math ? 1 : 0;
+      const turn = flag ? 1 : -1;
+      let sweepDeg = 360;
+      let start = [1, 0];
       if (o.arcMid !== undefined) {
         const a0 = o.arcMid - o.arcSweep / 2;
         const a1 = o.arcMid + o.arcSweep / 2;
         const large = o.arcSweep > Math.PI ? 1 : 0;
-        d = `M${cx + r * Math.cos(a0)} ${cy - r * Math.sin(a0)}A${r} ${r} 0 ${large} 0 ${cx + r * Math.cos(a1)} ${cy - r * Math.sin(a1)}`;
+        const [x0, y0] = this.px(o.cx + o.r * Math.cos(a0), o.cy + o.r * Math.sin(a0));
+        const [x1, y1] = this.px(o.cx + o.r * Math.cos(a1), o.cy + o.r * Math.sin(a1));
+        // A math arc runs counterclockwise (a0 to a1); the screen flag follows the reflection.
+        d = `M${x0} ${y0}A${r} ${r} 0 ${large} ${flag} ${x1} ${y1}`;
+        sweepDeg = (o.arcSweep * 180) / Math.PI;
+        start = [(x0 - cx) / r, (y0 - cy) / r];
       } else {
-        d = `M${cx + r} ${cy}A${r} ${r} 0 1 0 ${cx - r} ${cy}A${r} ${r} 0 1 0 ${cx + r} ${cy}`;
+        d = `M${cx + r} ${cy}A${r} ${r} 0 1 ${flag} ${cx - r} ${cy}A${r} ${r} 0 1 ${flag} ${cx + r} ${cy}`;
       }
+      if (cls.includes('is-new')) this.drawCompass(cx, cy, r, start, turn * sweepDeg, cls.includes('enter'));
     } else if (o.kind === 'line') {
       const t = this.clip({ x: o.x, y: o.y }, { x: o.dx, y: o.dy });
       if (!t) return;
       d = this.pathLine({ x: o.x, y: o.y }, { x: o.dx, y: o.dy }, t[0], t[1]);
     } else if (o.kind === 'segment') {
-      d = `M${this.toX(o.a.x)} ${this.toY(o.a.y)}L${this.toX(o.b.x)} ${this.toY(o.b.y)}`;
+      const [x0, y0] = this.px(o.a.x, o.a.y);
+      const [x1, y1] = this.px(o.b.x, o.b.y);
+      d = `M${x0} ${y0}L${x1} ${y1}`;
     } else if (o.kind === 'ray') {
       const dir = { x: o.b.x - o.a.x, y: o.b.y - o.a.y };
       const t = this.clip(o.a, dir, 0);
@@ -266,8 +306,7 @@ export class Figure {
   }
 
   drawPoint(o, cls) {
-    const x = this.toX(o.x);
-    const y = this.toY(o.y);
+    const [x, y] = this.px(o.x, o.y);
     const g = el('g', { class: `${cls} point` }, this.layers.points);
     el('title', {}, g).textContent = `${o.id} = (${minus(o.x.toFixed(6))}, ${minus(o.y.toFixed(6))})`;
     el('circle', { cx: x, cy: y, r: 4.5, class: 'dot' }, g);
@@ -280,6 +319,19 @@ export class Figure {
       class: 'label',
       'text-anchor': ox > 0 ? 'start' : ox < 0 ? 'end' : 'middle',
     }, g).textContent = label;
+  }
+
+  /** A compass at the centre of the circle being drawn: needle at the centre, pencil leg swinging round with the pen. */
+  drawCompass(cx, cy, r, [ux, uy], sweepDeg, animate) {
+    const g = el('g', { class: `compass${animate ? ' enter' : ''}` }, this.layers.points);
+    el('circle', { cx, cy, r: 6, class: 'compass-needle' }, g);
+    const leg = el('g', { class: 'compass-leg' }, g);
+    leg.style.setProperty('--sweep', `${sweepDeg}deg`);
+    leg.style.transformOrigin = `${cx}px ${cy}px`;
+    el('line', { x1: cx, y1: cy, x2: cx + ux * r, y2: cy + uy * r }, leg);
+    el('circle', { cx: cx + ux * r, cy: cy + uy * r, r: 3.5, class: 'compass-pencil' }, leg);
+    // At rest the leg stands where the pen stopped.
+    leg.style.transform = `rotate(${sweepDeg}deg)`;
   }
 
   /** The two rays of the finished angle, drawn to the same length. */
@@ -296,28 +348,32 @@ export class Figure {
     const r = this.c.result;
     const { V, F, T, L } = this.resultRays();
     const g = el('g', { class: `result${animate ? ' enter' : ''}` }, this.layers.angle);
-    const vx = this.toX(V.x);
-    const vy = this.toY(V.y);
+    const [vx, vy] = this.px(V.x, V.y);
     const rad = Math.min(Math.max(L * this.view.scale * 0.22, 28), 72);
-    const unit = (P) => { const dx = this.toX(P.x) - vx; const dy = this.toY(P.y) - vy; const n = Math.hypot(dx, dy); return [dx / n, dy / n]; };
+    const unit = (P) => { const [qx, qy] = this.px(P.x, P.y); const dx = qx - vx; const dy = qy - vy; const n = Math.hypot(dx, dy); return [dx / n, dy / n]; };
     const [fx, fy] = unit(F);
     const [tx, ty] = unit(T);
     const large = r.angle > 180 ? 1 : 0;
     el('path', {
-      d: `M${vx} ${vy}L${vx + fx * rad} ${vy + fy * rad}A${rad} ${rad} 0 ${large} 1 ${vx + tx * rad} ${vy + ty * rad}Z`,
+      d: `M${vx} ${vy}L${vx + fx * rad} ${vy + fy * rad}A${rad} ${rad} 0 ${large} ${this.math ? 0 : 1} ${vx + tx * rad} ${vy + ty * rad}Z`,
       class: 'wedge',
     }, g);
-    el('path', { d: `M${this.toX(F.x)} ${this.toY(F.y)}L${vx} ${vy}L${this.toX(T.x)} ${this.toY(T.y)}`, class: 'result-ray', pathLength: 1 }, g);
+    const [fX, fY] = this.px(F.x, F.y);
+    const [tX, tY] = this.px(T.x, T.y);
+    el('path', { d: `M${fX} ${fY}L${vx} ${vy}L${tX} ${tY}`, class: 'result-ray', pathLength: 1 }, g);
     // Label on the bisector, outside the wedge.
-    const fromBearing = Math.atan2(F.x - V.x, F.y - V.y);
-    const mid = fromBearing + ((r.angle / 2) * Math.PI) / 180;
-    const lx = vx + Math.sin(mid) * (rad + 14);
-    const ly = vy - Math.cos(mid) * (rad + 14);
+    let bx = fx + tx;
+    let by = fy + ty;
+    const bn = Math.hypot(bx, by);
+    if (bn < 1e-9) { bx = -fy; by = fx; } else { bx /= bn; by /= bn; }
+    if (r.angle > 180) { bx = -bx; by = -by; }
+    const lx = vx + bx * (rad + 14);
+    const ly = vy + by * (rad + 14);
     el('text', {
       x: lx,
       y: ly + 5,
       class: 'angle-label',
-      'text-anchor': Math.sin(mid) > 0.2 ? 'start' : Math.sin(mid) < -0.2 ? 'end' : 'middle',
+      'text-anchor': bx > 0.2 ? 'start' : bx < -0.2 ? 'end' : 'middle',
     }, g).textContent = `${r.angle.toFixed(7)}°`;
   }
 }

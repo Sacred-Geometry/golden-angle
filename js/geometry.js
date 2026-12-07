@@ -95,6 +95,39 @@ function intersect(o1, o2) {
 // ---------- construction builder ----------
 
 /**
+ * The same construction drawn `factor` times larger, from the entry's optional "scaled" block:
+ * {"factor": 10, "label": "×10 drawing", "grid": 60, "steps": ["caption", …]}.
+ * Every coordinate and radius is multiplied; "steps" gives the captions with the scaled numbers.
+ * The angle is unchanged. Returns null when the entry has no "scaled" block.
+ */
+export function scaleEntry(entry) {
+  const sc = entry && entry.scaled;
+  if (!sc) return null;
+  const k = sc.factor;
+  if (!(k > 0)) throw new ConstructionError(`Construction "${entry.id}": "scaled.factor" must be a positive number.`);
+  if (sc.steps && sc.steps.length !== entry.steps.length) {
+    throw new ConstructionError(`Construction "${entry.id}": "scaled.steps" needs ${entry.steps.length} captions (has ${sc.steps.length}).`);
+  }
+  const { scaled, ...rest } = entry;
+  return {
+    ...rest,
+    grid: sc.grid ?? (typeof entry.grid === 'number' ? entry.grid * k : entry.grid),
+    notes: sc.notes ?? entry.notes,
+    steps: entry.steps.map((st, i) => ({
+      text: sc.steps ? sc.steps[i] : st.text,
+      draw: (st.draw || []).map((d) => {
+        const o = { ...d };
+        if (Array.isArray(o.at)) o.at = o.at.map((v) => v * k);
+        if (typeof o.radius === 'number') o.radius *= k;
+        if ('line' in o) { if (typeof o.x === 'number') o.x *= k; if (typeof o.y === 'number') o.y *= k; }
+        return o;
+      }),
+    })),
+  };
+}
+
+
+/**
  * Build one construction from its JSON entry.
  * Returns { ...entry, steps: [{ text, caption, elements }], objects, result }.
  * Throws ConstructionError with a readable message if the data is wrong.

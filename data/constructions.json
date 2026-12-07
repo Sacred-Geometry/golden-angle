@@ -225,6 +225,20 @@
       ],
       "expected": { "angle": 137.5078305 },
       "result": { "vertex": "O", "from": "U", "to": "Q" },
+      "scaled": {
+        "factor": 10,
+        "label": "×10 drawing",
+        "grid": 60,
+        "notes": [
+          "Every length is ten times the unit drawing: the circle meets y = −10 where (x + 50)² + 100 = 3600, so x = 10·(√35 − 5) = 9.1608…. The angle is the same, and Q sits ten times farther from O, so the width of a pencil line is a smaller share of every length."
+        ],
+        "steps": [
+          "Mark the centre C = (−50, 0).",
+          "Draw the circle with centre C through the grid point E = (10, 0). Its radius is 60.",
+          "Draw the horizontal grid line y = −10. The circle meets it on the right at Q = (10·(√35 − 5), −10) ≈ {Q}.",
+          "Mark U = (0, 60) on the upward axis and draw the ray from O through Q. The angle from OU to that ray is the golden angle to within 0.24 arcseconds."
+        ]
+      },
       "steps": [
         {
           "text": "Mark the centre C = (−5, 0).",

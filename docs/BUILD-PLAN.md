@@ -12,7 +12,7 @@ Mirrors the public steps in the owner's ledger. One step is one session and one 
 - [ ] S5 Merge the first build with the session kit, then turn on Pages (owner, with chat)
 
 ## Phase 2 · Player and precision
-- [ ] S6 Step player: drawing animation and the ×10 drawing (Sonnet · medium)
+- [x] S6 Step player: ×10 drawing of C, compass, Play, math-convention switch (Sonnet · medium)
 - [ ] S7 Precision lens on the figure (Sonnet · high)
 
 ## Phase 3 · Background and more constructions
