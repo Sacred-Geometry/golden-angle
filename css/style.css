@@ -474,7 +474,7 @@ th.num, td.num { text-align: right; }
 
 /* Angle-convention diagram */
 .conv-diagram { margin: 0.6rem 0.9rem 0.7rem; max-width: 420px; }
-.conv-diagram svg { width: 100%; height: auto; display: block; font-family: var(--sans); }
+.conv-diagram svg { width: 100%; height: auto; color: var(--ink-soft); display: block; font-family: var(--sans); }
 .conv-diagram .cd-axes line { stroke: var(--axis); stroke-width: 1.2; stroke-dasharray: 3 3; }
 .conv-diagram .cd-ray line { stroke: var(--gold); stroke-width: 2.4; stroke-linecap: round; }
 .conv-diagram .cd-arc path { fill: none; stroke: var(--gold-strong); stroke-width: 1.6; }
