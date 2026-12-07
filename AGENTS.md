@@ -1,0 +1,50 @@
+# AGENTS.md · golden-angle
+
+Canonical notes for any coding agent. Claude Code reads them through CLAUDE.md. Keep this file short; `/end-session` updates it only when something durable changes. The day-to-day state lives in `docs/HANDOFF.md`.
+
+## Project
+
+**Golden Angle**: Compass-and-straightedge constructions of the golden angle (360°/φ² ≈ 137.50776°), ranked by accuracy, each with a step-by-step player.
+Live: https://sacred-geometry.github.io/golden-angle/ (GitHub Pages, `main`, root).
+
+Part of the Sacred Geometry pages with [Nine Square](https://github.com/Sacred-Geometry/nine-square). The pages share one page shell, figure engine and step player: a shared feature is built once in the lead page, then ported with the same element ids, CSS classes and function names.
+
+The session that builds the page adds its own notes below: files, the data format, the main function names.
+
+### Page notes (first build, S2)
+
+- **Files.** `index.html` · `css/style.css` (all styles, light + dark via `prefers-color-scheme`) · `js/geometry.js` (engine, no DOM, shared with Node) · `js/figure.js` (SVG figure) · `js/app.js` (picker, panel, step player) · `js/ladder.js` (log-scale precision chart) · `js/phyllotaxis.js` (hero) · `data/constructions.json` (the only content file) · `tools/validate.mjs` + `.github/workflows/validate.yml` · `docs/adding-a-construction.md` (full data format; `CONTRIBUTING.md` points to it).
+- **Data.** `{"version":1,"constructions":[{id,label,name,formula,summary,grid,tools,credit,notes[],expected:{angle,tolerance},result:{vertex,from,to},steps:[{text,draw:[…]}]}]}`. Each draw item has exactly one kind key whose value is its name: `point` (`at` [x,y] or `on` [a,b] + `pick` right/left/upper/lower/{near}/{far}), `circle` (`center` + `radius` | `through` | `compass` [P,Q]; optional `arc` {around, sweep}), `line` (`x` | `y` | `through`+`dir` | `through` [P,Q]), `segment` (`from`,`to`), `ray` (`from`,`through`). Optional `style` main/light/compass/grid/hidden and `labelAt`. Captions take `{P}`, `{len:A,B}`, `{angle:A,O,B}`, `{result}`, `{error}`. `O` = (0,0) is built in.
+- **Angles are computed, never stored.** `buildConstruction(entry)` returns `{…entry, steps:[{text, caption, elements}], objects: Map, result:{angle, error, errorArcsec, oneMillimetreAt, vertex, from, to}}`. `expected.angle` is only a regression check for the validator. The page sorts by |error|.
+- **Main names.** geometry.js: `GOLDEN_ANGLE`, `PHI`, `buildConstruction`, `clockwiseAngle`, `bearing`, `fmtNum`, `fmtSci`, `fmtPoint`, `fmtDistance`, `minus`, `ConstructionError`. figure.js: `class Figure` with `set(c)`, `show(count, completed, animate)`, `fit()`, `zoom(f)`, `render()`. app.js: `select(id)`, `showOverview()`, `goStep(i)` (i = 0…n−1 steps, n = Completed). ladder.js: `class Ladder` with `set(list)`, `select(id)`.
+- **Ids/classes the CSS relies on.** `#picker .pick[aria-pressed]`, `#figure`, `.figure-tools`, `#panel`, `.stats`, `.dots .dot.now/.past/.end`, `.step-nav`, `#ladder`, shape classes `.shape.style-*`, `.is-new`, `.enter`, `.result .wedge/.result-ray/.angle-label`.
+- **Local preview** needs a server (`python3 -m http.server`); the page fetches the JSON and uses ES modules.
+
+## Ground rules
+
+- No build step. Static HTML, CSS and JavaScript that GitHub Pages serves from the root of `main`. A library only from a CDN, pinned to an exact version.
+- Content lives in data files, not in page code, so adding an item never needs a code change. Document every data format in `CONTRIBUTING.md`.
+- Keep exact values (surds, fractions) in the data and compute decimals from them. Say which unit every number uses.
+- Fast and readable on a 375 px phone and in dark mode; every control works from the keyboard.
+- Search large files and read only the ranges you need. Never read a large file whole.
+
+## Session loop
+
+The owner plans work in a private ledger. Its link is at the top of every brief. One step is one session and one pull request.
+
+- **Start:** the owner pastes `Ledger: <link>`, `/start-session S<n>` and a brief (`.claude/commands/start-session.md`).
+- **End:** `/end-session` rewrites `docs/HANDOFF.md` and prints a `ledger-sync` JSON block. The owner pastes it into the ledger (`.claude/commands/end-session.md`).
+- **Private steps:** the brief only points to the ledger. Read the item there with the claude-artifacts tools: `read_artifact` for the page, then `db_get` on `ga-items/S<n>`. If you can't reach it, stop and ask. Nothing from a private step goes into this repo, a commit message, a branch name or a PR.
+- Step list: `docs/BUILD-PLAN.md` (public steps only). Current state: `docs/HANDOFF.md`.
+
+## Outside audits
+
+Outside audits and readings from NVIDIA and the OpenRouter free tier are set up for this environment. Run them at milestones (the brief says so on the last step of a phase) and before a Pages release, not every session. Use discretion: not every note is correct or relevant. Check each note against the code, fix what holds up, report real problems as new issues in `ledger-sync`, and list dismissed notes with a one-line reason. Send no private ledger content to them.
+
+## Model and effort
+
+The owner sets these before pasting the brief. Opus 5.5 · high: a figure engine or geometry built for the first time, page architecture. Sonnet 5.5 · high: validators, many items at once. Sonnet 5.5 · medium: most features and ports. Haiku 5.5 · low: docs and small text changes.
+
+## Uploads
+
+Changes to two or more files from chat arrive as a zip. `.github/workflows/unpack-zip.yml` unpacks any `*.zip` pushed to the root of `main` into the repo, then deletes it.

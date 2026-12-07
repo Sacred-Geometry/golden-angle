@@ -1,0 +1,127 @@
+# Adding a construction
+
+Every construction on the page is one entry in [`data/constructions.json`](../data/constructions.json).
+You describe the steps and what each step draws. The page computes the coordinates, draws the
+figure, measures the angle and slots the construction into the ranking. You never type in the
+error yourself.
+
+## Conventions
+
+- Unit grid, vertex **O = (0, 0)**. `O` always exists; you don't define it.
+- The angle is measured **clockwise from the upward ray** (+y) to the result ray **OQ**.
+- The golden angle is G = 360° / φ² = 137.50776405…°.
+
+## Quick start
+
+1. Copy an existing entry that looks similar (for example `"D"`, two circles) and paste it as a
+   new item in the `"constructions"` list. Mind the commas between entries.
+2. Give it a unique `id` (letters, digits, `-`, `_`). It becomes the page link `#id`.
+3. Edit the steps.
+4. Check it:
+
+   ```sh
+   node tools/validate.mjs
+   ```
+
+   It prints the ranking with every computed angle, or explains exactly which step is wrong.
+   On GitHub the same check runs automatically on every push and pull request.
+5. Preview it:
+
+   ```sh
+   python3 -m http.server 8000
+   # open http://localhost:8000/#your-id
+   ```
+
+   (Opening `index.html` straight from disk won't work: browsers block loading the data file that way.)
+
+## Entry fields
+
+| Field | Required | What it is |
+| --- | --- | --- |
+| `id` | yes | Unique id, used in the link `#id`. |
+| `label` | yes | Short badge text, 1–3 characters (`A`, `L1`, …). |
+| `name` | yes | Title shown on the button and panel. |
+| `summary` | yes | One or two sentences under the title. |
+| `credit` | yes | Who found it, or where it comes from. |
+| `steps` | yes | The ordered list of steps (below). |
+| `formula` | no | The key identity, e.g. `cos G = (√2 − 11) / 13`. |
+| `grid` | no | Largest coordinate or radius used. |
+| `tools` | no | Plain description, e.g. `2 circles, 1 line`. |
+| `notes` | no | List of paragraphs shown under "Why it works". |
+| `result` | no | `{ "vertex": "O", "from": "U", "to": "Q" }`. Which points make the finished angle. `vertex` defaults to `O`, `to` defaults to `Q`, and without `from` the reference is the upward ray. |
+| `expected` | no | `{ "angle": 137.5077… }`. The validator fails if the computed angle drifts from this by more than `tolerance` (default 1e-6°). Add it once your construction is right, so later edits can't silently break it. |
+
+## Steps
+
+```json
+{
+  "text": "Draw the horizontal line through L. It meets Γ on the right at Q ≈ {Q}.",
+  "draw": [
+    { "line": "h", "through": "L", "dir": "horizontal" },
+    { "point": "Q", "on": ["h", "Γ"], "pick": "right" }
+  ]
+}
+```
+
+`text` is the caption. `draw` lists what appears in that step, in order. Each item has exactly
+one *kind* key (`point`, `circle`, `line`, `segment`, `ray`); its value is the item's name, which
+later items use to refer to it. A point's name is also its label on the figure.
+
+Anywhere a point is expected you can give a name (`"T"`) or raw coordinates (`[0, 20]`).
+
+### point
+
+| Form | Meaning |
+| --- | --- |
+| `{ "point": "S", "at": [2, 7] }` | A fixed point. |
+| `{ "point": "Q", "on": ["κ", "Γ"], "pick": "right" }` | Where two circles/lines meet. |
+
+`pick` chooses between two crossings: `"right"`, `"left"`, `"upper"`, `"lower"`,
+`{ "near": "U" }` or `{ "far": "U" }`. It can be left out when there is only one crossing.
+
+### circle
+
+| Form | Meaning |
+| --- | --- |
+| `{ "circle": "Γ", "center": "O", "radius": 19 }` | Numeric radius. |
+| `{ "circle": "κ", "center": "C", "through": "E" }` | Through a point. |
+| `{ "circle": "κ", "center": "T", "compass": ["T", "S"] }` | Radius = distance between two points (a compass opened from T to S). |
+
+Add `"arc": { "around": "H", "sweep": 50 }` to draw only a 50° arc centred on the direction of H,
+like a compass swing. `around` may name a point defined later in the same step.
+
+### line, segment, ray
+
+| Form | Meaning |
+| --- | --- |
+| `{ "line": "x=1", "x": 1 }` | Vertical grid line. |
+| `{ "line": "y=−1", "y": -1 }` | Horizontal grid line. |
+| `{ "line": "h", "through": "H", "dir": "horizontal" }` | Horizontal (or `"vertical"`) through a point. |
+| `{ "line": "l", "through": ["A", "B"] }` | Through two points. |
+| `{ "segment": "OQ", "from": "O", "to": "Q" }` | Segment. |
+| `{ "ray": "OQ", "from": "O", "through": "Q" }` | Ray to the edge of the view. |
+
+Segments and rays can also be used in `on` (they act as full lines there).
+
+### Optional look
+
+- `"style"`: `"main"` (default), `"light"` (thin helper), `"compass"` (dashed gold: a compass
+  opening), `"grid"` (dotted: an existing grid line), `"hidden"` (used in `on` but not drawn).
+- `"labelAt"` on points: `n`, `ne` (default), `e`, `se`, `s`, `sw`, `w`, `nw`.
+- `"label"` on points: different text from the name, or `false` for no label.
+
+### Caption placeholders
+
+| Placeholder | Becomes |
+| --- | --- |
+| `{Q}` | Coordinates of point Q, e.g. `(8.7810, −9.5858)` |
+| `{len:T,S}` | Distance T–S |
+| `{angle:U,O,P}` | Clockwise angle from OU to OP |
+| `{result}` / `{error}` | Final angle / error |
+
+## When the page says a construction "could not be drawn"
+
+The page lists the reason above the explorer and skips that entry; the rest still work. The
+same message comes out of `node tools/validate.mjs`. Typical causes: a name used before it is
+defined, two items with the same name, circles that don't meet, or a missing `pick` where two
+crossings exist.

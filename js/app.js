@@ -1,0 +1,207 @@
+// Page controller: loads data/constructions.json, builds the picker, the
+// figure, the info panel with its step player, and the precision ladder.
+
+import { buildConstruction, GOLDEN_ANGLE, fmtSci, fmtDistance, minus } from './geometry.js';
+import { Figure } from './figure.js';
+import { Ladder } from './ladder.js';
+import { initPhyllotaxis } from './phyllotaxis.js';
+
+const $ = (sel) => document.querySelector(sel);
+const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+const state = {
+  list: [],
+  current: null,
+  step: null, // null = overview (finished figure); 0…n-1 = walking the steps; n = completed
+};
+
+const figure = new Figure($('#figure'), { readout: $('#readout') });
+const ladder = new Ladder($('#ladder'), $('#ladder-tip'), { onSelect: (id) => { select(id); $('#explorer').scrollIntoView({ behavior: 'smooth' }); } });
+
+initPhyllotaxis($('#phyllotaxis'), $('#alpha'), $('#alpha-readout'), $('#alpha-reset'));
+$('#g-value').textContent = `${GOLDEN_ANGLE.toFixed(8)}…°`;
+
+$('#zoom-in').addEventListener('click', () => figure.zoom(1.5));
+$('#zoom-out').addEventListener('click', () => figure.zoom(1 / 1.5));
+$('#zoom-fit').addEventListener('click', () => figure.fit(false));
+
+load();
+
+async function load() {
+  let data;
+  try {
+    const res = await fetch('data/constructions.json', { cache: 'no-cache' });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    data = await res.json();
+  } catch (err) {
+    $('#panel').innerHTML = `<p class="error">Could not load <code>data/constructions.json</code> (${esc(err.message)}).
+      If you opened this file directly, serve the folder instead: <code>python3 -m http.server</code>.</p>`;
+    return;
+  }
+
+  const broken = [];
+  for (const entry of data.constructions || []) {
+    try { state.list.push(buildConstruction(entry)); } catch (err) { broken.push(err.message); console.error(err); }
+  }
+  state.list.sort((a, b) => Math.abs(a.result.error) - Math.abs(b.result.error));
+  state.list.forEach((c, i) => { c.rank = i + 1; });
+
+  if (broken.length) {
+    const box = $('#data-errors');
+    box.hidden = false;
+    box.innerHTML = `<strong>Some constructions could not be drawn:</strong><ul>${broken.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>`;
+  }
+
+  renderPicker();
+  renderTable();
+  ladder.set(state.list);
+  $('#count').textContent = state.list.length;
+
+  const fromHash = decodeURIComponent(location.hash.slice(1));
+  select(state.list.some((c) => c.id === fromHash) ? fromHash : state.list[0]?.id, { updateHash: false });
+}
+
+function renderPicker() {
+  const ul = $('#picker');
+  ul.replaceChildren(...state.list.map((c) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button" class="pick" data-id="${esc(c.id)}" aria-pressed="false">
+        <span class="badge">${esc(c.label)}</span>
+        <span class="pick-text"><span class="pick-name">${esc(c.name)}</span>
+        <span class="pick-meta">${fmtSci(c.result.error)}° · grid ${esc(c.grid ?? '—')}</span></span>
+      </button>`;
+    li.firstElementChild.addEventListener('click', () => select(c.id));
+    return li;
+  }));
+}
+
+function renderTable() {
+  $('#ranking-table tbody').innerHTML = state.list.map((c) => `<tr>
+      <td>${c.rank}</td>
+      <td><a href="#${esc(c.id)}">${esc(c.label)} · ${esc(c.name)}</a></td>
+      <td class="num">${c.result.angle.toFixed(9)}°</td>
+      <td class="num">${fmtSci(c.result.error)}°</td>
+      <td class="num">${arcsec(c.result.errorArcsec)}</td>
+      <td class="num">${esc(c.grid ?? '—')}</td>
+    </tr>`).join('');
+}
+
+window.addEventListener('hashchange', () => {
+  const id = decodeURIComponent(location.hash.slice(1));
+  if (state.list.some((c) => c.id === id) && id !== state.current?.id) select(id, { updateHash: false });
+});
+
+function select(id, { updateHash = true } = {}) {
+  const c = state.list.find((x) => x.id === id);
+  if (!c) return;
+  state.current = c;
+  state.step = null;
+  document.querySelectorAll('.pick').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+  if (updateHash) history.replaceState(null, '', `#${encodeURIComponent(id)}`);
+  figure.set(c);
+  ladder.select(id);
+  showOverview(true);
+}
+
+// ---------- panel ----------
+
+const arcsec = (v) => `${minus((v >= 0 ? '+' : '') + (Math.abs(v) < 0.01 ? v.toPrecision(1) : v.toPrecision(2)))}″`;
+
+function tier(err) {
+  const e = Math.abs(err);
+  if (e < 0.01) return ['fine', 'Finer than a pencil can show'];
+  if (e < 0.05) return ['edge', 'At the limit of a careful paper drawing'];
+  return ['coarse', 'Visible in a careful drawing'];
+}
+
+function showOverview(animate) {
+  const c = state.current;
+  const r = c.result;
+  const [tierClass, tierText] = tier(r.error);
+  figure.show(c.steps.length, true, animate);
+  $('#figure').setAttribute('aria-label', `${c.name}: finished construction, angle ${r.angle.toFixed(7)} degrees.`);
+  $('#panel').innerHTML = `
+    <div class="panel-head">
+      <span class="badge large">${esc(c.label)}</span>
+      <div>
+        <p class="eyebrow">Rank ${c.rank} of ${state.list.length}</p>
+        <h3>${esc(c.name)}</h3>
+        ${c.formula ? `<p class="formula">${esc(c.formula)}</p>` : ''}
+      </div>
+    </div>
+    <p class="summary">${esc(c.summary)}</p>
+    <dl class="stats">
+      <div><dt>Angle drawn</dt><dd class="num">${r.angle.toFixed(7)}°</dd></div>
+      <div><dt>Error</dt><dd class="num">${fmtSci(r.error)}° <span class="muted">${arcsec(r.errorArcsec)}</span></dd></div>
+      <div><dt>1 mm off after</dt><dd class="num">${fmtDistance(r.oneMillimetreAt)}</dd></div>
+      <div><dt>Grid</dt><dd>${esc(c.grid ?? '—')} units</dd></div>
+      ${c.tools ? `<div><dt>Uses</dt><dd>${esc(c.tools)}</dd></div>` : ''}
+      <div><dt>Steps</dt><dd>${c.steps.length}</dd></div>
+    </dl>
+    <p class="tier tier-${tierClass}">${tierText}</p>
+    <button type="button" class="primary" id="start-steps">See steps to construct <span aria-hidden="true">→</span></button>
+    ${c.notes?.length ? `<details class="notes"><summary>Why it works</summary>${c.notes.map((n) => `<p>${esc(n)}</p>`).join('')}</details>` : ''}
+    <p class="credit">${esc(c.credit)}</p>`;
+  $('#start-steps').addEventListener('click', () => goStep(0));
+}
+
+function goStep(i) {
+  const c = state.current;
+  const n = c.steps.length;
+  i = Math.max(0, Math.min(i, n));
+  if (i === state.step) return;
+  const forward = state.step === null || i > state.step;
+  state.step = i;
+  const done = i === n;
+  figure.show(done ? n : i + 1, done, forward);
+
+  const dots = c.steps.map((_, k) => `<button type="button" class="dot${k < i ? ' past' : ''}${k === i ? ' now' : ''}" data-step="${k}" aria-label="Step ${k + 1}"></button>`).join('')
+    + `<button type="button" class="dot end${done ? ' now' : ''}" data-step="${n}" aria-label="Completed"></button>`;
+
+  if (!done) {
+    $('#figure').setAttribute('aria-label', `${c.name}, step ${i + 1} of ${n}: ${c.steps[i].caption}`);
+    $('#panel').innerHTML = `
+      <div class="panel-head compact"><span class="badge">${esc(c.label)}</span><h3>${esc(c.name)}</h3></div>
+      <p class="eyebrow">Step ${i + 1} of ${n}</p>
+      <p class="step-text" aria-live="polite">${esc(c.steps[i].caption)}</p>
+      <div class="dots">${dots}</div>
+      <div class="step-nav">
+        <button type="button" class="secondary" id="back" ${i === 0 ? 'disabled' : ''}><span aria-hidden="true">←</span> Back</button>
+        <button type="button" class="primary" id="next">${i === n - 1 ? 'Complete' : 'Next'} <span aria-hidden="true">→</span></button>
+      </div>
+      <button type="button" class="link" id="exit">Show the finished construction</button>
+      <p class="hint">Tip: use the ← → keys.</p>`;
+    $('#next').addEventListener('click', () => goStep(i + 1));
+    $('#back').addEventListener('click', () => goStep(i - 1));
+    $('#exit').addEventListener('click', () => { state.step = null; showOverview(false); });
+    $('#next').focus({ preventScroll: true });
+  } else {
+    const r = c.result;
+    $('#figure').setAttribute('aria-label', `${c.name}: completed, angle ${r.angle.toFixed(7)} degrees.`);
+    $('#panel').innerHTML = `
+      <div class="panel-head compact"><span class="badge">${esc(c.label)}</span><h3>${esc(c.name)}</h3></div>
+      <p class="completed" aria-live="polite"><span class="check" aria-hidden="true">✓</span> Completed</p>
+      <p class="big-angle num">${r.angle.toFixed(7)}°</p>
+      <p class="compare">Golden angle <span class="num">${GOLDEN_ANGLE.toFixed(7)}°</span><br>
+        Error <span class="num">${fmtSci(r.error)}°</span> <span class="muted">(${arcsec(r.errorArcsec)})</span></p>
+      <div class="dots">${dots}</div>
+      <div class="step-nav">
+        <button type="button" class="secondary" id="back"><span aria-hidden="true">←</span> Back</button>
+        <button type="button" class="secondary" id="replay">Replay</button>
+        <button type="button" class="primary" id="done">Done</button>
+      </div>`;
+    $('#back').addEventListener('click', () => goStep(n - 1));
+    $('#replay').addEventListener('click', () => { state.step = null; goStep(0); });
+    $('#done').addEventListener('click', () => { state.step = null; showOverview(false); });
+    $('#done').focus({ preventScroll: true });
+  }
+  document.querySelectorAll('#panel .dots .dot').forEach((b) => b.addEventListener('click', () => goStep(Number(b.dataset.step))));
+}
+
+document.addEventListener('keydown', (e) => {
+  if (state.step === null || !state.current) return;
+  if (e.target.closest('input, textarea, select')) return;
+  if (e.key === 'ArrowRight') { e.preventDefault(); goStep(state.step + 1); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); goStep(state.step - 1); }
+  if (e.key === 'Escape') { state.step = null; showOverview(false); }
+});

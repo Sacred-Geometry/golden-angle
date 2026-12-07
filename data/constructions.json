@@ -1,0 +1,343 @@
+{
+  "version": 1,
+  "constructions": [
+    {
+      "id": "A",
+      "label": "A",
+      "name": "Half-angle, doubled",
+      "formula": "cos(G/2) = (20 − √172) / 19",
+      "summary": "Builds half of the golden angle on a circle of radius 19, then doubles it with one compass step. It is the most precise compass-and-straightedge construction found in this project.",
+      "grid": 20,
+      "tools": "3 circles, 1 line",
+      "credit": "Found by a computer search in this project (December 2026). No earlier published source was found.",
+      "notes": [
+        "Why step 3 works: the arc about T has radius √173, and the line x = 1 is 1 unit from T's vertical, so the half-chord is √(173 − 1) = √172. The crossing is at height 20 − √172.",
+        "Step 4 then gives cos(UOP) = (20 − √172)/19, so angle UOP is G/2 to within about 1.3 × 10⁻⁷°. Copying the chord UP once more doubles it."
+      ],
+      "expected": { "angle": 137.50776379206 },
+      "result": { "vertex": "O", "from": "U", "to": "Q" },
+      "steps": [
+        {
+          "text": "Draw circle Γ with centre O and radius 19. Mark U = (0, 19), where Γ crosses the upward ray.",
+          "draw": [
+            { "circle": "Γ", "center": "O", "radius": 19 },
+            { "point": "U", "at": [0, 19], "labelAt": "nw" }
+          ]
+        },
+        {
+          "text": "Put the compass point on T = (0, 20) and open it to the grid point S = (2, 7). The opening is √173 ≈ {len:T,S}.",
+          "draw": [
+            { "point": "T", "at": [0, 20], "labelAt": "ne" },
+            { "point": "S", "at": [2, 7], "labelAt": "se" },
+            { "segment": "TS", "from": "T", "to": "S", "style": "compass" }
+          ]
+        },
+        {
+          "text": "Swing an arc about T across the vertical grid line x = 1. It crosses at H = (1, 20 − √172) ≈ {H}.",
+          "draw": [
+            { "line": "x=1", "x": 1, "style": "grid" },
+            { "circle": "κ", "center": "T", "compass": ["T", "S"], "arc": { "around": "H", "sweep": 50 } },
+            { "point": "H", "on": ["κ", "x=1"], "pick": "lower", "labelAt": "sw" }
+          ]
+        },
+        {
+          "text": "Draw the horizontal line through H. It meets Γ on the right at P ≈ {P}. Angle UOP is half the golden angle: {angle:U,O,P}.",
+          "draw": [
+            { "line": "h", "through": "H", "dir": "horizontal" },
+            { "point": "P", "on": ["h", "Γ"], "pick": "right", "labelAt": "ne" },
+            { "segment": "OP", "from": "O", "to": "P", "style": "light" }
+          ]
+        },
+        {
+          "text": "Open the compass to the chord UP. With the point on P, swing an arc that crosses Γ again, continuing clockwise. Call that crossing Q ≈ {Q}.",
+          "draw": [
+            { "segment": "UP", "from": "U", "to": "P", "style": "compass" },
+            { "circle": "ρ", "center": "P", "compass": ["U", "P"], "arc": { "around": "Q", "sweep": 40 } },
+            { "point": "Q", "on": ["ρ", "Γ"], "pick": { "far": "U" }, "labelAt": "se" }
+          ]
+        },
+        {
+          "text": "Draw OQ. Angle UOQ is the golden angle to within a thousandth of an arcsecond.",
+          "draw": [
+            { "segment": "OQ", "from": "O", "to": "Q" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "E",
+      "label": "E",
+      "name": "Two lattice circles",
+      "formula": "r² = 52 at O,  r² = 205 at (5, 9)",
+      "summary": "Two circles, each opened from its centre to a grid point, cross almost exactly on the golden ray. Every compass setting goes from one grid point to another, so nothing has to be measured.",
+      "grid": 15,
+      "tools": "2 circles",
+      "credit": "Found by a computer search in this project (December 2026).",
+      "notes": [
+        "Both radii come straight from the grid: (6, 4) is √52 from O, and (8, −5) is √205 from (5, 9)."
+      ],
+      "expected": { "angle": 137.507736015541 },
+      "result": { "vertex": "O", "to": "Q" },
+      "steps": [
+        {
+          "text": "Put the compass point on O and open it to the grid point A = (6, 4). Draw the circle; its radius is √52 ≈ {len:O,A}.",
+          "draw": [
+            { "point": "A", "at": [6, 4], "labelAt": "ne" },
+            { "segment": "OA", "from": "O", "to": "A", "style": "compass" },
+            { "circle": "Γ", "center": "O", "compass": ["O", "A"] }
+          ]
+        },
+        {
+          "text": "Mark M = (5, 9). Open the compass from M to the grid point B = (8, −5); the radius is √205 ≈ {len:M,B}.",
+          "draw": [
+            { "point": "M", "at": [5, 9], "labelAt": "ne" },
+            { "point": "B", "at": [8, -5], "labelAt": "se" },
+            { "segment": "MB", "from": "M", "to": "B", "style": "compass" }
+          ]
+        },
+        {
+          "text": "Swing an arc about M. It crosses the first circle on the right at Q ≈ {Q}.",
+          "draw": [
+            { "circle": "κ", "center": "M", "compass": ["M", "B"], "arc": { "around": "Q", "sweep": 70 } },
+            { "point": "Q", "on": ["Γ", "κ"], "pick": "right", "labelAt": "sw" }
+          ]
+        },
+        {
+          "text": "Draw OQ. The angle from the upward ray is the golden angle to within 0.1 arcseconds.",
+          "draw": [
+            { "segment": "OQ", "from": "O", "to": "Q" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "B",
+      "label": "B",
+      "name": "Square-root-of-two drop",
+      "formula": "cos G = (√2 − 11) / 13",
+      "summary": "Matches the precision of the (131, −143) lattice point on a grid eleven times smaller, using one circle, one compass swing and one line.",
+      "grid": 13,
+      "tools": "2 circles, 1 line",
+      "credit": "Found by a computer search in this project (December 2026). No earlier published source was found.",
+      "notes": [
+        "Q lies on Γ (radius 13) at height √2 − 11, so the cosine of the angle from the upward ray is (√2 − 11)/13."
+      ],
+      "expected": { "angle": 137.507705484 },
+      "result": { "vertex": "O", "from": "U", "to": "Q" },
+      "steps": [
+        {
+          "text": "Draw circle Γ with centre O and radius 13. Mark U = (0, 13) at the top.",
+          "draw": [
+            { "circle": "Γ", "center": "O", "radius": 13 },
+            { "point": "U", "at": [0, 13], "labelAt": "nw" }
+          ]
+        },
+        {
+          "text": "Mark K = (0, −11) on the downward ray.",
+          "draw": [
+            { "point": "K", "at": [0, -11], "labelAt": "w" }
+          ]
+        },
+        {
+          "text": "Put the compass point on K and open it to the grid point N = (1, −10). The opening is √2 ≈ {len:K,N}.",
+          "draw": [
+            { "point": "N", "at": [1, -10], "labelAt": "e" },
+            { "segment": "KN", "from": "K", "to": "N", "style": "compass" }
+          ]
+        },
+        {
+          "text": "Swing the compass up onto the vertical axis. It lands at L = (0, −11 + √2) ≈ {L}.",
+          "draw": [
+            { "line": "axis", "x": 0, "style": "hidden" },
+            { "circle": "κ", "center": "K", "compass": ["K", "N"], "arc": { "around": "L", "sweep": 90 } },
+            { "point": "L", "on": ["κ", "axis"], "pick": "upper", "labelAt": "nw" }
+          ]
+        },
+        {
+          "text": "Draw the horizontal line through L. It meets Γ on the right at Q ≈ {Q}.",
+          "draw": [
+            { "line": "h", "through": "L", "dir": "horizontal" },
+            { "point": "Q", "on": ["h", "Γ"], "pick": "right", "labelAt": "se" }
+          ]
+        },
+        {
+          "text": "Draw OQ. The angle from the upward ray is the golden angle to within 0.21 arcseconds.",
+          "draw": [
+            { "segment": "OQ", "from": "O", "to": "Q" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lattice-131-143",
+      "label": "L1",
+      "name": "Lattice point (131, −143)",
+      "formula": "tan(180° − G) ≈ 131/143",
+      "summary": "One straight line from the origin to a grid point. Simple to state, but it needs a grid 143 units deep.",
+      "grid": 143,
+      "tools": "2 lines",
+      "credit": "Found with Gemini AI.",
+      "notes": [
+        "131/143 is a continued-fraction convergent of tan(180° − G) = 0.91608191550… = [0; 1, 10, 1, 10, 1, 23, 1, 1, 8, …]. The large partial quotient 23 is why it is unusually good for its size.",
+        "The next better lattice points are (3133, −3420) and (3264, −3563); nothing in between beats 131/143."
+      ],
+      "expected": { "angle": 137.507702 },
+      "result": { "vertex": "O", "from": "R", "to": "Q" },
+      "steps": [
+        {
+          "text": "Mark the point Q = (131, −143).",
+          "draw": [
+            { "point": "Q", "at": [131, -143], "labelAt": "se" }
+          ]
+        },
+        {
+          "text": "Connect Q to the origin O.",
+          "draw": [
+            { "segment": "OQ", "from": "O", "to": "Q" }
+          ]
+        },
+        {
+          "text": "Mark the point R = (0, 140) on the upward axis.",
+          "draw": [
+            { "point": "R", "at": [0, 140], "labelAt": "e" }
+          ]
+        },
+        {
+          "text": "Connect R to the origin O.",
+          "draw": [
+            { "segment": "OR", "from": "O", "to": "R" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "C",
+      "label": "C",
+      "name": "One circle, one line",
+      "formula": "tan(180° − G) = √35 − 5",
+      "summary": "The simplest high-precision construction found: a single circle through a grid point, cut by a grid line.",
+      "grid": 6,
+      "tools": "1 circle",
+      "credit": "Found by a computer search in this project (December 2026). No earlier published source was found.",
+      "notes": [
+        "The circle meets y = −1 where (x + 5)² + 1 = 36, so x = √35 − 5 = 0.91608…, which is tan(180° − G) to six digits.",
+        "Q lies close to O, so drawing errors are magnified. For a physical drawing, scale everything by 10: C = (−50, 0), radius 60, line y = −10."
+      ],
+      "expected": { "angle": 137.5078305 },
+      "result": { "vertex": "O", "from": "U", "to": "Q" },
+      "steps": [
+        {
+          "text": "Mark the centre C = (−5, 0).",
+          "draw": [
+            { "point": "C", "at": [-5, 0], "labelAt": "nw" }
+          ]
+        },
+        {
+          "text": "Draw the circle with centre C through the grid point E = (1, 0). Its radius is 6.",
+          "draw": [
+            { "point": "E", "at": [1, 0], "labelAt": "ne" },
+            { "circle": "κ", "center": "C", "through": "E" }
+          ]
+        },
+        {
+          "text": "Draw the horizontal grid line y = −1. The circle meets it on the right at Q = (√35 − 5, −1) ≈ {Q}.",
+          "draw": [
+            { "line": "y=−1", "y": -1 },
+            { "point": "Q", "on": ["κ", "y=−1"], "pick": "right", "labelAt": "se" }
+          ]
+        },
+        {
+          "text": "Mark U = (0, 6) on the upward axis and draw the ray from O through Q. The angle from OU to that ray is the golden angle to within 0.24 arcseconds.",
+          "draw": [
+            { "point": "U", "at": [0, 6], "labelAt": "e" },
+            { "ray": "OQ", "from": "O", "through": "Q" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D",
+      "label": "D",
+      "name": "Two circles, radii 4 and 2",
+      "formula": "r = 4 at O,  r = 2 at (1, −4)",
+      "summary": "A small two-circle drawing that fits on a 4-unit grid and is finer than any pencil can show.",
+      "grid": 4,
+      "tools": "2 circles",
+      "credit": "Refined in this project from an earlier two-circle drawing (centre (8, 0), radius √37), which was off by 0.28°. Moving the second circle cut the error to 0.001°.",
+      "notes": [
+        "The second circle's centre sits one unit to the right of the bottom of the first circle."
+      ],
+      "expected": { "angle": 137.5087613 },
+      "result": { "vertex": "O", "from": "U", "to": "Q" },
+      "steps": [
+        {
+          "text": "Draw the circle with centre O and radius 4. Mark U = (0, 4) at the top.",
+          "draw": [
+            { "circle": "Γ", "center": "O", "radius": 4 },
+            { "point": "U", "at": [0, 4], "labelAt": "nw" }
+          ]
+        },
+        {
+          "text": "Mark M = (1, −4), one unit right of the bottom of the first circle, and draw the circle with centre M and radius 2.",
+          "draw": [
+            { "point": "M", "at": [1, -4], "labelAt": "s" },
+            { "circle": "κ", "center": "M", "radius": 2 }
+          ]
+        },
+        {
+          "text": "Take the right-hand crossing of the two circles: Q ≈ {Q}.",
+          "draw": [
+            { "point": "Q", "on": ["Γ", "κ"], "pick": "right", "labelAt": "e" }
+          ]
+        },
+        {
+          "text": "Draw OQ. The angle from OU is the golden angle to within 3.6 arcseconds.",
+          "draw": [
+            { "segment": "OQ", "from": "O", "to": "Q" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lattice-11-12",
+      "label": "L2",
+      "name": "Lattice point (11, −12)",
+      "formula": "tan(180° − G) ≈ 11/12",
+      "summary": "The quickest approximation: one grid point and a ruler. Good to about a fiftieth of a degree.",
+      "grid": 12,
+      "tools": "2 lines",
+      "credit": "A continued-fraction convergent of tan(180° − G); the starting point for this project's drawings.",
+      "notes": [
+        "The convergents of tan(180° − G) are 1/1, 10/11, 11/12, 120/131, 131/143, … Each one is the best lattice point for its size."
+      ],
+      "expected": { "angle": 137.489552922 },
+      "result": { "vertex": "O", "from": "R", "to": "Q" },
+      "steps": [
+        {
+          "text": "Mark the point Q = (11, −12).",
+          "draw": [
+            { "point": "Q", "at": [11, -12], "labelAt": "se" }
+          ]
+        },
+        {
+          "text": "Connect Q to the origin O.",
+          "draw": [
+            { "segment": "OQ", "from": "O", "to": "Q" }
+          ]
+        },
+        {
+          "text": "Mark the point R = (0, 9) on the upward axis.",
+          "draw": [
+            { "point": "R", "at": [0, 9], "labelAt": "e" }
+          ]
+        },
+        {
+          "text": "Connect R to the origin O.",
+          "draw": [
+            { "segment": "OR", "from": "O", "to": "R" }
+          ]
+        }
+      ]
+    }
+  ]
+}

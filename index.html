@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Golden Angle · constructions and precision</title>
+  <meta name="description" content="Compass-and-straightedge constructions of the golden angle, 137.50776°, ranked by precision, with step-by-step drawings.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-10 -10 20 20'%3E%3Ccircle r='8' fill='none' stroke='%23a8741a' stroke-width='1.6'/%3E%3Cpath d='M0 0V-8M0 0L5.4 5.9' stroke='%23a8741a' stroke-width='1.6' fill='none'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <script type="module" src="js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#explorer">Skip to the constructions</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top">Sacred Geometry <span>· Golden Angle</span></a>
+    <nav aria-label="Sections">
+      <a href="#explorer">Constructions</a>
+      <a href="#precision">Precision</a>
+      <a href="#exact">Why not exact</a>
+      <a href="#contribute">Add yours</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-text">
+        <p class="eyebrow keep-case">G = 360° / φ²</p>
+        <h1>The Golden Angle</h1>
+        <p class="g-value num" id="g-value">137.50776405…°</p>
+        <p class="lede">Split a circle into two arcs whose lengths are in the golden ratio, φ = 1.618…. The smaller arc spans the golden angle. Sunflower seeds, pinecone scales and many leaf arrangements turn by about this angle from one to the next, which packs them evenly with no spokes or gaps.</p>
+        <p>No compass-and-straightedge construction can hit G exactly. This page collects constructions that come very close, measures each one, and walks through how to draw it.</p>
+        <a class="primary" href="#explorer">Explore the constructions <span aria-hidden="true">↓</span></a>
+      </div>
+      <figure class="hero-figure">
+        <svg id="phyllotaxis" role="img" aria-label="Seeds placed in a spiral, each turned by the angle chosen on the slider."></svg>
+        <figcaption>
+          <label for="alpha">Turn each seed by</label>
+          <input type="range" id="alpha">
+          <span class="alpha-row"><span id="alpha-readout" aria-live="polite"></span>
+          <button type="button" class="link" id="alpha-reset">Reset to G</button></span>
+          <span class="muted small">Move the slider off G and the seeds line up into spokes.</span>
+        </figcaption>
+      </figure>
+    </section>
+
+    <section id="explorer" class="explorer" aria-labelledby="explorer-title">
+      <div class="section-head">
+        <h2 id="explorer-title">Constructions</h2>
+        <p><span id="count">—</span> constructions, ranked by precision. Each angle is measured <strong>clockwise from the upward ray</strong>, with the vertex at the origin O of a unit grid. The page computes every angle from the construction's own geometry.</p>
+      </div>
+      <div id="data-errors" class="error" hidden></div>
+
+      <div class="explorer-grid">
+        <ul id="picker" class="picker" aria-label="Choose a construction"></ul>
+
+        <div class="stage">
+          <svg id="figure" class="figure" role="img" aria-label="Construction drawing"></svg>
+          <div class="figure-tools">
+            <button type="button" id="zoom-in" aria-label="Zoom in">+</button>
+            <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
+            <button type="button" id="zoom-fit" aria-label="Fit to view">Fit</button>
+          </div>
+          <output id="readout" class="readout num" aria-hidden="true"></output>
+          <p class="stage-hint muted small">Drag to pan. Pinch or Ctrl + scroll to zoom. Hover a point for exact coordinates.</p>
+        </div>
+
+        <aside id="panel" class="panel" aria-live="polite">
+          <p class="muted">Loading constructions…</p>
+        </aside>
+      </div>
+    </section>
+
+    <section id="precision" class="precision" aria-labelledby="precision-title">
+      <div class="section-head">
+        <h2 id="precision-title">How close each one gets</h2>
+        <p>Angle error on a log scale: each step left is ten times closer. A careful drawing on paper holds about 0.01° to 0.05°, so everything left of the shaded band is already finer than a pencil can show. The differences beyond that matter only in CAD or GeoGebra.</p>
+      </div>
+      <div class="ladder-wrap">
+        <div id="ladder" class="ladder"></div>
+        <div id="ladder-tip" class="tip" hidden></div>
+      </div>
+      <details class="table-view">
+        <summary>Show as a table</summary>
+        <div class="table-scroll">
+          <table id="ranking-table">
+            <thead><tr><th>#</th><th>Construction</th><th class="num">Angle</th><th class="num">Error</th><th class="num">Arcsec</th><th class="num">Grid</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </details>
+    </section>
+
+    <section id="exact" class="exact" aria-labelledby="exact-title">
+      <div class="section-head">
+        <h2 id="exact-title">Why no construction is exact</h2>
+      </div>
+      <div class="prose">
+        <p>Every angle θ you can draw with compass and straightedge has a cosine built from whole numbers using +, −, ×, ÷ and square roots, so e<sup>iθ</sup> is an algebraic number. For the golden angle, e<sup>iG</sup> = (−1)<sup>3 − √5</sup>. The exponent 3 − √5 is irrational and algebraic, so by the Gelfond–Schneider theorem e<sup>iG</sup> is transcendental, and G is out of reach.</p>
+        <p>Pedro J. Freitas proves this in <a href="https://arxiv.org/abs/2101.10818">“The Golden Angle is not Constructible”</a> (2021), which also discusses the Portuguese artist Almada Negreiros’s pentagram-based approximation of about 137.40°, an error of 0.08%.</p>
+        <p>Origami and marked-ruler (neusis) constructions don’t help: they solve cubic and quartic equations, so they still reach only algebraic angles.</p>
+      </div>
+
+      <h3 class="subhead">Exact with other tools</h3>
+      <p class="prose">The ratio G / 360° = 2 − φ = 0.381966… is itself a constructible length ratio, so any tool that turns a length ratio into an angle ratio gives G exactly.</p>
+      <div class="cards">
+        <article class="card">
+          <h4>Archimedean spiral</h4>
+          <p>Draw one full turn of r = aθ from O; it ends at radius R. Divide R in the golden ratio and keep the smaller part, R(2 − φ). The circle of that radius about O meets the spiral exactly G from the start ray.</p>
+        </article>
+        <article class="card">
+          <h4>Quadratrix of Hippias</h4>
+          <p>It divides a right angle in any length ratio. Write G = 90° + 90° × (7 − 4φ), where 7 − 4φ = 0.527864… is constructible. Mark that fraction of the quadratrix’s height for the 47.5078° part, then add the right angle.</p>
+        </article>
+        <article class="card">
+          <h4>Rolling the circle</h4>
+          <p>Roll the circle once along a line to get its circumference L, cut off L(2 − φ) by the golden section, and wrap that length back onto the circle. Exact in principle; only as good as the rolling.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="contribute" class="contribute" aria-labelledby="contribute-title">
+      <div class="section-head">
+        <h2 id="contribute-title">Add a construction</h2>
+        <p>Found one that is closer, simpler or more beautiful? Each construction on this page is one entry in <code>data/constructions.json</code>: a caption for each step, plus the points, circles and lines it draws. The page measures the angle itself, so a new entry takes its place in the ranking automatically.</p>
+      </div>
+      <p class="actions">
+        <a class="primary" href="https://github.com/Sacred-Geometry/golden-angle/blob/main/docs/adding-a-construction.md">How to add one</a>
+        <a class="secondary" href="https://github.com/Sacred-Geometry/golden-angle/issues/new">Suggest one on GitHub</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Part of <a href="https://github.com/Sacred-Geometry">Sacred Geometry</a>. Source on <a href="https://github.com/Sacred-Geometry/golden-angle">GitHub</a>.</p>
+    <p class="muted small">Constructions A, B, C and E came from a computer search in this project; no earlier published source was found for A, B or C. Errors are computed in double precision from each construction’s geometry.</p>
+  </footer>
+</body>
+</html>
