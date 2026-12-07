@@ -586,7 +586,7 @@
       "summary": "Three equal circles in a row and one slanted line. About 0.39° too large.",
       "grid": 3,
       "tools": "3 circles, 2 lines",
-      "credit": "GDI 9971. The author is not recorded with the drawing. The figure labels the angle 137.896°.",
+      "credit": "Giacomo Aureo (GDI 9971). The figure labels the angle 137.896°.",
       "notes": ["The three circles have radius 2 and centres A = (−1, 0), O and B = (1, 0). G = (0, √3) is where the circles about A and B cross above O, so OG is the upward reference ray.", "F is the lower crossing of the circles about A and O. The line CF, with C = (3, 0), meets the vertical through B at I."],
       "expected": {"angle": 137.8960013403},
       "result": {"vertex": "O", "from": "G", "to": "I"},

@@ -16,7 +16,7 @@ Live on GitHub Pages from `main`. The page has: a phyllotaxis hero; "Φ and φ" 
 - Point labels can overlap where points sit close together (F near the bottom of the circle, B near (0, −10), A's U and T); zoom separates them.
 - The exact-tool figures have no pan or zoom.
 - Math view: step captions still say "upward axis" and use (x, y).
-- The authors of GDI 9971 and the pentagram are not recorded; their credits say so.
+- The author of the pentagram drawing is not recorded; its credit says so. GDI 9971 is Giacomo Aureo's.
 
 ## Next
 S16: triangular grid option and a hexagonal-packing note (`docs/BUILD-PLAN.md`).
