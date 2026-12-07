@@ -23,6 +23,7 @@ The session that builds the page adds its own notes below: files, the data forma
 - **Precision lens (S7).** `js/lens-math.js` (pure, shared with the validator: `lensModel`, `lensScale`, `gapPixels`, `separationLevel`, `niceAngle`, `MAX_LEVEL`) + `js/lens.js` (`class Lens` with `set(c, L, {play})`, `hide()`, `go(level)`, `play()`). `#lens` sits under `#figure` inside `.stage`; it shows for the finished figure only (overview and Completed) and hides while the steps play. At ×1 the whole ray fits; each level is ×10; it auto-zooms from ×1 to the first level where the two ray tips are 10 px apart (jumps there with reduced motion). The true ray = same vertex and length, turned back by `result.error`. Pencil band = 0.3 mm line on a ray taken as 100 mm long. `figure.js` draws `.lens-ring` at the ray tip. `tools/validate.mjs` fails if a construction's gap does not show within ×10¹².
 
 - **Groups (S9).** An entry may carry `"group": "Earlier drawings"`; app.js lists grouped entries after the ranking under their own heading and ranks them among themselves (`c.rank`, `c.rankOf`). The validator checks that `group` is non-empty text.
+- **Triangular grid (S16).** `#tri-grid` switch under the figure calls `Figure.setTriangular(on)`; `drawGrid` then draws lines at 0°, 60°, 120° (node spacing = the square grid's step, via `px`, so it follows the math convention). Background only. Note section `#packing` in index.html.
 
 ## House style (owner's conventions)
 

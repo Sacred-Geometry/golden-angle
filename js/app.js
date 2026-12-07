@@ -348,3 +348,8 @@ mathBox.addEventListener('change', () => {
     ? 'counterclockwise from the +x ray (the figure is mirrored in the line y = x, so OU lies along +x)'
     : 'clockwise from the upward ray';
 });
+
+// ---------- background grid: square or triangular ----------
+
+const triBox = $('#tri-grid');
+triBox.addEventListener('change', () => figure.setTriangular(triBox.checked));
