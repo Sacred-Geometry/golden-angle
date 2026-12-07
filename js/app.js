@@ -1,7 +1,7 @@
 // Page controller: loads data/constructions.json, builds the picker, the
 // figure, the info panel with its step player, and the precision ladder.
 
-import { buildConstruction, scaleEntry, GOLDEN_ANGLE, fmtSci, fmtDistance, minus } from './geometry.js';
+import { buildConstruction, scaleEntry, GOLDEN_ANGLE, fmtSci, fmtAccuracy, fmtDistance, minus } from './geometry.js';
 import { Figure } from './figure.js';
 import { Ladder } from './ladder.js';
 import { Lens } from './lens.js';
@@ -117,7 +117,7 @@ function renderPicker() {
     li.innerHTML = `<button type="button" class="pick" data-id="${esc(c.id)}" aria-pressed="false">
         <span class="badge">${esc(c.label)}</span>
         <span class="pick-text"><span class="pick-name">${esc(c.name)}</span>
-        <span class="pick-meta">${fmtSci(c.result.error)}° · grid ${esc(c.grid ?? '—')}</span></span>
+        <span class="pick-meta">${fmtAccuracy(c.result.error)} · ${fmtSci(c.result.error)}° · grid ${esc(c.grid ?? '—')}</span></span>
       </button>`;
     li.firstElementChild.addEventListener('click', () => select(c.id));
     items.push(li);
@@ -128,7 +128,7 @@ function renderPicker() {
 function renderTable() {
   let lastGroup = '';
   $('#ranking-table tbody').innerHTML = state.list.map((c) => {
-    const head = c.group && c.group !== lastGroup ? `<tr class="group-row"><th colspan="6" scope="rowgroup">${esc(c.group)}</th></tr>` : '';
+    const head = c.group && c.group !== lastGroup ? `<tr class="group-row"><th colspan="7" scope="rowgroup">${esc(c.group)}</th></tr>` : '';
     lastGroup = c.group || '';
     return head + `<tr>
       <td>${c.rank}</td>
@@ -136,6 +136,7 @@ function renderTable() {
       <td class="num">${c.result.angle.toFixed(9)}°</td>
       <td class="num">${fmtSci(c.result.error)}°</td>
       <td class="num">${arcsec(c.result.errorArcsec)}</td>
+      <td class="num">${fmtAccuracy(c.result.error)}</td>
       <td class="num">${esc(c.grid ?? '—')}</td>
     </tr>`;
   }).join('');
@@ -214,6 +215,7 @@ function showOverview(animate) {
     <p class="summary">${esc(c.summary)}</p>
     <dl class="stats">
       <div><dt>Angle drawn</dt><dd class="num">${r.angle.toFixed(7)}°</dd></div>
+      <div><dt>Accuracy</dt><dd class="num">${fmtAccuracy(r.error)}</dd></div>
       <div><dt>Error</dt><dd class="num">${fmtSci(r.error)}° <span class="muted">${arcsec(r.errorArcsec)}</span></dd></div>
       <div><dt>1 mm off after</dt><dd class="num">${fmtDistance(r.oneMillimetreAt)}</dd></div>
       <div><dt>Grid</dt><dd>${esc(c.grid ?? '—')} units</dd></div>

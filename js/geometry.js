@@ -312,6 +312,17 @@ export function fmtSci(v, sig = 2) {
   return minus(`${v >= 0 ? '+' : ''}${mant} × 10${sup}`);
 }
 
+/**
+ * How close an angle is to G, as a percentage: 100 × (1 − |error| / G).
+ * Shows two significant figures of the shortfall, e.g. 99.9868% or 99.9999998%.
+ */
+export function fmtAccuracy(errorDeg) {
+  const shortfall = (Math.abs(errorDeg) / GOLDEN_ANGLE) * 100;
+  if (shortfall === 0) return '100%';
+  const decimals = Math.min(12, Math.max(2, Math.ceil(-Math.log10(shortfall)) + 1));
+  return `${(100 - shortfall).toFixed(decimals)}%`;
+}
+
 export function fmtDistance(m) {
   if (!Number.isFinite(m)) return '∞';
   if (m >= 1000) return `${(m / 1000).toLocaleString('en-US', { maximumFractionDigits: m >= 1e5 ? 0 : 1 })} km`;
