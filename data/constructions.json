@@ -179,7 +179,7 @@
       "credit": "Found by Giacomo Aureo with Gemini AI.",
       "notes": [
         "131/143 is a continued-fraction convergent of tan(180° − G) = 0.91608191550… = [0; 1, 10, 1, 10, 1, 23, 1, 1, 8, …]. The large partial quotient 23 is why it is unusually good for its size.",
-        "The next better lattice points are (3133, −3420) and (3264, −3563); the search found nothing in between that beats 131/143."
+        "The next convergents are (3133, −3420) and (3264, −3563). Points between them, such as (1692, −1847), are a little closer than (131, −143) but need a grid over ten times larger and are not convergents, so the page lists only convergents (see “Which lattice points are listed” in docs/adding-a-construction.md)."
       ],
       "expected": { "angle": 137.507702 },
       "result": { "vertex": "O", "from": "R", "to": "Q" },
@@ -361,7 +361,7 @@
       "summary": "The next lattice point after (131, −143) that gets closer. It is a single straight line, but the grid is 3563 units deep.",
       "grid": 3563,
       "tools": "2 lines",
-      "credit": "Found by Giacomo Aureo with Gemini AI; listed with the continued-fraction convergents of tan(180° − G).",
+      "credit": "A continued-fraction convergent of tan(180° − G), from Giacomo Aureo’s list of lattice points.",
       "notes": ["3264/3563 is the convergent after 131/143 in the list 11/12, 131/143, 3133/3420, 3264/3563. It is better than 131/143 but needs a grid 25 times larger."],
       "expected": {"angle": 137.5077628691},
       "result": {"vertex": "O", "from": "R", "to": "Q"},
@@ -529,6 +529,84 @@
           "text": "Draw OQ. The angle from OU is the golden angle to within 1.1 arcseconds.",
           "draw": [
             {"segment": "OQ", "from": "O", "to": "Q"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lattice-120-131",
+      "label": "L4",
+      "name": "Lattice point (120, −131)",
+      "formula": "tan(180° − G) ≈ 120/131",
+      "summary": "The step before (131, −143): one grid point and a ruler, good to about 0.0016°, on a grid 131 deep.",
+      "grid": 131,
+      "tools": "2 lines",
+      "credit": "A continued-fraction convergent of tan(180° − G), from Giacomo Aureo’s list of lattice points.",
+      "notes": ["120/131 is the convergent just before 131/143 in the list 11/12, 120/131, 131/143, 3133/3420, 3264/3563."],
+      "expected": {"angle": 137.5093647399},
+      "result": {"vertex": "O", "from": "R", "to": "Q"},
+      "steps": [
+        {
+          "text": "Mark the point Q = (120, −131).",
+          "draw": [
+            {"point": "Q", "at": [120, -131], "labelAt": "se"}
+          ]
+        },
+        {
+          "text": "Connect Q to the origin O.",
+          "draw": [
+            {"segment": "OQ", "from": "O", "to": "Q"}
+          ]
+        },
+        {
+          "text": "Mark the point R = (0, 120) on the upward axis.",
+          "draw": [
+            {"point": "R", "at": [0, 120], "labelAt": "e"}
+          ]
+        },
+        {
+          "text": "Connect R to the origin O.",
+          "draw": [
+            {"segment": "OR", "from": "O", "to": "R"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lattice-3133-3420",
+      "label": "L5",
+      "name": "Lattice point (3133, −3420)",
+      "formula": "tan(180° − G) ≈ 3133/3420",
+      "summary": "The convergent just before (3264, −3563), with nearly the same precision, on a grid 3420 deep.",
+      "grid": 3420,
+      "tools": "2 lines",
+      "credit": "A continued-fraction convergent of tan(180° − G), from Giacomo Aureo’s list of lattice points.",
+      "notes": ["3133/3420 comes right after the large partial quotient 23 of tan(180° − G) and just before 3264/3563. Its error is 1.4 × 10⁻⁶°, about the same as (3264, −3563)."],
+      "expected": {"angle": 137.5077654256},
+      "result": {"vertex": "O", "from": "R", "to": "Q"},
+      "steps": [
+        {
+          "text": "Mark the point Q = (3133, −3420).",
+          "draw": [
+            {"point": "Q", "at": [3133, -3420], "labelAt": "se"}
+          ]
+        },
+        {
+          "text": "Connect Q to the origin O.",
+          "draw": [
+            {"segment": "OQ", "from": "O", "to": "Q"}
+          ]
+        },
+        {
+          "text": "Mark the point R = (0, 3300) on the upward axis.",
+          "draw": [
+            {"point": "R", "at": [0, 3300], "labelAt": "e"}
+          ]
+        },
+        {
+          "text": "Connect R to the origin O.",
+          "draw": [
+            {"segment": "OR", "from": "O", "to": "R"}
           ]
         }
       ]

@@ -3,7 +3,7 @@
 Updated 7 Dec 2026, after S9 (merged, PR 12).
 
 ## State
-Live on GitHub Pages from `main`. The page has: a phyllotaxis hero; "Φ and φ" (calipers, golden circle); the constructions explorer (picker, SVG figure with pan and zoom, info panel, step player, precision lens); the log-scale precision ladder and table; "Can a construction be exact?" with three exact tools and "Trisecting in stages"; and "Add a construction". Ten ranked constructions (A, L3, E, B, L1, C, F, G, D, L2) and a group "Earlier drawings" (P1–P5). `node tools/validate.mjs` checks all data files and runs in CI.
+Live on GitHub Pages from `main`. The page has: a phyllotaxis hero; "Φ and φ" (calipers, golden circle); the constructions explorer (picker, SVG figure with pan and zoom, info panel, step player, precision lens); the log-scale precision ladder and table; "Can a construction be exact?" with three exact tools and "Trisecting in stages"; and "Add a construction". Twelve ranked constructions (A, L3, L5, E, B, L1, C, F, G, L4, D, L2) and a group "Earlier drawings" (P1–P5). `node tools/validate.mjs` checks all data files and runs in CI.
 
 ## S9
 - Added L3 (3264, −3563), F (180° − 7.5° − atan(7/10), 7.5° by three bisections, copied with the compass) and G (cos G = −(1 + √24)/8). L1, L2 and E were already in.
@@ -17,7 +17,7 @@ Live on GitHub Pages from `main`. The page has: a phyllotaxis hero; "Φ and φ" 
 - The exact-tool figures have no pan or zoom.
 - Math view: step captions still say "upward axis" and use (x, y).
 - The pentagram is credited to Johannes Memmer (Facebook comment). Freitas 2021 reports a pentagram construction by Almada Negreiros at 137.40°; not compared step by step.
-- Lattice points beyond L1, L2, L3 were considered and not added (see the S9 notes in the ledger).
+- Lattice rule (docs/adding-a-construction.md): convergents of tan(180° − G) with error under 0.02° only. L4 (120, −131) and L5 (3133, −3420) were added; multiples of L1 and non-convergents such as (199, −217) are left out. S10's submission check should use the same rule.
 
 ## Next
 S16: triangular grid option and a hexagonal-packing note (`docs/BUILD-PLAN.md`).
