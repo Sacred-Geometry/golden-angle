@@ -6,7 +6,7 @@ import { GOLDEN_ANGLE, minus } from './geometry.js';
 const NS = 'http://www.w3.org/2000/svg';
 const N = 610; // a Fibonacci number
 
-export function initPhyllotaxis(svg, slider, readout, resetButton) {
+export function initPhyllotaxis(svg, slider, readout, resetButton, replayButton) {
   const size = 400;
   svg.setAttribute('viewBox', `${-size / 2} ${-size / 2} ${size} ${size}`);
   const c = (size / 2 - 8) / Math.sqrt(N);
@@ -43,4 +43,13 @@ export function initPhyllotaxis(svg, slider, readout, resetButton) {
   });
   resetButton.addEventListener('click', () => { slider.value = GOLDEN_ANGLE.toFixed(2); draw(GOLDEN_ANGLE); });
   draw(GOLDEN_ANGLE);
+
+  // Replay the opening: restart each seed's fade-in (CSS, staggered by --i) from the first seed,
+  // at whatever angle the slider shows. With reduced motion there is no animation, and CSS hides it.
+  if (replayButton) {
+    if (!svg.getAnimations) replayButton.hidden = true;
+    else replayButton.addEventListener('click', () => {
+      for (const anim of svg.getAnimations({ subtree: true })) { anim.cancel(); anim.play(); }
+    });
+  }
 }

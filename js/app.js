@@ -28,7 +28,7 @@ const figure = new Figure($('#figure'), { readout: $('#readout') });
 const lens = new Lens($('#lens'));
 const ladder = new Ladder($('#ladder'), $('#ladder-tip'), { onSelect: (id) => { select(id); $('#explorer').scrollIntoView({ behavior: 'smooth' }); } });
 
-initPhyllotaxis($('#phyllotaxis'), $('#alpha'), $('#alpha-readout'), $('#alpha-reset'));
+initPhyllotaxis($('#phyllotaxis'), $('#alpha'), $('#alpha-readout'), $('#alpha-reset'), $('#seeds-replay'));
 initCalipers($('#calipers'), $('#calipers-open'), $('#calipers-readout'));
 drawGoldenCircle($('#golden-circle'));
 initExact($('#exact-tools'));
