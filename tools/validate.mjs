@@ -10,7 +10,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { buildConstruction, scaleEntry, GOLDEN_ANGLE, fmtSci, minus } from '../js/geometry.js';
+import { buildConstruction, scaleEntry, exactValue, GOLDEN_ANGLE, fmtSci, minus } from '../js/geometry.js';
 import { DRAWINGS } from '../js/exact-drawings.js';
 import { stages } from '../js/staged.js';
 import { svgDocument, geogebraCommands } from '../js/export.js';
@@ -115,6 +115,22 @@ try {
   }
 } catch (err) {
   problems.push(`data/exact-methods.json: ${err.message}`);
+}
+
+// Exact numbers ("5√3/2", "sqrt(172)") in "at", "radius" and line "x"/"y": the reader must
+// give these values and refuse text it can't read.
+{
+  const r3 = Math.sqrt(3);
+  const good = [['5√3/2', (5 * r3) / 2], ['−5√3', -5 * r3], ['20 − √172', 20 - Math.sqrt(172)], ['(1 + √5)/2', (1 + Math.sqrt(5)) / 2],
+    ['2(1 + √5)', 2 * (1 + Math.sqrt(5))], ['7 + 3/2', 8.5], ['10 * (5√3/2)', 25 * r3], ['-3^2', -9], [12, 12]];
+  for (const [text, want] of good) {
+    let got;
+    try { got = exactValue(text); } catch (err) { got = err.message; }
+    if (!(Math.abs(got - want) < 1e-12)) problems.push(`exact numbers: "${text}" should read as ${want}, got ${got}.`);
+  }
+  for (const text of ['', 'abc', 'sqrt 3', '(1 + 2', '2 3', '1/0']) {
+    try { exactValue(text); problems.push(`exact numbers: "${text}" should be refused.`); } catch { /* refused, as it should be */ }
+  }
 }
 
 // "Trisecting in stages": every denominator must be 2^a · 3^b.

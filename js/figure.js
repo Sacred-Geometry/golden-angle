@@ -23,6 +23,22 @@ function niceStep(min) {
   return 10 * p;
 }
 
+/**
+ * Tick values in [lo, hi] with their labels, leaving out 0. Plain ticks are multiples of `step`;
+ * `rows` gives the rows of a triangular grid instead, k · step · √3/2, labelled "k·step/2 √3".
+ */
+function ticks(lo, hi, step, rows = false) {
+  const gap = rows ? (step * Math.sqrt(3)) / 2 : step;
+  const out = [];
+  for (let k = Math.ceil(lo / gap); k * gap <= hi; k++) {
+    if (k === 0) continue;
+    if (!rows) { out.push([k * gap, fmtNum(k * gap, 2)]); continue; }
+    const c = minus(String(Number(((k * step) / 2).toFixed(6))));
+    out.push([k * gap, c === '1' ? '√3' : c === '−1' ? '−√3' : `${c}√3`]);
+  }
+  return out;
+}
+
 export class Figure {
   constructor(svg, { readout } = {}) {
     this.svg = svg;
@@ -213,8 +229,8 @@ export class Figure {
     const ax = this.layers.axes;
     // Triangular grid: three families of lines at 0°, 60° and 120°; nodes are `step` apart (math units).
     const tri = (step, cls) => {
-      const cx = (tl.x + br.x) / 2;
-      const cy = (tl.y + br.y) / 2;
+      // Centre of the screen in drawing coordinates (the math view swaps x and y).
+      const [cx, cy] = this.tp((tl.x + br.x) / 2, (tl.y + br.y) / 2);
       const R = Math.hypot(w, h) / s / 2 + step; // covers the screen from its centre
       const rowH = (step * Math.sqrt(3)) / 2;
       let d = '';
@@ -231,7 +247,7 @@ export class Figure {
           d += `M${x0.toFixed(1)} ${y0.toFixed(1)}L${x1.toFixed(1)} ${y1.toFixed(1)}`;
         }
       }
-      el('path', { d, class: cls }, g);
+      el('path', { d, class: `${cls} tri` }, g);
     };
     const lines = (step, cls) => {
       if (this.tri) return tri(step, cls);
@@ -252,15 +268,17 @@ export class Figure {
     const yEnd = this.math ? [w - 12, Math.min(Math.max(oy - 8, 12), h - 6)] : [Math.min(Math.max(ox + 10, 10), w - 10), 12];
     el('text', { x: xEnd[0], y: xEnd[1], class: 'axis-name' }, ax).textContent = 'x';
     el('text', { x: yEnd[0], y: yEnd[1], class: 'axis-name' }, ax).textContent = 'y';
+    // Ticks on the drawing's y axis follow the triangular rows (√3/2 of a step apart) and are
+    // labelled exactly, as multiples of √3; the math view puts that axis on the horizontal.
+    const rowsOnH = this.tri && this.math;
+    const rowsOnV = this.tri && !this.math;
     const ly = Math.min(Math.max(oy + 14, 14), h - 6);
-    const lx = Math.min(Math.max(ox - 6, 30), w - 4);
-    for (let x = Math.ceil(tl.x / major) * major; x <= br.x; x += major) {
-      if (Math.abs(x) < major / 2) continue;
-      el('text', { x: this.toX(x), y: ly, class: 'tick', 'text-anchor': 'middle' }, ax).textContent = fmtNum(x, 2);
+    const lx = Math.min(Math.max(ox - 6, rowsOnV ? 44 : 30), w - 4);
+    for (const [a, label] of ticks(tl.x, br.x, major, rowsOnH)) {
+      el('text', { x: this.toX(a), y: ly, class: 'tick', 'text-anchor': 'middle' }, ax).textContent = label;
     }
-    for (let y = Math.ceil(br.y / major) * major; y <= tl.y; y += major) {
-      if (Math.abs(y) < major / 2) continue;
-      el('text', { x: lx, y: this.toY(y) + 4, class: 'tick', 'text-anchor': 'end' }, ax).textContent = fmtNum(y, 2);
+    for (const [b, label] of ticks(br.y, tl.y, major, rowsOnV)) {
+      el('text', { x: lx, y: this.toY(b) + 4, class: 'tick', 'text-anchor': 'end' }, ax).textContent = label;
     }
   }
 
@@ -339,7 +357,9 @@ export class Figure {
   drawPoint(o, cls) {
     const [x, y] = this.px(o.x, o.y);
     const g = el('g', { class: `${cls} point` }, this.layers.points);
-    el('title', {}, g).textContent = `${o.id} = (${minus(o.x.toFixed(6))}, ${minus(o.y.toFixed(6))})`;
+    const at = o.spec?.at;
+    const exact = Array.isArray(at) && at.some((v) => typeof v === 'string') ? `(${at.map((v) => minus(String(v))).join(', ')}) ≈ ` : '';
+    el('title', {}, g).textContent = `${o.id} = ${exact}(${minus(o.x.toFixed(6))}, ${minus(o.y.toFixed(6))})`;
     el('circle', { cx: x, cy: y, r: 4.5, class: 'dot' }, g);
     const label = o.label === undefined ? o.id : o.label;
     if (label === false || label === '') return;

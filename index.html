@@ -52,6 +52,7 @@
       <a href="#precision">Precision</a>
       <a href="#exact">Exact?</a>
       <a href="#contribute">Add yours</a>
+      <a href="https://sacred-geometry.github.io/nine-square/" target="_blank" rel="noopener">Nine Square <span aria-hidden="true">↗</span></a>
     </nav>
   </header>
 
@@ -110,7 +111,7 @@
           <figcaption>Wrap the span <span class="key-a">a</span> + <span class="key-b">b</span> around a circle. The shorter arc <span class="key-b">b</span> takes φ² of the full turn, so it spans <strong>G = 360° × φ² = 360° / Φ² = 137.50776…°</strong>.</figcaption>
         </figure>
       </div>
-      <p class="prose small muted">Next: <a href="#explorer">the constructions</a> that draw G, and <a href="#exact">why none of them can be exact</a>.</p>
+      <p class="prose small muted">Next: <a href="#explorer">the constructions</a> that draw G, and <a href="#exact">why a published paper argues none of them can be exact</a>.</p>
     </section>
 
     <section id="packing" class="packing" aria-labelledby="packing-title">
@@ -233,7 +234,7 @@
       </div>
       <div class="prose">
         <p>A published paper says no. In <a href="https://arxiv.org/abs/2101.10818" target="_blank" rel="noopener">“The Golden Angle is not Constructible”</a> (2021, posted on arXiv), Pedro J. Freitas argues as follows. Every angle θ that compass and straightedge can draw has a cosine built from whole numbers using +, −, ×, ÷ and square roots, so e<sup>iθ</sup> is an algebraic number. For the golden angle, e<sup>iG</sup> = (−1)<sup>3 − √5</sup>. The exponent 3 − √5 is irrational and algebraic, so by the Gelfond–Schneider theorem e<sup>iG</sup> is transcendental, and G could not be drawn exactly. The paper also discusses the Portuguese artist Almada Negreiros’s pentagram-based approximation of about 137.40°, an error of 0.08%.</p>
-        <p class="aside">We report this as the paper’s claim. The steps are short enough to follow: the exponent 3 − √5 is algebraic and irrational, so Gelfond–Schneider applies. Combining several constructions does not change this, because intersecting lines and circles only ever gives constructible numbers. Only other tools, such as the three below, can reach G exactly.</p>
+        <p class="aside">We report this as the paper’s claim; it has not been checked independently here. The steps are short enough to follow: the exponent 3 − √5 is algebraic and irrational, so Gelfond–Schneider applies. On the paper’s argument, combining several constructions would not change this, since intersecting their lines and circles gives constructible numbers again. Tools beyond compass and straightedge, such as the three below, can reach G exactly in principle.</p>
         <p>By the same reasoning, the paper’s argument would also cover origami and marked-ruler (neusis) constructions, which solve cubic and quartic equations and so reach only algebraic values.</p>
       </div>
 
@@ -249,10 +250,10 @@
         </div>
       </div>
 
-      <h3 class="subhead">Trisecting in stages: close, never exact</h3>
+      <h3 class="subhead">Trisecting in stages: close, but not exact</h3>
       <div class="prose">
-        <p>A trisector (origami, a marked ruler or a tomahawk) splits any angle into three equal parts. Used again and again, together with bisecting, it reaches every angle of 360° × m / (2<sup>a</sup>·3<sup>b</sup>), and these fractions come as close to G as you like. They never reach it: each trisection solves a cubic, so every angle stays algebraic, and the argument above still applies. The table shows the nearest fraction for a few denominators.</p>
-        <p>Plain compass and straightedge cannot trisect, so 137.5° (55/144 of a turn) is out of its reach; its nearest angles are multiples of 3°. Each stage also adds drawing error, so the deeper rows are limits on paper, not on a real sheet.</p>
+        <p>A trisector (origami, a marked ruler or a tomahawk) splits any angle into three equal parts. Used again and again, together with bisecting, it reaches every angle of 360° × m / (2<sup>a</sup>·3<sup>b</sup>), and these fractions come as close to G as you like. On the paper’s argument they would not reach it: each trisection solves a cubic, so every angle stays algebraic, and the argument above applies again. The table shows the nearest fraction for a few denominators.</p>
+        <p>Compass and straightedge alone can’t trisect a general angle (Wantzel, 1837), and by the same theory they can’t draw 137.5° (55/144 of a turn) exactly: the whole-degree angles they draw are the multiples of 3°, such as 135° and 138°, and halving gets closer to 137.5° without landing on it. Each stage also adds drawing error, so the deeper rows are limits on paper, not on a real sheet.</p>
       </div>
       <div id="staged" class="staged-wrap"></div>
     </section>
@@ -271,7 +272,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>By Giacomo Aureo. Part of <a href="https://github.com/Sacred-Geometry" target="_blank" rel="noopener">Sacred Geometry</a>. Sister page: <a href="https://github.com/Sacred-Geometry/nine-square" target="_blank" rel="noopener">Nine Square</a>. Source on <a href="https://github.com/Sacred-Geometry/golden-angle" target="_blank" rel="noopener">GitHub</a>.</p>
+    <p>By Giacomo Aureo. Part of <a href="https://github.com/Sacred-Geometry" target="_blank" rel="noopener">Sacred Geometry</a>. Sister page: <a href="https://sacred-geometry.github.io/nine-square/" target="_blank" rel="noopener">Nine Square</a>. Source on <a href="https://github.com/Sacred-Geometry/golden-angle" target="_blank" rel="noopener">GitHub</a>.</p>
     <p class="muted small">Notation: Φ = 1.618…, φ = 0.618…. Constructions A, B, C and E came from a computer search in this project; no earlier published source was found for A, B or C. Errors are computed in double precision from each construction’s geometry.</p>
   </footer>
 

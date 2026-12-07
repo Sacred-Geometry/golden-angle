@@ -6,6 +6,8 @@
 // read clockwise from the upward ray); the GeoGebra commands replay the draw items
 // in order, one command per item.
 
+import { exactValue } from './geometry.js';
+
 const NS = 'http://www.w3.org/2000/svg';
 const RAD = Math.PI / 180;
 
@@ -223,7 +225,8 @@ export function geogebraCommands(c) {
   const lines = [];
   const name = (id) => names.get(id);
   const pt = (x, y) => `(${ggbNum(x)}, ${ggbNum(y)})`;
-  const ref = (r) => (Array.isArray(r) ? pt(r[0], r[1]) : name(r));
+  // Exact text in the data ("5√3/2") goes to GeoGebra as its decimal value.
+  const ref = (r) => (Array.isArray(r) ? pt(exactValue(r[0]), exactValue(r[1])) : name(r));
   const straight = (o) => o.kind === 'line' || o.kind === 'segment' || o.kind === 'ray';
 
   // The page meets segments, rays and arcs as the whole line or circle they lie on; GeoGebra's
@@ -263,15 +266,15 @@ export function geogebraCommands(c) {
             const a0 = o.arcMid - o.arcSweep / 2;
             const a1 = o.arcMid + o.arcSweep / 2;
             lines.push(`${id} = CircularArc(${centre}, ${pt(o.cx + o.r * Math.cos(a0), o.cy + o.r * Math.sin(a0))}, ${pt(o.cx + o.r * Math.cos(a1), o.cy + o.r * Math.sin(a1))})`);
-          } else if (typeof s.radius === 'number') lines.push(`${id} = Circle(${centre}, ${ggbNum(s.radius)})`);
+          } else if (s.radius !== undefined) lines.push(`${id} = Circle(${centre}, ${ggbNum(o.r)})`);
           else if (s.through !== undefined) lines.push(`${id} = Circle(${centre}, ${ref(s.through)})`);
           else lines.push(`${id} = Circle(${centre}, Distance(${ref(s.compass[0])}, ${ref(s.compass[1])}))`);
           break;
         }
         case 'line':
-          if (typeof s.x === 'number') lines.push(`${id} = Line(${pt(s.x, 0)}, ${pt(s.x, 1)})`);
-          else if (typeof s.y === 'number') lines.push(`${id} = Line(${pt(0, s.y)}, ${pt(1, s.y)})`);
-          else if (Array.isArray(s.through) && typeof s.through[0] !== 'number') lines.push(`${id} = Line(${ref(s.through[0])}, ${ref(s.through[1])})`);
+          if (s.x !== undefined) lines.push(`${id} = Line(${pt(o.x, 0)}, ${pt(o.x, 1)})`);
+          else if (s.y !== undefined) lines.push(`${id} = Line(${pt(0, o.y)}, ${pt(1, o.y)})`);
+          else if (Array.isArray(s.through) && s.through.length === 2 && !s.dir) lines.push(`${id} = Line(${ref(s.through[0])}, ${ref(s.through[1])})`);
           else lines.push(`${id} = Line(${ref(s.through)}, Vector(${s.dir === 'vertical' ? '(0, 1)' : '(1, 0)'}))`);
           break;
         case 'segment': lines.push(`${id} = Segment(${ref(s.from ?? 'O')}, ${ref(s.to)})`); break;
