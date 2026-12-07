@@ -30,7 +30,7 @@ export class Ladder {
     if (!width || !this.list.length) return;
     const narrow = width < 560;
     const rowH = 38;
-    const top = 30;
+    const top = 46;
     const left = narrow ? 44 : 230;
     const right = narrow ? 64 : 92;
     const height = top + this.list.length * rowH + 50;
@@ -51,8 +51,8 @@ export class Ladder {
 
     // One arcsecond.
     const as = x(1 / 3600);
-    el('path', { d: `M${as} ${top - 8}V${plotBottom}`, class: 'arcsec' }, svg);
-    if (!narrow) el('text', { x: as, y: top - 14, class: 'band-label', 'text-anchor': 'middle' }, svg).textContent = '1 arcsecond';
+    el('path', { d: `M${as} ${top - 24}V${plotBottom}`, class: 'arcsec' }, svg);
+    if (!narrow) el('text', { x: as, y: top - 30, class: 'band-label', 'text-anchor': 'middle' }, svg).textContent = '1 arcsecond';
 
     // Decade grid + axis labels.
     for (let e = lo; e <= hi; e++) {
