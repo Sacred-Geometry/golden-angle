@@ -532,6 +532,303 @@
           ]
         }
       ]
+    },
+    {
+      "id": "earlier-two-circle",
+      "label": "P1",
+      "group": "Earlier drawings",
+      "name": "Two-circle drawing (2023)",
+      "formula": "r = 4 at O,  r = √37 at (8, 0)",
+      "summary": "Giacomo Aureo’s first two-circle drawing: a circle of radius 4 and one of radius √37 whose centre and edge both sit on grid points. About 0.28° too large.",
+      "grid": 8,
+      "tools": "2 circles",
+      "credit": "Giacomo Aureo, 2023. The sheet labels the angle ~137.788°.",
+      "notes": ["The second circle is centred on (8, 0) and passes through the grid point (2, 1), so its radius is √37 and the compass never needs measuring.", "The same 2023 sheet continues the line to a second crossing at ~137.489°, the lattice point (11, −12) (L2). Construction D moves the second circle to cut the error from 0.28° to 0.001°."],
+      "expected": {"angle": 137.7880563425},
+      "result": {"vertex": "O", "from": "U", "to": "Q"},
+      "steps": [
+        {
+          "text": "Draw the circle with centre O and radius 4. Mark U = (0, 4) at the top.",
+          "draw": [
+            {"circle": "Γ", "center": "O", "radius": 4},
+            {"point": "U", "at": [0, 4], "labelAt": "nw"}
+          ]
+        },
+        {
+          "text": "Mark M = (8, 0) and the grid point C = (2, 1). Open the compass from M to C; the opening is √37 ≈ {len:M,C}.",
+          "draw": [
+            {"point": "M", "at": [8, 0], "labelAt": "se"},
+            {"point": "C", "at": [2, 1], "labelAt": "nw"},
+            {"segment": "MC", "from": "M", "to": "C", "style": "compass"}
+          ]
+        },
+        {
+          "text": "Draw the circle about M with that opening. Its lower crossing with the first circle is Q ≈ {Q}.",
+          "draw": [
+            {"circle": "κ", "center": "M", "compass": ["M", "C"]},
+            {"point": "Q", "on": ["Γ", "κ"], "pick": "lower", "labelAt": "sw"}
+          ]
+        },
+        {
+          "text": "Draw OQ. The angle from OU is the golden angle plus about 0.28°.",
+          "draw": [
+            {"segment": "OQ", "from": "O", "to": "Q"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earlier-gdi-9971",
+      "label": "P2",
+      "group": "Earlier drawings",
+      "name": "GDI 9971",
+      "formula": "three circles of radius 2,  line through C and F",
+      "summary": "Three equal circles in a row and one slanted line. About 0.39° too large.",
+      "grid": 3,
+      "tools": "3 circles, 2 lines",
+      "credit": "GDI 9971. The author is not recorded with the drawing. The figure labels the angle 137.896°.",
+      "notes": ["The three circles have radius 2 and centres A = (−1, 0), O and B = (1, 0). G = (0, √3) is where the circles about A and B cross above O, so OG is the upward reference ray.", "F is the lower crossing of the circles about A and O. The line CF, with C = (3, 0), meets the vertical through B at I."],
+      "expected": {"angle": 137.8960013403},
+      "result": {"vertex": "O", "from": "G", "to": "I"},
+      "steps": [
+        {
+          "text": "Mark A = (−1, 0), B = (1, 0) and C = (3, 0). Draw the circle about A through B, and the circle about B through A.",
+          "draw": [
+            {"point": "A", "at": [-1, 0], "labelAt": "nw"},
+            {"point": "B", "at": [1, 0], "labelAt": "ne"},
+            {"point": "C", "at": [3, 0], "labelAt": "ne"},
+            {"circle": "α", "center": "A", "through": "B"},
+            {"circle": "β", "center": "B", "through": "A"}
+          ]
+        },
+        {
+          "text": "The two circles cross above O at G = (0, √3) ≈ {G}. This is the upward reference.",
+          "draw": [
+            {"point": "G", "on": ["α", "β"], "pick": "upper", "labelAt": "ne"}
+          ]
+        },
+        {
+          "text": "Draw a third circle of the same radius about O.",
+          "draw": [
+            {"circle": "δ", "center": "O", "radius": 2}
+          ]
+        },
+        {
+          "text": "The circles about A and O cross at the lower left at F ≈ {F}. Draw the line CF.",
+          "draw": [
+            {"point": "F", "on": ["α", "δ"], "pick": "lower", "labelAt": "sw"},
+            {"line": "CF", "through": ["C", "F"]}
+          ]
+        },
+        {
+          "text": "Draw the vertical line down from B to the circle about B at H. It crosses CF at I ≈ {I}.",
+          "draw": [
+            {"line": "BH", "x": 1, "style": "light"},
+            {"point": "H", "on": ["BH", "β"], "pick": "lower", "labelAt": "se"},
+            {"point": "I", "on": ["CF", "BH"], "pick": "upper", "labelAt": "ne", "label": "I"}
+          ]
+        },
+        {
+          "text": "Draw OI. The angle from OG is the golden angle plus about 0.39°.",
+          "draw": [
+            {"segment": "OG", "from": "O", "to": "G", "style": "light"},
+            {"segment": "OI", "from": "O", "to": "I"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earlier-pentagram",
+      "label": "P3",
+      "group": "Earlier drawings",
+      "name": "Pentagram",
+      "formula": "compass about the top vertex through an inner point",
+      "summary": "Draw a pentagram in its circle. A compass centred on the top vertex and opened to an inner crossing lands on the circle at an angle about 0.11° short of the golden angle.",
+      "grid": 10,
+      "tools": "6 circles, 6 lines",
+      "credit": "The author is not recorded with the drawing. The figure labels the angle α = 137.398°.",
+      "notes": ["The pentagon is the standard one: the circle about M = (−5, 0) through T cuts the axis at N, and TN is the side of the pentagon.", "The angle is measured from the downward ray OD, clockwise, to OP. The 137.398° on the original is that angle."],
+      "expected": {"angle": 137.3975360045},
+      "result": {"vertex": "O", "from": "D", "to": "P"},
+      "steps": [
+        {
+          "text": "Draw the circle Γ with centre O and radius 10. Mark T = (0, 10) at the top and D = (0, −10) at the bottom.",
+          "draw": [
+            {"circle": "Γ", "center": "O", "radius": 10},
+            {"point": "T", "at": [0, 10], "labelAt": "nw"},
+            {"point": "D", "at": [0, -10], "labelAt": "sw"}
+          ]
+        },
+        {
+          "text": "Mark M = (−5, 0). Swing an arc about M through T; it cuts the horizontal axis on the right at N ≈ {N}.",
+          "draw": [
+            {"line": "axis", "y": 0, "style": "hidden"},
+            {"point": "M", "at": [-5, 0], "labelAt": "nw"},
+            {"circle": "μ", "center": "M", "through": "T", "arc": {"around": "N", "sweep": 60}},
+            {"point": "N", "on": ["μ", "axis"], "pick": "right", "labelAt": "s"}
+          ]
+        },
+        {
+          "text": "Open the compass from T to N, the side of the pentagon, and swing it about T. It cuts Γ at the pentagon’s upper vertices AR and AL.",
+          "draw": [
+            {"segment": "TN", "from": "T", "to": "N", "style": "compass"},
+            {"circle": "κ", "center": "T", "compass": ["T", "N"], "style": "light"},
+            {"point": "AR", "on": ["κ", "Γ"], "pick": "right", "labelAt": "e"},
+            {"point": "AL", "on": ["κ", "Γ"], "pick": "left", "labelAt": "w"}
+          ]
+        },
+        {
+          "text": "Step the same opening round from AR and AL to get the lower vertices WR and WL.",
+          "draw": [
+            {"circle": "κR", "center": "AR", "compass": ["T", "N"], "style": "light"},
+            {"circle": "κL", "center": "AL", "compass": ["T", "N"], "style": "light"},
+            {"point": "WR", "on": ["κR", "Γ"], "pick": {"far": "T"}, "labelAt": "se"},
+            {"point": "WL", "on": ["κL", "Γ"], "pick": {"far": "T"}, "labelAt": "sw"}
+          ]
+        },
+        {
+          "text": "Join the vertices to draw the pentagram. TWR crosses the horizontal chord ALAR at the inner point I ≈ {I}.",
+          "draw": [
+            {"segment": "TWR", "from": "T", "to": "WR"},
+            {"segment": "TWL", "from": "T", "to": "WL"},
+            {"segment": "ALAR", "from": "AL", "to": "AR"},
+            {"segment": "ALWR", "from": "AL", "to": "WR"},
+            {"segment": "ARWL", "from": "AR", "to": "WL"},
+            {"point": "I", "on": ["TWR", "ALAR"], "labelAt": "sw"}
+          ]
+        },
+        {
+          "text": "Open the compass from T to I and swing it about T. It cuts Γ at the upper left at P ≈ {P}.",
+          "draw": [
+            {"segment": "TI", "from": "T", "to": "I", "style": "compass"},
+            {"circle": "ρ", "center": "T", "compass": ["T", "I"], "arc": {"around": "P", "sweep": 70}},
+            {"point": "P", "on": ["ρ", "Γ"], "pick": "left", "labelAt": "nw"}
+          ]
+        },
+        {
+          "text": "Draw OD and OP. The angle from OD, clockwise, is the golden angle minus about 0.11°.",
+          "draw": [
+            {"segment": "OD", "from": "O", "to": "D"},
+            {"segment": "OP", "from": "O", "to": "P"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earlier-atalanta",
+      "label": "P4",
+      "group": "Earlier drawings",
+      "name": "Atalanta Fugiens, Emblem XXI",
+      "formula": "apex at height 5(2 + √2) above the square’s centre",
+      "summary": "A circle, a square, a triangle and a circle, as the emblem’s text describes. The angle at B comes out 0.058° too large.",
+      "grid": 17,
+      "tools": "2 circles, 3 lines",
+      "credit": "Emblem XXI of Michael Maier’s Atalanta Fugiens (1617), by an unknown artist. Michael H. Frenda read the golden angle in it; George Leoniak of Knew Geometry drew it in GeoGebra, which labels 137.56602°. The rebuild here is Claude’s (December 2026) and is checked against that label.",
+      "notes": ["The labelled value 137.56602° is the one printed on the GeoGebra drawing. The rebuild computes 137.566022°, so the two agree to the figure printed.", "The rebuild takes a square of side 10 with its inscribed circle, and a triangle whose base lies on the square’s bottom side, whose sides pass through the square’s top corners, and whose apex is 5(2 + √2) above the centre. The base then reaches 5(2√2 − 1) either side of the axis. It fits the printed value; the original does not state these lengths, so this is a reading of the drawing and not the author’s own steps.", "The outer circle through the triangle’s corners is not drawn."],
+      "expected": {"angle": 137.5660220265},
+      "result": {"vertex": "B", "from": "A", "to": "C"},
+      "steps": [
+        {
+          "text": "Draw the square with corners (±5, ±5), side 10, and the circle inscribed in it. B = (0, 5) is the middle of the top side.",
+          "draw": [
+            {"point": "P1", "at": [-5, 5], "labelAt": "nw", "label": false},
+            {"point": "P2", "at": [5, 5], "labelAt": "ne", "label": false},
+            {"point": "P3", "at": [5, -5], "labelAt": "se", "label": false},
+            {"point": "P4", "at": [-5, -5], "labelAt": "sw", "label": false},
+            {"segment": "s1", "from": "P1", "to": "P2"},
+            {"segment": "s2", "from": "P2", "to": "P3"},
+            {"segment": "s3", "from": "P3", "to": "P4"},
+            {"segment": "s4", "from": "P4", "to": "P1"},
+            {"circle": "ι", "center": "O", "radius": 5, "style": "light"},
+            {"point": "B", "at": [0, 5], "labelAt": "ne"}
+          ]
+        },
+        {
+          "text": "Draw the circle about O through a corner, radius 5√2 ≈ {len:O,P2}. It cuts the upward axis at X.",
+          "draw": [
+            {"line": "axis", "x": 0, "style": "hidden"},
+            {"circle": "σ", "center": "O", "through": "P2", "style": "light"},
+            {"point": "X", "on": ["σ", "axis"], "pick": "upper", "labelAt": "ne", "label": false}
+          ]
+        },
+        {
+          "text": "Open the compass to the side of the square, P1 to P2, and swing it about X. It cuts the axis above X at the apex A ≈ {A}.",
+          "draw": [
+            {"segment": "P1P2", "from": "P1", "to": "P2", "style": "compass"},
+            {"circle": "τ", "center": "X", "compass": ["P1", "P2"], "arc": {"around": "A", "sweep": 60}},
+            {"point": "A", "on": ["τ", "axis"], "pick": "upper", "labelAt": "ne"}
+          ]
+        },
+        {
+          "text": "Draw the line from A through the corner P2. It meets the line of the square’s bottom side at C ≈ {C}. The left side of the triangle is the mirror image.",
+          "draw": [
+            {"line": "AC", "through": ["A", "P2"]},
+            {"line": "base", "y": -5},
+            {"point": "C", "on": ["AC", "base"], "labelAt": "se"}
+          ]
+        },
+        {
+          "text": "Draw BA (upward) and BC. The angle at B is the golden angle plus about 0.058°.",
+          "draw": [
+            {"segment": "BA", "from": "B", "to": "A", "style": "light"},
+            {"segment": "BC", "from": "B", "to": "C"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earlier-hughes",
+      "label": "P5",
+      "group": "Earlier drawings",
+      "name": "Hunter Hughes’s five circles",
+      "formula": "circles r = 20 at (±10, 0), r = 10 at O, r = 10(√3 − 1) at (0, 10)",
+      "summary": "Two large circles cross at V. A small circle about the top of the unit circle, opened to the distance to V, cuts the unit circle twice; the angle between those two cuts is about 0.45° short.",
+      "grid": 20,
+      "tools": "5 circles",
+      "credit": "Drawn by Hunter Hughes and posted in the Knew Geometers group on Facebook. The figure labels the angle 137.0585971351°.",
+      "notes": ["In the original the unit circle has radius 1, the large circles radius 2, and A₁V = √3 − 1 = 0.7320508. Here everything is scaled by 10.", "The angle is the one at A₁ = (0, 10) between the two points where the small circle meets the unit circle, measured through the downward side."],
+      "expected": {"angle": 137.0585971351},
+      "result": {"vertex": "A1", "from": "PR", "to": "PL"},
+      "steps": [
+        {
+          "text": "Draw the circle with centre O and radius 10. Mark L = (−10, 0), R = (10, 0) and A₁ = (0, 10).",
+          "draw": [
+            {"circle": "Γ", "center": "O", "radius": 10},
+            {"point": "L", "at": [-10, 0], "labelAt": "sw"},
+            {"point": "R", "at": [10, 0], "labelAt": "se"},
+            {"point": "A1", "at": [0, 10], "labelAt": "n", "label": "A₁"}
+          ]
+        },
+        {
+          "text": "Draw the circle about L through R and the circle about R through L, each of radius 20. They cross above O at V ≈ {V}.",
+          "draw": [
+            {"circle": "λ", "center": "L", "through": "R", "style": "light"},
+            {"circle": "ρ", "center": "R", "through": "L", "style": "light"},
+            {"point": "V", "on": ["λ", "ρ"], "pick": "upper", "labelAt": "ne"}
+          ]
+        },
+        {
+          "text": "Open the compass from A₁ to V; the opening is 10(√3 − 1) ≈ {len:A1,V}. Draw the circle about A₁.",
+          "draw": [
+            {"segment": "A1V", "from": "A1", "to": "V", "style": "compass"},
+            {"circle": "κ", "center": "A1", "compass": ["A1", "V"]}
+          ]
+        },
+        {
+          "text": "The small circle meets the first circle at PL and PR.",
+          "draw": [
+            {"point": "PL", "on": ["κ", "Γ"], "pick": "left", "labelAt": "w"},
+            {"point": "PR", "on": ["κ", "Γ"], "pick": "right", "labelAt": "e"}
+          ]
+        },
+        {
+          "text": "Join A₁ to both. The angle PR A₁ PL, through the lower side, is about 0.45° short of the golden angle.",
+          "draw": [
+            {"segment": "A1PL", "from": "A1", "to": "PL"},
+            {"segment": "A1PR", "from": "A1", "to": "PR"}
+          ]
+        }
+      ]
     }
   ]
 }

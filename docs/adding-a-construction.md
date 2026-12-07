@@ -46,6 +46,7 @@ error yourself.
 | `summary` | yes | One or two sentences under the title. |
 | `credit` | yes | Who found it, or where it comes from. |
 | `steps` | yes | The ordered list of steps (below). |
+| `group` | no | A group name such as `"Earlier drawings"`. Entries without one form the main ranking; entries with one are listed under that heading (picker, table, ladder), ranked among themselves. |
 | `formula` | no | The key identity, e.g. `cos G = (√2 − 11) / 13`. |
 | `grid` | no | Largest coordinate or radius used. |
 | `tools` | no | Plain description, e.g. `2 circles, 1 line`. |

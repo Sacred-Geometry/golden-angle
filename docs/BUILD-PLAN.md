@@ -17,7 +17,7 @@ Mirrors the public steps in the owner's ledger. One step is one session and one 
 
 ## Phase 3 · Background and more constructions
 - [x] S8 About the golden angle: a short reading section (Sonnet · medium)
-- [ ] S9 Add the rest of the ranking and the earlier drawings (Sonnet · medium)
+- [x] S9 Add the rest of the ranking and the earlier drawings (Sonnet · medium)
 - [x] S15 Trisecting in stages: close, never exact (Sonnet · medium)
 - [ ] S16 Triangular grid option and a hexagonal-packing note (Sonnet · medium)
 

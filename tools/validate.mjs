@@ -36,6 +36,7 @@ if (!Array.isArray(data.constructions)) problems.push('The file needs a "constru
 
 for (const entry of data.constructions || []) {
   const name = entry && entry.id ? `"${entry.id}"` : '(no id)';
+  if (entry && entry.group !== undefined && (typeof entry.group !== 'string' || !entry.group.trim())) problems.push(`Construction ${name}: "group" must be a non-empty text.`);
   for (const key of REQUIRED) if (!entry || entry[key] === undefined) problems.push(`Construction ${name} is missing "${key}".`);
   if (entry && entry.id) {
     if (!/^[A-Za-z0-9_-]+$/.test(entry.id)) problems.push(`Construction ${name}: "id" may use only letters, digits, - and _ (it becomes the page link #${entry.id}).`);
