@@ -16,7 +16,7 @@ Mirrors the public steps in the owner's ledger. One step is one session and one 
 - [x] S7 Precision lens on the figure (Sonnet · high)
 
 ## Phase 3 · Background and more constructions
-- [ ] S8 About the golden angle: a short reading section (Sonnet · medium)
+- [x] S8 About the golden angle: a short reading section (Sonnet · medium)
 - [ ] S9 Add the rest of the ranking and the earlier drawings (Sonnet · medium)
 
 ## Phase 4 · Submissions and export

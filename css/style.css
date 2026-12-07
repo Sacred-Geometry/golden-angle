@@ -427,3 +427,5 @@ th.num, td.num { text-align: right; }
 .panel .switch, #panel .switch { margin: 0 0 0.8rem; }
 .step-nav .play { flex: 1 1 100%; order: 3; }
 .step-nav { flex-wrap: wrap; }
+
+.conv-note { margin: 0.6rem 0 0; max-width: 60ch; line-height: 1.45; }
