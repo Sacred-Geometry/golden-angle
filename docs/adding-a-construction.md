@@ -72,6 +72,24 @@ later items use to refer to it. A point's name is also its label on the figure.
 
 Anywhere a point is expected you can give a name (`"T"`) or raw coordinates (`[0, 20]`).
 
+### Exact numbers
+
+A coordinate, a `radius` or a line's `x`/`y` can be a plain number or text that keeps the value
+exact, so surds and fractions stay in the data and the page computes the decimals:
+
+```json
+{ "point": "P", "at": ["7 + 3/2", "3√3/2"] }
+{ "circle": "k", "center": "P", "radius": "sqrt(172)" }
+{ "line": "h", "y": "√3/2" }
+```
+
+Allowed: numbers, `+ − × ÷ * / · ^`, brackets, `√x` or `sqrt(x)`. A factor written before `√` or
+a bracket multiplies it (`5√3`, `2(1 + √5)`). This is how a point of the triangular grid is
+written: node (a, b) sits at `[a + b/2, b·√3/2]` grid units, e.g. `["5/2", "5√3/2"]` for
+(a, b) = (0, 5). Text that can't be read stops the validator with a message naming the item.
+Hovering a point on the figure shows its exact form next to the decimals; the GeoGebra commands
+carry the decimals (15 significant digits).
+
 ### point
 
 | Form | Meaning |
@@ -122,7 +140,7 @@ An entry can add a `scaled` block, which gives the page a "Draw at ×10 for pape
             "notes": ["…"], "steps": ["caption 1", "caption 2", "…"] }
 ```
 
-The page multiplies every `at`, `radius` and line `x`/`y` by `factor`. `steps` gives one caption per step with the scaled numbers (same count as `steps`; omit it to keep the originals). `grid` and `notes` are optional overrides. The validator builds the scaled drawing and checks that it gives the same angle.
+The page multiplies every `at`, `radius` and line `x`/`y` by `factor` (exact text stays exact: `"√3/2"` becomes `"10 * (√3/2)"`). `steps` gives one caption per step with the scaled numbers (same count as `steps`; omit it to keep the originals). `grid` and `notes` are optional overrides. The validator builds the scaled drawing and checks that it gives the same angle.
 
 ### Caption placeholders
 

@@ -19,6 +19,69 @@ const EPS = 1e-9;
 
 export class ConstructionError extends Error {}
 
+// ---------- exact numbers in the data ----------
+
+/**
+ * A number from the data: a plain number, or text that keeps it exact, such as "5√3/2",
+ * "sqrt(172)", "20 − √172" or "(1 + √5)/2". Allowed: numbers, + − × ÷ * / · ^, brackets,
+ * √x or sqrt(x). A factor written before √ or a bracket multiplies it ("5√3", "2(1 + √5)").
+ * Returns the decimal value; throws ConstructionError, naming `ctx`, if the text can't be read.
+ */
+export function exactValue(v, ctx = 'Value') {
+  if (typeof v === 'number') {
+    if (Number.isFinite(v)) return v;
+    throw new ConstructionError(`${ctx}: ${v} is not a finite number.`);
+  }
+  if (typeof v !== 'string' || !v.trim()) throw new ConstructionError(`${ctx}: ${JSON.stringify(v)} is not a number.`);
+  const toks = v.match(/\d+(?:\.\d+)?|\.\d+|sqrt|[-+−*×·/÷^()√]|\S/g);
+  let i = 0;
+  const bad = (why) => { throw new ConstructionError(`${ctx}: can't read "${v}" (${why}).`); };
+  const peek = () => toks[i];
+  const atom = () => {
+    const t = toks[i++];
+    if (t === undefined) return bad('it ends too soon');
+    if (/^[\d.]/.test(t)) return Number(t);
+    if (t === '(') { const x = sum(); if (toks[i++] !== ')') bad('a bracket is not closed'); return x; }
+    if (t === '√' || t === 'sqrt') {
+      if (t === 'sqrt' && peek() !== '(') bad('write sqrt(…) with brackets');
+      const x = atom();
+      if (x < 0) bad('square root of a negative number');
+      return Math.sqrt(x);
+    }
+    return bad(`unexpected "${t}"`);
+  };
+  const power = () => { const b = atom(); if (peek() === '^') { i++; return b ** unary(); } return b; };
+  const unary = () => {
+    const t = peek();
+    if (t === '-' || t === '−') { i++; return -unary(); }
+    if (t === '+') { i++; return unary(); }
+    return power();
+  };
+  const product = () => {
+    let x = unary();
+    for (;;) {
+      const t = peek();
+      if (t === '*' || t === '×' || t === '·') { i++; x *= unary(); }
+      else if (t === '/' || t === '÷') { i++; x /= unary(); }
+      else if (t === '√' || t === 'sqrt' || t === '(') x *= power(); // 5√3, 2(1 + √5)
+      else return x;
+    }
+  };
+  const sum = () => {
+    let x = product();
+    for (;;) {
+      const t = peek();
+      if (t === '+') { i++; x += product(); }
+      else if (t === '-' || t === '−') { i++; x -= product(); }
+      else return x;
+    }
+  };
+  const x = sum();
+  if (i < toks.length) bad(`unexpected "${toks[i]}"`);
+  if (!Number.isFinite(x)) bad('it is not a finite number');
+  return x;
+}
+
 // ---------- small vector helpers ----------
 
 const sub = (a, b) => ({ x: a.x - b.x, y: a.y - b.y });
@@ -117,9 +180,11 @@ export function scaleEntry(entry) {
       text: sc.steps ? sc.steps[i] : st.text,
       draw: (st.draw || []).map((d) => {
         const o = { ...d };
-        if (Array.isArray(o.at)) o.at = o.at.map((v) => v * k);
-        if (typeof o.radius === 'number') o.radius *= k;
-        if ('line' in o) { if (typeof o.x === 'number') o.x *= k; if (typeof o.y === 'number') o.y *= k; }
+        // Plain numbers are multiplied; exact text such as "5√3/2" becomes "10 * (5√3/2)".
+        const times = (v) => (typeof v === 'number' ? v * k : `${k} * (${v})`);
+        if (Array.isArray(o.at)) o.at = o.at.map(times);
+        if (o.radius !== undefined) o.radius = times(o.radius);
+        if ('line' in o) { if (o.x !== undefined) o.x = times(o.x); if (o.y !== undefined) o.y = times(o.y); }
         return o;
       }),
     })),
@@ -145,7 +210,7 @@ export function buildConstruction(entry) {
   let anon = 0;
 
   const pointRef = (ref, ctx) => {
-    if (Array.isArray(ref) && ref.length === 2 && ref.every(Number.isFinite)) return { x: ref[0], y: ref[1] };
+    if (Array.isArray(ref) && ref.length === 2) return { x: exactValue(ref[0], ctx), y: exactValue(ref[1], ctx) };
     const obj = objects.get(ref);
     if (!obj) throw new ConstructionError(`${ctx}: unknown point "${ref}". Define it in an earlier item first.`);
     if (obj.kind !== 'point') throw new ConstructionError(`${ctx}: "${ref}" is a ${obj.kind}, not a point.`);
@@ -201,7 +266,7 @@ export function buildConstruction(entry) {
       case 'circle': {
         const c = pointRef(spec.center ?? 'O', ctx);
         let r;
-        if (typeof spec.radius === 'number') r = spec.radius;
+        if (spec.radius !== undefined) r = exactValue(spec.radius, `${ctx}, radius`);
         else if (spec.through !== undefined) r = dist(c, pointRef(spec.through, ctx));
         else if (Array.isArray(spec.compass) && spec.compass.length === 2) {
           r = dist(pointRef(spec.compass[0], ctx), pointRef(spec.compass[1], ctx));
@@ -210,9 +275,10 @@ export function buildConstruction(entry) {
         return { ...base, cx: c.x, cy: c.y, r, arc: spec.arc || null };
       }
       case 'line': {
-        if (typeof spec.x === 'number') return { ...base, x: spec.x, y: 0, dx: 0, dy: 1 };
-        if (typeof spec.y === 'number') return { ...base, x: 0, y: spec.y, dx: 1, dy: 0 };
-        if (Array.isArray(spec.through) && spec.through.length === 2 && typeof spec.through[0] !== 'number') {
+        if (spec.x !== undefined) return { ...base, x: exactValue(spec.x, `${ctx}, x`), y: 0, dx: 0, dy: 1 };
+        if (spec.y !== undefined) return { ...base, x: 0, y: exactValue(spec.y, `${ctx}, y`), dx: 1, dy: 0 };
+        // Two points (names or [x, y]); a single point [x, y] goes with "dir" below.
+        if (Array.isArray(spec.through) && spec.through.length === 2 && !spec.dir) {
           const a = pointRef(spec.through[0], ctx);
           const b = pointRef(spec.through[1], ctx);
           const len = dist(a, b);

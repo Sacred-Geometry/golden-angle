@@ -12,6 +12,8 @@
   --line: #e2dacb;
   --grid-minor: #f0ebe0;
   --grid-major: #ddd3c0;
+  --grid-tri-minor: #ece5d7;
+  --grid-tri-major: #d6cbb5;
   --axis: #a99f8c;
   --gold: #a8741a;
   --gold-strong: #835809;
@@ -35,6 +37,9 @@
     --line: #36312a;
     --grid-minor: #201e1a;
     --grid-major: #312d26;
+    /* Slanted lines anti-alias thinner than square ones, so the triangular grid needs more contrast. */
+    --grid-tri-minor: #2c2924;
+    --grid-tri-major: #48423a;
     --axis: #6d6556;
     --gold: #e0b35a;
     --gold-strong: #e9c477;
@@ -288,6 +293,8 @@ main > section + section { border-top: 1px solid var(--line); }
 
 .grid-minor { stroke: var(--grid-minor); stroke-width: 1; fill: none; }
 .grid-major { stroke: var(--grid-major); stroke-width: 1; fill: none; }
+.grid-minor.tri { stroke: var(--grid-tri-minor); }
+.grid-major.tri { stroke: var(--grid-tri-major); }
 .axis { stroke: var(--axis); stroke-width: 1.2; fill: none; }
 .tick { font: 11px var(--sans); fill: var(--muted); paint-order: stroke; stroke: var(--surface); stroke-width: 3px; }
 
