@@ -85,7 +85,7 @@ async function load() {
     c.rank = seen.get(key);
     c.rankOf = sizes.get(key);
   });
-  state.list.forEach((c) => { if (c.big) c.big.rank = c.rank; });
+  state.list.forEach((c) => { if (c.big) { c.big.rank = c.rank; c.big.rankOf = c.rankOf; } });
 
   if (broken.length) {
     const box = $('#data-errors');
