@@ -10,7 +10,7 @@
 import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { buildConstruction, GOLDEN_ANGLE, fmtSci } from '../js/geometry.js';
+import { buildConstruction, scaleEntry, GOLDEN_ANGLE, fmtSci } from '../js/geometry.js';
 import { DRAWINGS } from '../js/exact-drawings.js';
 import { lensModel, separationLevel, MAX_LEVEL } from '../js/lens-math.js';
 
@@ -56,6 +56,13 @@ for (const entry of data.constructions || []) {
     c.lensLevel = separationLevel(lensModel(r, L), 300);
     if (c.lensLevel === null) problems.push(`Construction ${name}: the precision lens cannot separate the two rays within ×10^${MAX_LEVEL} (error ${r.error}°).`);
     built.push(c);
+    const big = scaleEntry(entry);
+    if (big) {
+      const b = buildConstruction(big);
+      if (Math.abs(b.result.angle - c.result.angle) > 1e-9) {
+        problems.push(`Construction ${name}: the "scaled" drawing gives ${b.result.angle.toFixed(10)}° but the unit drawing gives ${c.result.angle.toFixed(10)}°.`);
+      }
+    }
   } catch (err) {
     problems.push(err.message);
   }

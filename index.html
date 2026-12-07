@@ -84,7 +84,7 @@
     <section id="explorer" class="explorer" aria-labelledby="explorer-title">
       <div class="section-head">
         <h2 id="explorer-title">Constructions</h2>
-        <p><span id="count">—</span> constructions, ranked by precision. Each angle is measured <strong>clockwise from the upward ray</strong>, with the vertex at the origin O of a unit grid. The page computes every angle from the construction's own geometry.</p>
+        <p><span id="count">—</span> constructions, ranked by precision. Each angle is measured <strong id="convention">clockwise from the upward ray</strong>, with the vertex at the origin O of a unit grid. The page computes every angle from the construction's own geometry.</p>
       </div>
       <div id="data-errors" class="error" hidden></div>
 
@@ -98,6 +98,7 @@
             <button type="button" id="zoom-out" aria-label="Zoom out">−</button>
             <button type="button" id="zoom-fit" aria-label="Fit to view">Fit</button>
           </div>
+          <label class="switch"><input type="checkbox" id="math-mode"> <span>Math convention: counterclockwise from +x <span class="muted">(mirrors the figure)</span></span></label>
           <output id="readout" class="readout num" aria-hidden="true"></output>
           <div id="lens" class="lens" hidden>
             <div class="lens-head">

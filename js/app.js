@@ -1,7 +1,7 @@
 // Page controller: loads data/constructions.json, builds the picker, the
 // figure, the info panel with its step player, and the precision ladder.
 
-import { buildConstruction, GOLDEN_ANGLE, fmtSci, fmtDistance, minus } from './geometry.js';
+import { buildConstruction, scaleEntry, GOLDEN_ANGLE, fmtSci, fmtDistance, minus } from './geometry.js';
 import { Figure } from './figure.js';
 import { Ladder } from './ladder.js';
 import { Lens } from './lens.js';
@@ -15,6 +15,10 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&
 const state = {
   list: [],
   current: null,
+  big: false, // show the ×10 drawing where a construction has one
+  playing: false,
+  timer: null,
+  math: false, // counterclockwise from +x
   step: null, // null = overview (finished figure); 0…n-1 = walking the steps; n = completed
 };
 
@@ -57,10 +61,16 @@ async function load() {
 
   const broken = [];
   for (const entry of data.constructions || []) {
-    try { state.list.push(buildConstruction(entry)); } catch (err) { broken.push(err.message); console.error(err); }
+    try {
+      const c = buildConstruction(entry);
+      const big = scaleEntry(entry);
+      if (big) c.big = buildConstruction(big);
+      state.list.push(c);
+    } catch (err) { broken.push(err.message); console.error(err); }
   }
   state.list.sort((a, b) => Math.abs(a.result.error) - Math.abs(b.result.error));
   state.list.forEach((c, i) => { c.rank = i + 1; });
+  state.list.forEach((c) => { if (c.big) c.big.rank = c.rank; });
 
   if (broken.length) {
     const box = $('#data-errors');
@@ -110,11 +120,12 @@ window.addEventListener('hashchange', () => {
 function select(id, { updateHash = true } = {}) {
   const c = state.list.find((x) => x.id === id);
   if (!c) return;
+  stopPlay();
   state.current = c;
   state.step = null;
   document.querySelectorAll('.pick').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
   if (updateHash) history.replaceState(null, '', `#${encodeURIComponent(id)}`);
-  figure.set(c);
+  figure.set(view());
   ladder.select(id);
   showOverview(true);
 }
@@ -137,8 +148,26 @@ function tier(err) {
   return ['coarse', 'Visible in a careful drawing'];
 }
 
+/** What is drawn now: the unit drawing, or the ×10 one when it is on and the construction has it. */
+function view() { return state.big && state.current.big ? state.current.big : state.current; }
+
+const BIG_SWITCH = '<label class="switch"><input type="checkbox" id="x10"> <span>Draw at ×10 for paper</span></label>';
+function bindBigSwitch() {
+  const box = $('#x10');
+  if (!box) return;
+  box.checked = state.big;
+  box.addEventListener('change', () => {
+    state.big = box.checked;
+    stopPlay();
+    figure.set(view());
+    if (state.step === null) showOverview(false);
+    else { const i = state.step; state.step = null; goStep(i, { quiet: true }); }
+  });
+}
+
 function showOverview(animate) {
-  const c = state.current;
+  stopPlay();
+  const c = view();
   const r = c.result;
   const [tierClass, tierText] = tier(r.error);
   figure.show(c.steps.length, true, animate);
@@ -163,21 +192,57 @@ function showOverview(animate) {
       <div><dt>Steps</dt><dd>${c.steps.length}</dd></div>
     </dl>
     <p class="tier tier-${tierClass}">${tierText}</p>
+    ${state.current.big ? BIG_SWITCH : ''}
     <button type="button" class="primary" id="start-steps">See steps to construct <span aria-hidden="true">→</span></button>
     ${c.notes?.length ? `<details class="notes"><summary>Why it works</summary>${c.notes.map((n) => `<p>${esc(n)}</p>`).join('')}</details>` : ''}
     <p class="credit">${esc(c.credit)}</p>`;
   $('#start-steps').addEventListener('click', () => goStep(0));
+  bindBigSwitch();
 }
 
-function goStep(i) {
-  const c = state.current;
+// ---------- Play ----------
+
+const PLAY_MS = 3000; // a steady pace: one step every three seconds
+
+function stopPlay() {
+  state.playing = false;
+  clearTimeout(state.timer);
+  const b = $('#play');
+  if (b) { b.setAttribute('aria-pressed', 'false'); b.innerHTML = PLAY_LABEL; }
+}
+const PLAY_LABEL = '<span aria-hidden="true">▶</span> Play';
+const PAUSE_LABEL = '<span aria-hidden="true">❚❚</span> Pause';
+
+function startPlay() {
+  state.playing = true;
+  // From the last step or the end, play from the top.
+  if (state.step === null || state.step >= view().steps.length) goStep(0, { auto: true });
+  else schedule();
+  const b = $('#play');
+  if (b) { b.setAttribute('aria-pressed', 'true'); b.innerHTML = PAUSE_LABEL; b.focus({ preventScroll: true }); }
+}
+
+function schedule() {
+  clearTimeout(state.timer);
+  state.timer = setTimeout(() => {
+    if (!state.playing) return;
+    goStep(state.step + 1, { auto: true });
+  }, PLAY_MS);
+}
+
+function togglePlay() { if (state.playing) stopPlay(); else startPlay(); }
+
+function goStep(i, { auto = false, quiet = false } = {}) {
+  const c = view();
+  if (!auto && !quiet) stopPlay();
   const n = c.steps.length;
   i = Math.max(0, Math.min(i, n));
-  if (i === state.step) return;
+  if (i === state.step && !quiet) return;
   const forward = state.step === null || i > state.step;
   state.step = i;
+  if (quiet) { /* redraw in place */ }
   const done = i === n;
-  figure.show(done ? n : i + 1, done, forward);
+  figure.show(done ? n : i + 1, done, forward && !quiet);
   if (done) showLens(); else lens.hide();
 
   const dots = c.steps.map((_, k) => `<button type="button" class="dot${k < i ? ' past' : ''}${k === i ? ' now' : ''}" data-step="${k}" aria-label="Step ${k + 1}"></button>`).join('')
@@ -193,14 +258,20 @@ function goStep(i) {
       <div class="step-nav">
         <button type="button" class="secondary" id="back" ${i === 0 ? 'disabled' : ''}><span aria-hidden="true">←</span> Back</button>
         <button type="button" class="primary" id="next">${i === n - 1 ? 'Complete' : 'Next'} <span aria-hidden="true">→</span></button>
+        <button type="button" class="secondary play" id="play" aria-pressed="false">${PLAY_LABEL}</button>
       </div>
+      ${c.big || state.current.big ? BIG_SWITCH : ''}
       <button type="button" class="link" id="exit">Show the finished construction</button>
-      <p class="hint">Tip: use the ← → keys.</p>`;
+      <p class="hint">Tip: use the ← → keys; P plays or pauses.</p>`;
     $('#next').addEventListener('click', () => goStep(i + 1));
     $('#back').addEventListener('click', () => goStep(i - 1));
     $('#exit').addEventListener('click', () => { state.step = null; showOverview(false); });
-    $('#next').focus({ preventScroll: true });
+    $('#play').addEventListener('click', togglePlay);
+    bindBigSwitch();
+    if (state.playing) { $('#play').setAttribute('aria-pressed', 'true'); $('#play').innerHTML = PAUSE_LABEL; schedule(); $('#play').focus({ preventScroll: true }); }
+    else $('#next').focus({ preventScroll: true });
   } else {
+    stopPlay();
     const r = c.result;
     $('#figure').setAttribute('aria-label', `${c.name}: completed, angle ${r.angle.toFixed(7)} degrees.`);
     $('#panel').innerHTML = `
@@ -214,7 +285,11 @@ function goStep(i) {
         <button type="button" class="secondary" id="back"><span aria-hidden="true">←</span> Back</button>
         <button type="button" class="secondary" id="replay">Replay</button>
         <button type="button" class="primary" id="done">Done</button>
-      </div>`;
+        <button type="button" class="secondary play" id="play" aria-pressed="false">${PLAY_LABEL}</button>
+      </div>
+      ${state.current.big ? BIG_SWITCH : ''}`;
+    $('#play').addEventListener('click', () => { state.step = null; startPlay(); });
+    bindBigSwitch();
     $('#back').addEventListener('click', () => goStep(n - 1));
     $('#replay').addEventListener('click', () => { state.step = null; goStep(0); });
     $('#done').addEventListener('click', () => { state.step = null; showOverview(false); });
@@ -229,4 +304,16 @@ document.addEventListener('keydown', (e) => {
   if (e.key === 'ArrowRight') { e.preventDefault(); goStep(state.step + 1); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); goStep(state.step - 1); }
   if (e.key === 'Escape') { state.step = null; showOverview(false); }
+  if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('button, a, label')) { e.preventDefault(); if (state.step >= view().steps.length) { state.step = null; } togglePlay(); }
+});
+
+// ---------- angle convention (D2) ----------
+
+const mathBox = $('#math-mode');
+mathBox.addEventListener('change', () => {
+  state.math = mathBox.checked;
+  figure.setMath(state.math);
+  $('#convention').textContent = state.math
+    ? 'counterclockwise from the +x ray (the figure is mirrored in the line y = x, so OU lies along +x)'
+    : 'clockwise from the upward ray';
 });
