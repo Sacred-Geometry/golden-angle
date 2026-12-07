@@ -27,5 +27,5 @@ Mirrors the public steps in the owner's ledger. One step is one session and one 
 - [~] S14 Ongoing: add a new construction (Sonnet · low)
 
 ## Phase 5 · Share and publish
-- [ ] S12 README, social preview and SEO pass (Haiku · low)
+- [x] S12 README, social preview and SEO pass (Haiku · low)
 - [ ] S13 Release v1.0 on GitHub Pages (owner)

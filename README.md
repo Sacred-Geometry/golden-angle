@@ -27,6 +27,32 @@ All angles are measured clockwise from the upward ray, with the vertex at the or
 grid. The page computes every angle from the construction's own geometry, so the numbers can't
 drift from the drawings. Links that leave the page open in a new tab.
 
+## Ranking
+
+Constructions are ranked by the size of their error against G = 137.50776405…°, smallest first.
+Errors are from `node tools/validate.mjs` (degrees, double precision).
+
+| Rank | Id | Construction | Angle (°) | Error (°) |
+| ---: | --- | --- | ---: | ---: |
+| 1 | A | Half-angle, doubled | 137.5077637921 | −2.6 × 10⁻⁷ |
+| 2 | L3 | Lattice point (3264, −3563) | 137.5077628691 | −1.2 × 10⁻⁶ |
+| 3 | L5 | Lattice point (3133, −3420) | 137.5077654256 | +1.4 × 10⁻⁶ |
+| 4 | E | Two lattice circles | 137.5077360155 | −2.8 × 10⁻⁵ |
+| 5 | B | Square-root-of-two drop | 137.5077054753 | −5.9 × 10⁻⁵ |
+| 6 | L1 | Lattice point (131, −143) | 137.5077017271 | −6.2 × 10⁻⁵ |
+| 7 | C | One circle, one line | 137.5078304797 | +6.6 × 10⁻⁵ |
+| 8 | F | 7.5° plus a 7 : 10 slope | 137.5079798014 | +2.2 × 10⁻⁴ |
+| 9 | G | Square root of 24 | 137.5080658117 | +3.0 × 10⁻⁴ |
+| 10 | D | Two circles, radii 4 and 2 | 137.5087612902 | +1.0 × 10⁻³ |
+| 11 | L4 | Lattice point (120, −131) | 137.5093647399 | +1.6 × 10⁻³ |
+| 12 | L2 | Lattice point (11, −12) | 137.4895529220 | −0.018 |
+
+Under **Earlier drawings** the page lists five older drawings (P1–P5), ranked among themselves:
+the two-circle drawing (2023), three circles, a pentagram, the Atalanta Fugiens emblem and Hunter
+Hughes’s five circles.
+
+The page also shows a precision lens and an export (SVG, GeoGebra commands) for each construction.
+
 ## Adding a construction
 
 Each construction is one entry in [`data/constructions.json`](data/constructions.json); no code
