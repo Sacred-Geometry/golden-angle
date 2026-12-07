@@ -61,7 +61,8 @@ welcome as well.
 | `js/phyllotaxis.js` | Seed-spiral figure at the top. |
 | `js/calipers.js` | Golden-ratio calipers (a true linkage) and the golden circle. |
 | `js/exact.js`, `js/exact-drawings.js` | Step player and drawings for the exact tools. |
-| `tools/validate.mjs` | Data check (Node 18+, no dependencies). |
+| `js/export.js` | Standalone SVG and GeoGebra commands for the open construction (Print, Copy SVG, Copy GeoGebra commands). |
+| `tools/validate.mjs`, `tools/ggb-replay.mjs` | Data check (Node 18+, no dependencies); the replay checks the GeoGebra commands. |
 | `docs/adding-a-construction.md` | Data format reference. |
 | `AGENTS.md`, `CLAUDE.md`, `.claude/commands/`, `docs/BUILD-PLAN.md`, `docs/HANDOFF.md` | Session kit for coding agents (`/start-session S<n>`, `/end-session`). |
 
