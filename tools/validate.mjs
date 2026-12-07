@@ -7,10 +7,10 @@
 //
 // It runs the same geometry engine as the page (js/geometry.js).
 
-import { readFile } from 'node:fs/promises';
+import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { buildConstruction, scaleEntry, GOLDEN_ANGLE, fmtSci } from '../js/geometry.js';
+import { buildConstruction, scaleEntry, GOLDEN_ANGLE, fmtSci, minus } from '../js/geometry.js';
 import { DRAWINGS } from '../js/exact-drawings.js';
 import { stages } from '../js/staged.js';
 import { svgDocument, geogebraCommands } from '../js/export.js';
@@ -126,6 +126,36 @@ try {
   }
 } catch (err) {
   problems.push(`data/staged-angles.json: ${err.message}`);
+}
+
+
+// Static top list inside <noscript> in index.html: generated from the data, so it cannot drift.
+// `node tools/validate.mjs --write` rewrites it; without --write a stale block is a problem.
+try {
+  const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const top = built.filter((c) => !c.group).sort((a, b) => Math.abs(a.result.error) - Math.abs(b.result.error)).slice(0, 8);
+  const rows = top.map((c, i) => `            <tr><td>${i + 1}</td><td>${esc(c.label)} · ${esc(c.name)}</td><td>${esc(c.tools ?? '—')}</td><td class="num">${c.result.angle.toFixed(6)}°</td><td class="num">${fmtSci(c.result.error)}°</td><td class="num">${minus(c.result.errorArcsec.toPrecision(2))}″</td><td class="num">${esc(c.grid ?? '—')}</td></tr>`).join('\n');
+  const html = `<!-- static-top:start -->
+        <div class="table-scroll"><table>
+          <caption>Most precise constructions (angle measured clockwise from the upward ray; G = ${GOLDEN_ANGLE.toFixed(6)}°)</caption>
+          <thead><tr><th>#</th><th>Construction</th><th>Tools</th><th class="num">Angle</th><th class="num">Error</th><th class="num">Arcsec</th><th class="num">Grid</th></tr></thead>
+          <tbody>
+${rows}
+          </tbody>
+        </table></div>
+        <!-- static-top:end -->`;
+  const page = await readFile(join(root, 'index.html'), 'utf8');
+  const a = page.indexOf('<!-- static-top:start -->'), b = page.indexOf('<!-- static-top:end -->');
+  if (a < 0 || b < 0) problems.push('index.html: the static-top markers are missing.');
+  else {
+    const next = page.slice(0, a) + html + page.slice(b + '<!-- static-top:end -->'.length);
+    if (next !== page) {
+      if (process.argv.includes('--write')) { await writeFile(join(root, 'index.html'), next); console.log('index.html: static top list updated.'); }
+      else problems.push('index.html: the static top list in <noscript> is out of date. Run: node tools/validate.mjs --write');
+    }
+  }
+} catch (err) {
+  problems.push(`static top list: ${err.message}`);
 }
 
 if (problems.length) {
