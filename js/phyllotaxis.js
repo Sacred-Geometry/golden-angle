@@ -29,7 +29,7 @@ export function initPhyllotaxis(svg, slider, readout, resetButton, replayButton)
     }
     const diff = alpha - GOLDEN_ANGLE;
     readout.innerHTML = Math.abs(diff) < 0.005
-      ? `α = <strong>${GOLDEN_ANGLE.toFixed(2)}°</strong> = G`
+      ? `α = <strong>${GOLDEN_ANGLE.toFixed(2)}°</strong> ≈ G`
       : `α = <strong>${alpha.toFixed(2)}°</strong> <span class="muted">(G ${minus((diff > 0 ? '+ ' : '- ') + Math.abs(diff).toFixed(2))}°)</span>`;
   };
 

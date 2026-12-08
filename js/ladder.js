@@ -36,7 +36,8 @@ export class Ladder {
     const height = top + this.list.length * rowH + 50;
     const errs = this.list.map((c) => Math.abs(c.result.error)).filter((e) => e > 0);
     const lo = Math.floor(Math.log10(Math.min(...errs)));
-    const hi = Math.max(Math.ceil(Math.log10(Math.max(...errs))), Math.ceil(Math.log10(GOLDEN_ANGLE / 100)), -1);
+    // The right edge is 1° (10⁰); it only moves out if some construction's error is larger than that.
+    const hi = Math.max(Math.ceil(Math.log10(Math.max(...errs))), 0);
     const x = (e) => left + ((Math.log10(e) - lo) / (hi - lo)) * (width - left - right);
 
     const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, width, height, class: 'ladder-svg', role: 'img',
@@ -57,6 +58,7 @@ export class Ladder {
     // Decade grid + axis labels.
     for (let e = lo; e <= hi; e++) {
       el('path', { d: `M${x(10 ** e)} ${top - 8}V${plotBottom}`, class: 'decade' }, svg);
+      if (narrow && (hi - e) % 2) continue; // on a phone, label every second decade so the labels don't touch
       el('text', { x: x(10 ** e), y: plotBottom + 20, class: 'axis-label', 'text-anchor': 'middle' }, svg).textContent = minus(decade(e));
     }
 

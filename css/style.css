@@ -445,6 +445,12 @@ th.num, td.num { text-align: right; }
 .step-nav { flex-wrap: wrap; }
 
 .conv-note { margin: 0.6rem 0 0; max-width: 60ch; line-height: 1.45; }
+/* Angle conventions fold (under the Export row): same side padding as the rows above (0.9rem), a rule and
+   air above, and a compact toggle button that matches the Export buttons. */
+.conv-toggle { display: flex; align-items: center; gap: 0.7rem; margin: 1.1rem 0 0; padding: 0.8rem 0.9rem 0; border-top: 1px solid var(--line); font-family: var(--sans); }
+.conv-toggle .secondary { padding: 0.45em 0.9em; font-size: 0.85rem; }
+#conv-body { padding: 0 0.9rem 0.7rem; }
+#conv-body > .conv-note { margin-top: 0.7rem; max-width: 60ch; }
 /* Inside the stage box, line up with the lens below (0.9rem). */
 .stage .figure-wrap > .switch, .stage .figure-wrap > .export { padding-left: 0.9rem; padding-right: 0.9rem; }
 .stage > .conv-note { margin: 0.6rem 0.9rem 0.7rem; max-width: none; }
@@ -484,7 +490,7 @@ th.num, td.num { text-align: right; }
 .fold[open] > summary { margin-bottom: 0.6rem; }
 
 /* Angle-convention diagram */
-.conv-diagram { margin: 0.6rem 0.9rem 0.7rem; max-width: 420px; }
+.conv-diagram { margin: 0.6rem 0 0; max-width: 420px; }
 .conv-diagram svg { width: 100%; height: auto; display: block; font-family: var(--sans); }
 .conv-diagram .cd-axes line { stroke: var(--axis); stroke-width: 1.2; stroke-dasharray: 3 3; }
 .conv-diagram .cd-ray line { stroke: var(--gold); stroke-width: 2.4; stroke-linecap: round; }

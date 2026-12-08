@@ -228,7 +228,7 @@ function showOverview(animate) {
     <button type="button" class="primary" id="start-steps">See steps to construct <span aria-hidden="true">→</span></button>
     ${c.notes?.length ? `<details class="notes"><summary>Why it works</summary>${c.notes.map((n) => `<p>${esc(n)}</p>`).join('')}</details>` : ''}
     <p class="credit">${esc(c.credit)}</p>`;
-  $('#start-steps').addEventListener('click', () => goStep(0));
+  $('#start-steps').addEventListener('click', (e) => goStep(0, { from: e.currentTarget }));
   bindBigSwitch();
 }
 
@@ -264,8 +264,14 @@ function schedule() {
 
 function togglePlay() { if (state.playing) stopPlay(); else startPlay(); }
 
-function goStep(i, { auto = false, quiet = false } = {}) {
+function goStep(i, { auto = false, quiet = false, from = null } = {}) {
   const c = view();
+  // The panel and the lens change height when the steps start, which can pull the page up or down.
+  // Remember where the pressed button sat on screen and put the new focus target back at that spot.
+  // (Skipped when the panel is sticky, as in the wide layout: scrolling does not move it.)
+  const sticky = getComputedStyle($('#panel')).position === 'sticky';
+  const held = sticky ? null : from || (!auto && document.activeElement?.closest?.('#panel') ? document.activeElement : null);
+  const heldTop = held ? held.getBoundingClientRect().top : null;
   if (!auto && !quiet) stopPlay();
   const n = c.steps.length;
   i = Math.max(0, Math.min(i, n));
@@ -326,6 +332,10 @@ function goStep(i, { auto = false, quiet = false } = {}) {
     $('#replay').addEventListener('click', () => { state.step = null; goStep(0); });
     $('#done').addEventListener('click', () => { state.step = null; showOverview(false); });
     $('#done').focus({ preventScroll: true });
+  }
+  if (heldTop !== null && document.activeElement && $('#panel').contains(document.activeElement)) {
+    const shift = document.activeElement.getBoundingClientRect().top - heldTop;
+    if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' });
   }
   document.querySelectorAll('#panel .dots .dot').forEach((b) => b.addEventListener('click', () => goStep(Number(b.dataset.step))));
 }

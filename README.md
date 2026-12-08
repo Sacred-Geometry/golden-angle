@@ -52,7 +52,7 @@ Errors are from `node tools/validate.mjs` (degrees, double precision).
 
 Under **Earlier drawings** the page lists five older drawings (P1–P5), ranked among themselves:
 the two-circle drawing (2023), three circles, a pentagram, the Atalanta Fugiens emblem and Hunter
-Hughes’s five circles.
+Halo’s four circles.
 
 The page also shows a precision lens and an export (SVG, GeoGebra commands) for each construction.
 

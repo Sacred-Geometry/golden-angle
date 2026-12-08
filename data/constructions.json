@@ -885,16 +885,16 @@
       "group": "Earlier drawings",
       "name": "Atalanta Fugiens, Emblem XXI",
       "formula": "apex at height 5(2 + √2) above the square’s centre",
-      "summary": "A circle, a square, a triangle and a circle, as the emblem’s text describes. The angle at B comes out 0.058° too large.",
+      "summary": "A square, the circle through its corners and a triangle, read from the emblem. The angle at B comes out 0.058° too large.",
       "grid": 17,
       "tools": "2 circles, 3 lines",
       "credit": "Emblem XXI of Michael Maier’s Atalanta Fugiens (1617), by an unknown artist. Michael H. Frenda read the golden angle in it; George Leoniak of Knew Geometry drew it in GeoGebra, which labels 137.56602°. The rebuild here is Claude’s (December 2026) and is checked against that label.",
-      "notes": ["The labelled value 137.56602° is the one printed on the GeoGebra drawing. The rebuild computes 137.566022°, so the two agree to the figure printed.", "The rebuild takes a square of side 10 with its inscribed circle, and a triangle whose base lies on the square’s bottom side, whose sides pass through the square’s top corners, and whose apex is 5(2 + √2) above the centre. The base then reaches 5(2√2 − 1) either side of the axis. It fits the printed value; the original does not state these lengths, so this is a reading of the drawing and not the author’s own steps.", "The outer circle through the triangle’s corners is not drawn."],
+      "notes": ["The labelled value 137.56602° is the one printed on the GeoGebra drawing. The rebuild computes 137.566022°, so the two agree to the figure printed.", "The rebuild takes a square of side 10 and a triangle whose base lies on the square’s bottom side, whose sides pass through the square’s top corners, and whose apex is 5(2 + √2) above the centre. The base then reaches 5(2√2 − 1) either side of the axis. It fits the printed value; the original does not state these lengths, so this is a reading of the drawing and not the author’s own steps.", "The circle inscribed in the square and the outer circle through the triangle’s corners are not needed for the angle, so neither is drawn."],
       "expected": {"angle": 137.5660220265},
       "result": {"vertex": "B", "from": "A", "to": "C"},
       "steps": [
         {
-          "text": "Draw the square with corners (±5, ±5), side 10, and the circle inscribed in it. B = (0, 5) is the middle of the top side.",
+          "text": "Draw the square with corners (±5, ±5) and side 10. B = (0, 5) is the middle of the top side.",
           "draw": [
             {"point": "P1", "at": [-5, 5], "labelAt": "nw", "label": false},
             {"point": "P2", "at": [5, 5], "labelAt": "ne", "label": false},
@@ -904,7 +904,6 @@
             {"segment": "s2", "from": "P2", "to": "P3"},
             {"segment": "s3", "from": "P3", "to": "P4"},
             {"segment": "s4", "from": "P4", "to": "P1"},
-            {"circle": "ι", "center": "O", "radius": 5, "style": "light"},
             {"point": "B", "at": [0, 5], "labelAt": "ne"}
           ]
         },
@@ -945,12 +944,12 @@
       "id": "earlier-hughes",
       "label": "P5",
       "group": "Earlier drawings",
-      "name": "Hunter Hughes’s five circles",
+      "name": "Hunter Halo’s four circles",
       "formula": "circles r = 20 at (±10, 0), r = 10 at O, r = 10(√3 − 1) at (0, 10)",
       "summary": "Two large circles cross at V. A small circle about the top of the unit circle, opened to the distance to V, cuts the unit circle twice; the angle between those two cuts is about 0.45° short.",
       "grid": 20,
-      "tools": "5 circles",
-      "credit": "Drawn by Hunter Hughes and posted in the Knew Geometers group on Facebook. The figure labels the angle 137.0585971351°.",
+      "tools": "4 circles",
+      "credit": "Drawn by Hunter Halo (posting earlier as Hunter Hughes) and posted in the Knew Geometers group on Facebook. The figure labels the angle 137.0585971351°.",
       "notes": ["In the original the unit circle has radius 1, the large circles radius 2, and A₁V = √3 − 1 = 0.7320508. Here everything is scaled by 10.", "The angle is the one at A₁ = (0, 10) between the two points where the small circle meets the unit circle, measured through the downward side."],
       "expected": {"angle": 137.0585971351},
       "result": {"vertex": "A1", "from": "PR", "to": "PL"},
