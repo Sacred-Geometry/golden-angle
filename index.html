@@ -67,7 +67,12 @@
         <a class="primary" href="#explorer">Explore the constructions <span aria-hidden="true">↓</span></a>
       </div>
       <figure class="hero-figure">
-        <svg id="phyllotaxis" role="img" aria-label="Seeds placed in a spiral, each turned by the angle chosen on the slider."></svg>
+        <div class="seeds-wrap">
+          <svg id="phyllotaxis" role="img" aria-label="Seeds placed in a spiral, each turned by the angle chosen on the slider."></svg>
+          <div class="figure-tools seeds-tools">
+            <button type="button" id="seeds-replay" title="Place the seeds again, one after another, at the angle on the slider"><span aria-hidden="true">↻</span> Replay</button>
+          </div>
+        </div>
         <figcaption>
           <label for="alpha">Turn each seed by</label>
           <input type="range" id="alpha">

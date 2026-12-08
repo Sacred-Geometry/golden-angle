@@ -129,7 +129,11 @@ main > section + section { border-top: 1px solid var(--line); }
 .hero-text p { max-width: 36rem; }
 .hero-text .primary { margin-top: 0.6rem; }
 .hero-figure { margin: 0; }
-#phyllotaxis { width: 100%; max-width: 520px; aspect-ratio: 1; display: block; margin: 0 auto; }
+.seeds-wrap { position: relative; max-width: 520px; margin: 0 auto; }
+#phyllotaxis { width: 100%; aspect-ratio: 1; display: block; }
+.figure-tools.seeds-tools { top: 0; right: 0; }
+.figure-tools.seeds-tools button { font-size: 0.85rem; }
+@media (prefers-reduced-motion: reduce) { .figure-tools.seeds-tools { display: none; } }
 #phyllotaxis circle { fill: var(--gold); }
 @media (prefers-reduced-motion: no-preference) {
   #phyllotaxis circle { animation: fade 0.6s ease both; animation-delay: calc(var(--i) * 2.2ms); }
@@ -411,7 +415,7 @@ th.num, td.num { text-align: right; }
   .phi-grid { grid-template-columns: 1fr; }
   .phi-defs { grid-row: auto; grid-column: auto; grid-template-columns: 1fr; }
   .exact-grid { grid-template-columns: 1fr; }
-  #phyllotaxis { max-width: 340px; }
+  .seeds-wrap { max-width: 340px; }
   .explorer-grid { grid-template-columns: minmax(0, 1fr); }
   .panel { position: static; }
   .figure { height: min(92vw, 520px); }

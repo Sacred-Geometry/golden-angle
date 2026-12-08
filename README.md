@@ -85,7 +85,7 @@ welcome as well.
 | `js/figure.js` | Draws the figure (grid, shapes, finished angle), with pan and zoom. |
 | `js/app.js` | Picker, info panel, step player; opens outside links in a new tab. |
 | `js/ladder.js` | Precision chart. |
-| `js/phyllotaxis.js` | Seed-spiral figure at the top. |
+| `js/phyllotaxis.js` | Seed-spiral figure at the top, with its slider and Replay button. |
 | `js/calipers.js` | Golden-ratio calipers (a true linkage) and the golden circle. |
 | `js/exact.js`, `js/exact-drawings.js` | Step player and drawings for the exact tools. |
 | `js/export.js` | Standalone SVG and GeoGebra commands for the open construction (Print, Copy SVG, Copy GeoGebra commands). |
