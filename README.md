@@ -5,7 +5,7 @@ An interactive page of compass-and-straightedge constructions of the golden angl
 its accuracy, then step through how to draw it until the finished angle appears.
 
 By Giacomo Aureo. Live at https://sacred-geometry.github.io/golden-angle/. Part of
-[Sacred Geometry](https://github.com/Sacred-Geometry), with the sister page
+[Sacred Geometry](https://github.com/Sacred-Geometry), with the sibling page
 [Nine Square](https://sacred-geometry.github.io/nine-square/).
 
 **Notation.** Capital **Φ** = (1 + √5)/2 = 1.618… is the golden ratio; small **φ** = (√5 − 1)/2
@@ -35,18 +35,20 @@ Errors are from `node tools/validate.mjs` (degrees, double precision).
 
 | Rank | Id | Construction | Angle (°) | Error (°) |
 | ---: | --- | --- | ---: | ---: |
-| 1 | A | Half-angle, doubled | 137.5077637921 | −2.6 × 10⁻⁷ |
-| 2 | L3 | Lattice point (3264, −3563) | 137.5077628691 | −1.2 × 10⁻⁶ |
-| 3 | L5 | Lattice point (3133, −3420) | 137.5077654256 | +1.4 × 10⁻⁶ |
-| 4 | E | Two lattice circles | 137.5077360155 | −2.8 × 10⁻⁵ |
-| 5 | B | Square-root-of-two drop | 137.5077054753 | −5.9 × 10⁻⁵ |
-| 6 | L1 | Lattice point (131, −143) | 137.5077017271 | −6.2 × 10⁻⁵ |
-| 7 | C | One circle, one line | 137.5078304797 | +6.6 × 10⁻⁵ |
-| 8 | F | 7.5° plus a 7 : 10 slope | 137.5079798014 | +2.2 × 10⁻⁴ |
-| 9 | G | Square root of 24 | 137.5080658117 | +3.0 × 10⁻⁴ |
-| 10 | D | Two circles, radii 4 and 2 | 137.5087612902 | +1.0 × 10⁻³ |
-| 11 | L4 | Lattice point (120, −131) | 137.5093647399 | +1.6 × 10⁻³ |
-| 12 | L2 | Lattice point (11, −12) | 137.4895529220 | −0.018 |
+| 1 | L6 | Lattice point (6397, −6983) | 137.5077641212 | +7.1 × 10⁻⁸ |
+| 2 | A | Half-angle, doubled | 137.5077637921 | −2.6 × 10⁻⁷ |
+| 3 | L3 | Lattice point (3264, −3563) | 137.5077628691 | −1.2 × 10⁻⁶ |
+| 4 | L5 | Lattice point (3133, −3420) | 137.5077654256 | +1.4 × 10⁻⁶ |
+| 5 | E | Two lattice circles | 137.5077360155 | −2.8 × 10⁻⁵ |
+| 6 | B | Square-root-of-two drop | 137.5077054753 | −5.9 × 10⁻⁵ |
+| 7 | L1 | Lattice point (131, −143) | 137.5077017271 | −6.2 × 10⁻⁵ |
+| 8 | C | One circle, one line | 137.5078304797 | +6.6 × 10⁻⁵ |
+| 9 | H | Two lattice circles, centre (13, 6) | 137.5078384061 | +7.4 × 10⁻⁵ |
+| 10 | F | 7.5° plus a 7 : 10 slope | 137.5079798014 | +2.2 × 10⁻⁴ |
+| 11 | G | Square root of 24 | 137.5080658117 | +3.0 × 10⁻⁴ |
+| 12 | D | Two circles, radii 4 and 2 | 137.5087612902 | +1.0 × 10⁻³ |
+| 13 | L4 | Lattice point (120, −131) | 137.5093647399 | +1.6 × 10⁻³ |
+| 14 | L2 | Lattice point (11, −12) | 137.4895529220 | −0.018 |
 
 Under **Earlier drawings** the page lists five older drawings (P1–P5), ranked among themselves:
 the two-circle drawing (2023), three circles, a pentagram, the Atalanta Fugiens emblem and Hunter

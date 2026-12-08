@@ -6,7 +6,7 @@
       "label": "A",
       "name": "Half-angle, doubled",
       "formula": "cos(G/2) = (20 − √172) / 19",
-      "summary": "Builds half of the golden angle on a circle of radius 19, then doubles it with one compass step. It is the most precise compass-and-straightedge construction found in this project.",
+      "summary": "Builds half of the golden angle on a circle of radius 19, then doubles it with one compass step. It is the most precise compass-and-straightedge construction found in this project that isn’t a lattice point.",
       "grid": 20,
       "tools": "3 circles, 1 line",
       "credit": "Found by a computer search in Giacomo Aureo’s Sacred Geometry project (December 2026). No earlier published source was found.",
@@ -607,6 +607,93 @@
           "text": "Connect R to the origin O.",
           "draw": [
             {"segment": "OR", "from": "O", "to": "R"}
+          ]
+        }
+      ]
+    },
+    {
+      "id": "H",
+      "label": "H",
+      "name": "Two lattice circles, centre (13, 6)",
+      "formula": "r² = 49 at O,  r² = 193 at (13, 6)",
+      "summary": "Two circles, each opened from its centre to a grid point, cross close to the golden ray. It is in the same family as E but uses a different centre and different radii, and every compass setting again goes from one grid point to another.",
+      "grid": 20,
+      "tools": "2 circles",
+      "credit": "Found by Grok AI while testing the contribute feature (December 2026). Posted by Giacomo Aureo.",
+      "notes": [
+        "Both radii come straight from the grid: (0, 7) is 7 from O, and (20, 18) is √193 from (13, 6), since 7² + 12² = 193."
+      ],
+      "expected": { "angle": 137.507838406 },
+      "result": { "vertex": "O", "from": "U", "to": "Q" },
+      "steps": [
+        {
+          "text": "Put the compass point on O and open it to the grid point U = (0, 7). Draw the circle; its radius is 7. The ray OU is the upward reference.",
+          "draw": [
+            { "point": "U", "at": [0, 7], "labelAt": "ne" },
+            { "segment": "OU", "from": "O", "to": "U", "style": "compass" },
+            { "circle": "Γ", "center": "O", "compass": ["O", "U"] }
+          ]
+        },
+        {
+          "text": "Mark M = (13, 6). Open the compass from M to the grid point N = (20, 18); the radius is √193 ≈ {len:M,N}.",
+          "draw": [
+            { "point": "M", "at": [13, 6], "labelAt": "ne" },
+            { "point": "N", "at": [20, 18], "labelAt": "ne" },
+            { "segment": "MN", "from": "M", "to": "N", "style": "compass" }
+          ]
+        },
+        {
+          "text": "Swing an arc about M. It crosses the first circle in the lower right at Q ≈ {Q}.",
+          "draw": [
+            { "circle": "κ", "center": "M", "compass": ["M", "N"], "arc": { "around": "Q", "sweep": 60 } },
+            { "point": "Q", "on": ["Γ", "κ"], "pick": "lower", "labelAt": "sw" }
+          ]
+        },
+        {
+          "text": "Draw OQ. The angle from the upward ray OU is the golden angle to within 0.3 arcseconds.",
+          "draw": [
+            { "segment": "OQ", "from": "O", "to": "Q" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lattice-6397-6983",
+      "label": "L6",
+      "name": "Lattice point (6397, −6983)",
+      "formula": "tan(180° − G) ≈ 6397/6983",
+      "summary": "The next lattice point after (3264, −3563) that gets closer. It is a single straight line, but the grid is 6983 units deep.",
+      "grid": 6983,
+      "tools": "2 lines",
+      "credit": "A continued-fraction convergent of tan(180° − G), found by Grok AI while testing the contribute feature (December 2026). Posted by Giacomo Aureo.",
+      "notes": [
+        "6397/6983 is the convergent after 3264/3563 in the continued-fraction expansion of tan(180° − G). Its error is about 17 times smaller than that of 3264/3563, on a grid about twice as deep."
+      ],
+      "expected": { "angle": 137.5077641212 },
+      "result": { "vertex": "O", "from": "R", "to": "Q" },
+      "steps": [
+        {
+          "text": "Mark the point Q = (6397, −6983).",
+          "draw": [
+            { "point": "Q", "at": [6397, -6983], "labelAt": "se" }
+          ]
+        },
+        {
+          "text": "Connect Q to the origin O.",
+          "draw": [
+            { "segment": "OQ", "from": "O", "to": "Q" }
+          ]
+        },
+        {
+          "text": "Mark the point R = (0, 6800) on the upward axis.",
+          "draw": [
+            { "point": "R", "at": [0, 6800], "labelAt": "e" }
+          ]
+        },
+        {
+          "text": "Connect R to the origin O.",
+          "draw": [
+            { "segment": "OR", "from": "O", "to": "R" }
           ]
         }
       ]

@@ -169,7 +169,7 @@ crossings exist.
 
 ## Which lattice points are listed
 
-The ranking lists a lattice point (a point (x, −y) on the grid joined to O) only if it is a continued-fraction convergent of tan(180° − G) and its error is under 0.02°, the order of a careful pencil drawing. Multiples such as (655, −715), which lie on the same ray as (131, −143), and non-convergents such as (199, −217) are left out. By this rule the page lists (11, −12), (120, −131), (131, −143), (3133, −3420) and (3264, −3563). Submissions apply the same check.
+The ranking lists a lattice point (a point (x, −y) on the grid joined to O) only if it is a continued-fraction convergent of tan(180° − G) and its error is under 0.02°, the order of a careful pencil drawing. Multiples such as (655, −715), which lie on the same ray as (131, −143), and non-convergents such as (199, −217) are left out. By this rule the page lists (11, −12), (120, −131), (131, −143), (3133, −3420), (3264, −3563) and (6397, −6983). Submissions apply the same check.
 
 ## What happens to a submission
 
