@@ -16,6 +16,7 @@ import { stages } from '../js/staged.js';
 import { svgDocument, geogebraCommands } from '../js/export.js';
 import { replay } from './ggb-replay.mjs';
 import { lensModel, separationLevel, MAX_LEVEL } from '../js/lens-math.js';
+import { accuracyLevels } from '../js/ladder.js';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const quiet = process.argv.includes('--quiet');
@@ -130,6 +131,23 @@ try {
   }
   for (const text of ['', 'abc', 'sqrt 3', '(1 + 2', '2 3', '1/0']) {
     try { exactValue(text); problems.push(`exact numbers: "${text}" should be refused.`); } catch { /* refused, as it should be */ }
+  }
+}
+
+// Precision chart: the accuracy lines (99%+, 99.9%+, …) follow the data. They reach the level of the most precise
+// construction and no further, with no gap on the way, so no dashed line ever sits beyond the finest dot.
+{
+  const minError = Math.min(...built.map((c) => Math.abs(c.result.error)).filter((e) => e > 0));
+  if (Number.isFinite(minError)) {
+    const lines = accuracyLevels(minError);
+    const finest = lines.at(-1);
+    if (!lines.length) problems.push('precision chart: no accuracy lines were made.');
+    else {
+      if (lines.some((l) => l.error < minError)) problems.push('precision chart: an accuracy line sits beyond the most precise construction.');
+      if (lines.some((l, i) => l.nines !== i + 2)) problems.push('precision chart: the accuracy lines skip a level.');
+      if (GOLDEN_ANGLE * 10 ** -(finest.nines + 1) >= minError) problems.push('precision chart: the most precise construction reaches a level that has no accuracy line.');
+    }
+    if (!quiet) console.log(`Precision chart: accuracy lines up to ${finest?.label} (most precise error ${fmtSci(minError)}°).`);
   }
 }
 

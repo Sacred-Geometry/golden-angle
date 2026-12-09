@@ -320,7 +320,7 @@
       "summary": "The quickest approximation: one grid point and a ruler. Good to about a fiftieth of a degree.",
       "grid": 12,
       "tools": "2 lines",
-      "credit": "A continued-fraction convergent of tan(180° − G); the starting point for Giacomo Aureo’s drawings.",
+      "credit": "A continued-fraction convergent of tan(180° − G); the starting point in Giacomo Aureo’s reference drawing.",
       "notes": [
         "The convergents of tan(180° − G) are 1/1, 10/11, 11/12, 120/131, 131/143, … Each one is the best lattice point for its size."
       ],

@@ -12,6 +12,24 @@ const el = (name, attrs = {}, parent) => {
 const SUP = { '-': '⁻', 0: '⁰', 1: '¹', 2: '²', 3: '³', 4: '⁴', 5: '⁵', 6: '⁶', 7: '⁷', 8: '⁸', 9: '⁹' };
 const decade = (e) => (e >= -2 ? `${10 ** e}°` : `10${String(e).split('').map((c) => SUP[c]).join('')}°`);
 
+/**
+ * The accuracy lines of the chart: 99%+, 99.9%+, 99.99%+ … one per extra nine (accuracy = 100 × (1 − error ÷ G)).
+ * The list follows the data. It runs up to the level the most precise construction reaches and stops there, so no
+ * line ever sits beyond the most precise dot; a finer submission adds its own lines without a code change.
+ * On a phone every second level is kept, counting back from the finest, so the labels do not touch and the finest
+ * line is always there.
+ * Returns [{ nines, error, label }] from the coarsest level to the finest.
+ */
+export function accuracyLevels(minError, narrow = false) {
+  const levels = [];
+  for (let nines = 2; nines <= 15; nines++) {
+    const error = GOLDEN_ANGLE * 10 ** -nines; // the error that exactly meets this level
+    if (error < minError) break; // finer than the finest construction: no line
+    levels.push({ nines, error, label: `${nines === 2 ? '99' : `99.${'9'.repeat(nines - 2)}`}%+` });
+  }
+  return narrow ? levels.filter((l) => (levels.length - 1 - (l.nines - 2)) % 2 === 0) : levels;
+}
+
 export class Ladder {
   constructor(host, tooltip, { onSelect }) {
     this.host = host;
@@ -63,12 +81,11 @@ export class Ladder {
     }
 
     // Accuracy lines: 99%+, 99.9%+, … (accuracy = 100 × (1 − error ÷ G)). Labels alternate in height so they never touch.
-    (narrow ? [99, 99.9, 99.99] : [99, 99.9, 99.99, 99.999, 99.9999, 99.99999]).forEach((pct, i) => {
-      const e = GOLDEN_ANGLE * (1 - pct / 100);
+    accuracyLevels(Math.min(...errs), narrow).forEach(({ error: e, label }, i) => {
       if (e < 10 ** lo || e > 10 ** hi) return;
       const ly = top - (i % 2 ? 48 : 62);
       el('path', { d: `M${x(e)} ${ly + 4}V${plotBottom}`, class: 'acc-line' }, svg);
-      el('text', { x: x(e), y: ly, class: 'acc-label', 'text-anchor': 'middle' }, svg).textContent = `${pct}%+`;
+      el('text', { x: x(e), y: ly, class: 'acc-label', 'text-anchor': 'middle' }, svg).textContent = label;
     });
 
     this.list.forEach((c, i) => {

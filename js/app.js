@@ -264,13 +264,33 @@ function schedule() {
 
 function togglePlay() { if (state.playing) stopPlay(); else startPlay(); }
 
+/**
+ * Wide layout (sticky panel). The precision lens sits under the figure and is hidden while the steps play, which
+ * shortens the page by about 400 px under the reader and can leave the viewport in the next section, with the figure
+ * off screen. Bring the figure back with the least scrolling: none when it is already on screen. The scroll is
+ * instant and happens in the same frame as the change, so nothing is seen to jump.
+ */
+function keepFigureInView() {
+  const fig = $('#figure').getBoundingClientRect();
+  const header = document.querySelector('.site-header');
+  const top = (header ? header.getBoundingClientRect().bottom : 0) + 6; // just below the sticky header
+  const bottom = window.innerHeight - 6;
+  const slack = 24; // a sliver of the figure's edge out of view is not worth a scroll
+  let dy = 0;
+  if (fig.top < top - slack) dy = fig.top - top; // above the header: scroll up to its top
+  else if (fig.bottom > bottom + slack) dy = Math.min(fig.bottom - bottom, fig.top - top); // below the fold: show its bottom, never push its top under the header
+  if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: 'instant' });
+}
+
 function goStep(i, { auto = false, quiet = false, from = null } = {}) {
   const c = view();
   // The panel and the lens change height when the steps start, which can pull the page up or down.
-  // Remember where the pressed button sat on screen and put the new focus target back at that spot.
-  // (Skipped when the panel is sticky, as in the wide layout: scrolling does not move it.)
+  // Narrow layout (panel under the figure): remember where the pressed button sat on screen and put the new
+  // focus target back at that spot. That includes Play pressed on the Completed card, which starts with `auto`.
+  // Wide layout (panel sticky, scrolling does not move it): keepFigureInView() below.
   const sticky = getComputedStyle($('#panel')).position === 'sticky';
-  const held = sticky ? null : from || (!auto && document.activeElement?.closest?.('#panel') ? document.activeElement : null);
+  const lensWasShown = !$('#lens').hidden;
+  const held = sticky ? null : from || ((!auto || lensWasShown) && document.activeElement?.closest?.('#panel') ? document.activeElement : null);
   const heldTop = held ? held.getBoundingClientRect().top : null;
   if (!auto && !quiet) stopPlay();
   const n = c.steps.length;
@@ -336,7 +356,7 @@ function goStep(i, { auto = false, quiet = false, from = null } = {}) {
   if (heldTop !== null && document.activeElement && $('#panel').contains(document.activeElement)) {
     const shift = document.activeElement.getBoundingClientRect().top - heldTop;
     if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' });
-  }
+  } else if (sticky && lensWasShown && $('#lens').hidden) keepFigureInView();
   document.querySelectorAll('#panel .dots .dot').forEach((b) => b.addEventListener('click', () => goStep(Number(b.dataset.step))));
 }
 
