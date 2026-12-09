@@ -33,7 +33,7 @@
           ]
         },
         {
-          "text": "Swing an arc about T across the vertical grid line x = 1. It crosses at H = (1, 20 − √172) ≈ {H}.",
+          "text": "Keeping that opening, swing an arc about T down across the vertical grid line x = 1. It crosses at H = (1, 20 − √172) ≈ {H}, below T.",
           "draw": [
             { "line": "x=1", "x": 1, "style": "grid" },
             { "circle": "κ", "center": "T", "compass": ["T", "S"], "arc": { "around": "H", "sweep": 50 } },
@@ -49,7 +49,7 @@
           ]
         },
         {
-          "text": "Open the compass to the chord UP. With the point on P, swing an arc that crosses Γ again, continuing clockwise. Call that crossing Q ≈ {Q}.",
+          "text": "Open the compass to the chord UP (point on U, pencil on P). Move the point to P and swing an arc through U. It crosses Γ a second time, further clockwise, at Q ≈ {Q}.",
           "draw": [
             { "segment": "UP", "from": "U", "to": "P", "style": "compass" },
             { "circle": "ρ", "center": "P", "compass": ["U", "P"], "arc": { "around": "Q", "sweep": 40 } },
@@ -96,7 +96,7 @@
           ]
         },
         {
-          "text": "Swing an arc about M. It crosses the first circle on the right at Q ≈ {Q}.",
+          "text": "Keeping that opening, swing an arc about M. Only a short arc is needed, to the lower right of O, where it crosses the first circle at Q ≈ {Q}.",
           "draw": [
             { "circle": "κ", "center": "M", "compass": ["M", "B"], "arc": { "around": "Q", "sweep": 70 } },
             { "point": "Q", "on": ["Γ", "κ"], "pick": "right", "labelAt": "sw" }
@@ -146,7 +146,7 @@
           ]
         },
         {
-          "text": "Swing the compass up onto the vertical axis. It lands at L = (0, −11 + √2) ≈ {L}.",
+          "text": "Keeping that opening, put the point on K and swing an arc up across the vertical axis. It lands at L = (0, −11 + √2) ≈ {L}, just above K.",
           "draw": [
             { "line": "axis", "x": 0, "style": "hidden" },
             { "circle": "κ", "center": "K", "compass": ["K", "N"], "arc": { "around": "L", "sweep": 90 } },
@@ -197,13 +197,13 @@
           ]
         },
         {
-          "text": "Mark the point R = (0, 140) on the upward axis.",
+          "text": "Mark the point R = (0, 140) on the upward axis. It only marks the reference ray, so any point above O would do.",
           "draw": [
             { "point": "R", "at": [0, 140], "labelAt": "e" }
           ]
         },
         {
-          "text": "Connect R to the origin O.",
+          "text": "Connect R to the origin O. The angle ROQ is {angle:R,O,Q}.",
           "draw": [
             { "segment": "OR", "from": "O", "to": "R" }
           ]
@@ -261,7 +261,7 @@
           ]
         },
         {
-          "text": "Mark U = (0, 6) on the upward axis and draw the ray from O through Q. The angle from OU to that ray is the golden angle to within 0.24 arcseconds.",
+          "text": "Mark U = (0, 6) on the upward axis. Draw the ray from O through Q and extend it well past Q, which sits close to O. The angle from OU to that ray is the golden angle to within 0.24 arcseconds.",
           "draw": [
             { "point": "U", "at": [0, 6], "labelAt": "e" },
             { "ray": "OQ", "from": "O", "through": "Q" }
@@ -292,7 +292,7 @@
           ]
         },
         {
-          "text": "Mark M = (1, −4), one unit right of the bottom of the first circle, and draw the circle with centre M and radius 2.",
+          "text": "Mark M = (1, −4), one unit right of the bottom of the first circle. Draw the circle with centre M and radius 2 (compass point on M, pencil on the grid point (3, −4)).",
           "draw": [
             { "point": "M", "at": [1, -4], "labelAt": "s" },
             { "circle": "κ", "center": "M", "radius": 2 }
@@ -340,13 +340,13 @@
           ]
         },
         {
-          "text": "Mark the point R = (0, 9) on the upward axis.",
+          "text": "Mark the point R = (0, 9) on the upward axis. It only marks the reference ray, so any point above O would do.",
           "draw": [
             { "point": "R", "at": [0, 9], "labelAt": "e" }
           ]
         },
         {
-          "text": "Connect R to the origin O.",
+          "text": "Connect R to the origin O. The angle ROQ is {angle:R,O,Q}.",
           "draw": [
             { "segment": "OR", "from": "O", "to": "R" }
           ]
@@ -358,11 +358,11 @@
       "label": "L3",
       "name": "Lattice point (3264, −3563)",
       "formula": "tan(180° − G) ≈ 3264/3563",
-      "summary": "The next lattice point after (131, −143) that gets closer. It is a single straight line, but the grid is 3563 units deep.",
+      "summary": "Two convergents after (131, −143), about fifty times closer. It is a single straight line, but the grid is 3563 units deep.",
       "grid": 3563,
       "tools": "2 lines",
       "credit": "A continued-fraction convergent of tan(180° − G), from Giacomo Aureo’s list of lattice points.",
-      "notes": ["3264/3563 is the convergent after 131/143 in the list 11/12, 131/143, 3133/3420, 3264/3563. It is better than 131/143 but needs a grid 25 times larger."],
+      "notes": ["3264/3563 is the second convergent after 131/143: the list runs 11/12, 120/131, 131/143, 3133/3420, 3264/3563. It is better than 131/143 but needs a grid 25 times larger."],
       "expected": {"angle": 137.5077628691},
       "result": {"vertex": "O", "from": "R", "to": "Q"},
       "steps": [
@@ -379,13 +379,13 @@
           ]
         },
         {
-          "text": "Mark the point R = (0, 3400) on the upward axis.",
+          "text": "Mark the point R = (0, 3400) on the upward axis. It only marks the reference ray, so any point above O would do.",
           "draw": [
             {"point": "R", "at": [0, 3400], "labelAt": "e"}
           ]
         },
         {
-          "text": "Connect R to the origin O.",
+          "text": "Connect R to the origin O. The angle ROQ is {angle:R,O,Q}.",
           "draw": [
             {"segment": "OR", "from": "O", "to": "R"}
           ]
@@ -421,7 +421,7 @@
           ]
         },
         {
-          "text": "Bisect it: circles of radius 10 about D and T₆₀ cross at X₁; the line OX₁ cuts Γ at T₃₀.",
+          "text": "Bisect it. Circles of radius 10 about D and about T₆₀ both pass through O and cross again at a second point. The line from O through that second point cuts Γ at T₃₀, 30° from D.",
           "draw": [
             {"circle": "a1", "center": "D", "radius": 10, "style": "hidden"},
             {"circle": "b1", "center": "T60", "radius": 10, "style": "hidden"},
@@ -431,7 +431,7 @@
           ]
         },
         {
-          "text": "Bisect again with D and T₃₀: the line through the crossing X₂ cuts Γ at T₁₅.",
+          "text": "Bisect again the same way with D and T₃₀: the circles about them cross at O and at a second point, and the line through O and that second point cuts Γ at T₁₅.",
           "draw": [
             {"circle": "a2", "center": "D", "radius": 10, "style": "hidden"},
             {"circle": "b2", "center": "T30", "radius": 10, "style": "hidden"},
@@ -441,7 +441,7 @@
           ]
         },
         {
-          "text": "Once more with D and T₁₅: the line through X₃ cuts Γ at T₇.₅, 7.5° from D.",
+          "text": "Once more with D and T₁₅. The line from O through the second crossing cuts Γ at T₇.₅, 7.5° from D.",
           "draw": [
             {"circle": "a3", "center": "D", "radius": 10, "style": "hidden"},
             {"circle": "b3", "center": "T15", "radius": 10, "style": "hidden"},
@@ -451,7 +451,7 @@
           ]
         },
         {
-          "text": "Mark N = (7, −10) and draw ON. It cuts Γ at E, atan(7/10) = 34.99° from D.",
+          "text": "Mark N = (7, −10) and draw the line through O and N. It cuts Γ below O at E, atan(7/10) = 34.99° from D.",
           "draw": [
             {"point": "N", "at": [7, -10], "labelAt": "se"},
             {"line": "ON", "through": ["O", "N"], "style": "light"},
@@ -459,7 +459,7 @@
           ]
         },
         {
-          "text": "Open the compass from D to T₇.₅ and swing it about E. It cuts Γ at Q, 7.5° further round: Q ≈ {Q}.",
+          "text": "Open the compass from D to T₇.₅. Keep that opening, put the point on E and swing an arc. It cuts Γ at Q, 7.5° further round from D than E is: Q ≈ {Q}.",
           "draw": [
             {"segment": "DT", "from": "D", "to": "T7", "style": "compass"},
             {"circle": "κ", "center": "E", "compass": ["D", "T7"], "arc": {"around": "Q", "sweep": 40}},
@@ -495,7 +495,7 @@
           ]
         },
         {
-          "text": "Draw the circle Δ with centre O and radius 5, and the vertical line x = 1. They meet at S = (1, √24) ≈ {S}.",
+          "text": "Draw the circle Δ with centre O and radius 5, and the vertical line x = 1. They meet at S = (1, √24) ≈ {S}, the upper crossing.",
           "draw": [
             {"circle": "Δ", "center": "O", "radius": 5, "style": "light"},
             {"line": "x=1", "x": 1, "style": "grid"},
@@ -511,7 +511,7 @@
           ]
         },
         {
-          "text": "Swing the compass from K down onto the vertical axis. It lands at L = (0, −1 − √24) ≈ {L}.",
+          "text": "Keeping that opening, put the point on K and swing an arc down across the vertical axis. It lands at L = (0, −1 − √24) ≈ {L}.",
           "draw": [
             {"line": "axis", "x": 0, "style": "hidden"},
             {"circle": "κ", "center": "K", "compass": ["N", "S"], "arc": {"around": "L", "sweep": 90}},
@@ -559,13 +559,13 @@
           ]
         },
         {
-          "text": "Mark the point R = (0, 120) on the upward axis.",
+          "text": "Mark the point R = (0, 120) on the upward axis. It only marks the reference ray, so any point above O would do.",
           "draw": [
             {"point": "R", "at": [0, 120], "labelAt": "e"}
           ]
         },
         {
-          "text": "Connect R to the origin O.",
+          "text": "Connect R to the origin O. The angle ROQ is {angle:R,O,Q}.",
           "draw": [
             {"segment": "OR", "from": "O", "to": "R"}
           ]
@@ -598,13 +598,13 @@
           ]
         },
         {
-          "text": "Mark the point R = (0, 3300) on the upward axis.",
+          "text": "Mark the point R = (0, 3300) on the upward axis. It only marks the reference ray, so any point above O would do.",
           "draw": [
             {"point": "R", "at": [0, 3300], "labelAt": "e"}
           ]
         },
         {
-          "text": "Connect R to the origin O.",
+          "text": "Connect R to the origin O. The angle ROQ is {angle:R,O,Q}.",
           "draw": [
             {"segment": "OR", "from": "O", "to": "R"}
           ]
@@ -643,7 +643,7 @@
           ]
         },
         {
-          "text": "Swing an arc about M. It crosses the first circle in the lower right at Q ≈ {Q}.",
+          "text": "Keeping that opening, swing an arc about M. Only a short arc is needed, below and to the right of O, where it crosses the first circle at Q ≈ {Q}.",
           "draw": [
             { "circle": "κ", "center": "M", "compass": ["M", "N"], "arc": { "around": "Q", "sweep": 60 } },
             { "point": "Q", "on": ["Γ", "κ"], "pick": "lower", "labelAt": "sw" }
@@ -685,13 +685,13 @@
           ]
         },
         {
-          "text": "Mark the point R = (0, 6800) on the upward axis.",
+          "text": "Mark the point R = (0, 6800) on the upward axis. It only marks the reference ray, so any point above O would do.",
           "draw": [
             { "point": "R", "at": [0, 6800], "labelAt": "e" }
           ]
         },
         {
-          "text": "Connect R to the origin O.",
+          "text": "Connect R to the origin O. The angle ROQ is {angle:R,O,Q}.",
           "draw": [
             { "segment": "OR", "from": "O", "to": "R" }
           ]
@@ -752,12 +752,12 @@
       "grid": 3,
       "tools": "3 circles, 2 lines",
       "credit": "Giacomo Aureo. The figure labels the angle 137.896°.",
-      "notes": ["The three circles have radius 2 and centres A = (−1, 0), O and B = (1, 0). G = (0, √3) is where the circles about A and B cross above O, so OG is the upward reference ray.", "F is the lower crossing of the circles about A and O. The line CF, with C = (3, 0), meets the vertical through B at I."],
+      "notes": ["The three circles have radius 2 and centres A = (−1, 0), O and B = (1, 0). V = (0, √3) is where the circles about A and B cross above O, so OV is the upward reference ray.", "F is the lower crossing of the circles about A and O. The line CF, with C = (3, 0), meets the vertical through B at I."],
       "expected": {"angle": 137.8960013403},
-      "result": {"vertex": "O", "from": "G", "to": "I"},
+      "result": {"vertex": "O", "from": "V", "to": "I"},
       "steps": [
         {
-          "text": "Mark A = (−1, 0), B = (1, 0) and C = (3, 0). Draw the circle about A through B, and the circle about B through A.",
+          "text": "Mark A = (−1, 0), B = (1, 0) and C = (3, 0): three points in a row, two units apart, with O halfway between A and B. Draw the circle about A through B, and the circle about B through A.",
           "draw": [
             {"point": "A", "at": [-1, 0], "labelAt": "nw"},
             {"point": "B", "at": [1, 0], "labelAt": "ne"},
@@ -767,13 +767,13 @@
           ]
         },
         {
-          "text": "The two circles cross above O at G = (0, √3) ≈ {G}. This is the upward reference.",
+          "text": "The two circles cross above O at V = (0, √3) ≈ {V}. This is the upward reference.",
           "draw": [
-            {"point": "G", "on": ["α", "β"], "pick": "upper", "labelAt": "ne"}
+            {"point": "V", "on": ["α", "β"], "pick": "upper", "labelAt": "ne"}
           ]
         },
         {
-          "text": "Draw a third circle of the same radius about O.",
+          "text": "Draw a third circle about O with the same radius, 2.",
           "draw": [
             {"circle": "δ", "center": "O", "radius": 2}
           ]
@@ -786,7 +786,7 @@
           ]
         },
         {
-          "text": "Draw the vertical line down from B to the circle about B at H. It crosses CF at I ≈ {I}.",
+          "text": "Draw the vertical line through B; below B it meets the circle about B at H. The line crosses CF at I ≈ {I}.",
           "draw": [
             {"line": "BH", "x": 1, "style": "light"},
             {"point": "H", "on": ["BH", "β"], "pick": "lower", "labelAt": "se"},
@@ -794,9 +794,9 @@
           ]
         },
         {
-          "text": "Draw OI. The angle from OG is the golden angle plus about 0.39°.",
+          "text": "Draw OI. The angle from OV is the golden angle plus about 0.39°.",
           "draw": [
-            {"segment": "OG", "from": "O", "to": "G", "style": "light"},
+            {"segment": "OV", "from": "O", "to": "V", "style": "light"},
             {"segment": "OI", "from": "O", "to": "I"}
           ]
         }
@@ -852,7 +852,7 @@
           ]
         },
         {
-          "text": "Join the vertices to draw the pentagram. TWR crosses the horizontal chord ALAR at the inner point I ≈ {I}.",
+          "text": "Join the vertices to draw the pentagram. For the angle you only need two of its lines: TWR crosses the horizontal chord ALAR at the inner point I ≈ {I}.",
           "draw": [
             {"segment": "TWR", "from": "T", "to": "WR"},
             {"segment": "TWL", "from": "T", "to": "WL"},
@@ -871,7 +871,7 @@
           ]
         },
         {
-          "text": "Draw OD and OP. The angle from OD, clockwise, is the golden angle minus about 0.11°.",
+          "text": "Draw OD and OP. This drawing is measured from the downward ray OD: the angle from OD, clockwise, to OP is the golden angle minus about 0.11°.",
           "draw": [
             {"segment": "OD", "from": "O", "to": "D"},
             {"segment": "OP", "from": "O", "to": "P"}
@@ -894,45 +894,45 @@
       "result": {"vertex": "B", "from": "A", "to": "C"},
       "steps": [
         {
-          "text": "Draw the square with corners (±5, ±5) and side 10. B = (0, 5) is the middle of the top side.",
+          "text": "Draw a square of side 10 centred on O, with corners TL = (−5, 5), TR = (5, 5), BR = (5, −5) and BL = (−5, −5). Mark B = (0, 5), the middle of the top side.",
           "draw": [
-            {"point": "P1", "at": [-5, 5], "labelAt": "nw", "label": false},
-            {"point": "P2", "at": [5, 5], "labelAt": "ne", "label": false},
-            {"point": "P3", "at": [5, -5], "labelAt": "se", "label": false},
-            {"point": "P4", "at": [-5, -5], "labelAt": "sw", "label": false},
-            {"segment": "s1", "from": "P1", "to": "P2"},
-            {"segment": "s2", "from": "P2", "to": "P3"},
-            {"segment": "s3", "from": "P3", "to": "P4"},
-            {"segment": "s4", "from": "P4", "to": "P1"},
-            {"point": "B", "at": [0, 5], "labelAt": "ne"}
+            {"point": "TL", "at": [-5, 5], "labelAt": "nw"},
+            {"point": "TR", "at": [5, 5], "labelAt": "ne"},
+            {"point": "BR", "at": [5, -5], "labelAt": "se"},
+            {"point": "BL", "at": [-5, -5], "labelAt": "sw"},
+            {"segment": "s1", "from": "TL", "to": "TR"},
+            {"segment": "s2", "from": "TR", "to": "BR"},
+            {"segment": "s3", "from": "BR", "to": "BL"},
+            {"segment": "s4", "from": "BL", "to": "TL"},
+            {"point": "B", "at": [0, 5], "labelAt": "se"}
           ]
         },
         {
-          "text": "Draw the circle about O through a corner, radius 5√2 ≈ {len:O,P2}. It cuts the upward axis at X.",
+          "text": "Put the compass point on O and the pencil on the corner TR. Draw the circle through all four corners; its radius is 5√2 ≈ {len:O,TR}. It crosses the upward y axis at K = (0, 5√2) ≈ {K}.",
           "draw": [
             {"line": "axis", "x": 0, "style": "hidden"},
-            {"circle": "σ", "center": "O", "through": "P2", "style": "light"},
-            {"point": "X", "on": ["σ", "axis"], "pick": "upper", "labelAt": "ne", "label": false}
+            {"circle": "σ", "center": "O", "through": "TR", "style": "light"},
+            {"point": "K", "on": ["σ", "axis"], "pick": "upper", "labelAt": "nw"}
           ]
         },
         {
-          "text": "Open the compass to the side of the square, P1 to P2, and swing it about X. It cuts the axis above X at the apex A ≈ {A}.",
+          "text": "Set the compass to the length of the square’s top side: point on TL, pencil on TR (length 10). Keep that opening, move the point to K, which lies on the y axis, and swing an arc upward so it crosses the y axis above K. That crossing is the apex A = (0, 10 + 5√2) ≈ {A}.",
           "draw": [
-            {"segment": "P1P2", "from": "P1", "to": "P2", "style": "compass"},
-            {"circle": "τ", "center": "X", "compass": ["P1", "P2"], "arc": {"around": "A", "sweep": 60}},
+            {"segment": "TLTR", "from": "TL", "to": "TR", "style": "compass"},
+            {"circle": "τ", "center": "K", "compass": ["TL", "TR"], "arc": {"around": "A", "sweep": 60}},
             {"point": "A", "on": ["τ", "axis"], "pick": "upper", "labelAt": "ne"}
           ]
         },
         {
-          "text": "Draw the line from A through the corner P2. It meets the line of the square’s bottom side at C ≈ {C}. The left side of the triangle is the mirror image.",
+          "text": "Draw the straight line from A through the corner TR and carry it down to the line of the square’s bottom side, extended to the right. It meets that line at C ≈ {C}. The left side of the triangle is the mirror image and is not needed.",
           "draw": [
-            {"line": "AC", "through": ["A", "P2"]},
+            {"line": "AC", "through": ["A", "TR"]},
             {"line": "base", "y": -5},
             {"point": "C", "on": ["AC", "base"], "labelAt": "se"}
           ]
         },
         {
-          "text": "Draw BA (upward) and BC. The angle at B is the golden angle plus about 0.058°.",
+          "text": "Draw BA (straight up the y axis) and BC. The angle ABC at B is the golden angle plus about 0.058°.",
           "draw": [
             {"segment": "BA", "from": "B", "to": "A", "style": "light"},
             {"segment": "BC", "from": "B", "to": "C"}
@@ -986,7 +986,7 @@
           ]
         },
         {
-          "text": "Join A₁ to both. The angle PR A₁ PL, through the lower side, is about 0.45° short of the golden angle.",
+          "text": "Join A₁ to both. The angle PR A₁ PL that opens downward (the one containing O) is about 0.45° short of the golden angle.",
           "draw": [
             {"segment": "A1PL", "from": "A1", "to": "PL"},
             {"segment": "A1PR", "from": "A1", "to": "PR"}

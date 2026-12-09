@@ -33,6 +33,7 @@ The session that builds the page adds its own notes below: files, the data forma
 - Capital **Φ = 1.618…** (golden ratio), small **φ = 0.618…** (= 1/Φ). So G = 360° × φ² = 360° / Φ². In code, `PHI` is Φ.
 - Links that leave the page open in a new tab (`target="_blank" rel="noopener"`); in-page anchors don't.
 - No absolute claims ("no gaps", "never"). Outside sources such as Freitas 2021 are reported as the source's claim, not settled fact.
+- Point names are the labels on the figure and in the exports. Avoid `G`, `X`, `Y` and `P1`–`P5` as point names, and show the label of any point a caption names. When a label changes, add a row to `docs/label-changes.md` in the same PR.
 
 ## Ground rules
 

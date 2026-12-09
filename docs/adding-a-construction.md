@@ -12,6 +12,7 @@ error yourself.
 - The golden angle is G = 360° × φ² = 360° / Φ² = 137.50776405…°, where Φ = 1.618… and
   φ = 0.618… (capital Φ for the golden ratio, small φ for its reciprocal, everywhere on the site).
 - Credit the site's author as **Giacomo Aureo**.
+- **Names are labels.** A point's name is shown on the figure, so keep names short and unambiguous: avoid `G` (the golden angle), `X` and `Y` (they read as axes) and `P1`–`P5` (badges of the earlier drawings). If a caption names a point, the point must show its label; if its label is hidden (`"label": false`), the caption should not name it. When you rename a point in an existing entry, add a row to [label-changes.md](label-changes.md) in the same pull request.
 
 ## Quick start
 
