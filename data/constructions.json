@@ -933,6 +933,64 @@
               ]
             }
           ]
+        },
+        {
+          "method": "Trace a clock face",
+          "formula": "pentagon traced from a clock face’s 12-minute marks",
+          "summary": "The same pentagram, with its pentagon traced from a clock face instead of constructed. The 12-minute marks are 72° apart, so with the 12 they give the five corners of a regular pentagon. From there the compass step is the same.",
+          "tools": "a clock face, 1 circle, 5 lines",
+          "credit": "Suggested by Giacomo Aureo when he first shared the pentagram on Facebook, as an easier way to the pentagon than constructing it. The pentagram drawing itself is credited under the first method.",
+          "notes": [
+            "Tracing is not a compass-and-straightedge step: it copies a division that someone has already made. On an ideal dial the marks at 0, 12, 24, 36 and 48 minutes are exactly 72° apart, so the traced pentagon is exact in principle, and the angle is the same 137.3975360° as the other methods, about 0.11° short of G.",
+            "On paper the dial sets the accuracy. In our own simulation (not a sourced figure), moving each traced mark at random by 0.1° (standard deviation) spreads the final angle by about 0.14°. On a wall clock whose minute ring has a radius of 15 cm, 0.5 mm along the ring is about 0.19°, which spreads the angle by about 0.26°: more than the drawing’s own 0.11° gap. A large, well-printed dial and a sharp pencil keep this small.",
+            "The clock does not need a scale: the drawing calls the minute ring’s radius 10, and any size gives the same angle. On the same dial, G itself is the minute hand’s sweep in 22.918 minutes, about 22 min 55 s, between two minute marks."
+          ],
+          "result": {"vertex": "O", "from": "D", "to": "P"},
+          "steps": [
+            {
+              "text": "Lay a clock face on the paper, or draw round it. Its minute ring is the circle Γ, with centre O at the spindle; call its radius 10. Trace the mark at 12 as T and the 30-minute mark as D.",
+              "draw": [
+                {"circle": "Γ", "center": "O", "radius": 10},
+                {"point": "T", "at": [0, 10], "labelAt": "nw"},
+                {"point": "D", "at": [0, -10], "labelAt": "sw"}
+              ]
+            },
+            {
+              "text": "Trace the 12-, 24-, 36- and 48-minute marks as AR, WR, WL and AL. Each is 12 minutes, or 72°, from the next, so with T they are the corners of a regular pentagon: AR ≈ {AR}.",
+              "draw": [
+                {"point": "AR", "at": ["5√(10 + 2√5)/2", "5(√5 − 1)/2"], "labelAt": "e"},
+                {"point": "WR", "at": ["5√(10 − 2√5)/2", "−5(1 + √5)/2"], "labelAt": "se"},
+                {"point": "WL", "at": ["−5√(10 − 2√5)/2", "−5(1 + √5)/2"], "labelAt": "sw"},
+                {"point": "AL", "at": ["−5√(10 + 2√5)/2", "5(√5 − 1)/2"], "labelAt": "w"}
+              ]
+            },
+            {
+              "text": "Join the marks to draw the pentagram. TWR crosses the horizontal chord ALAR at the inner point I ≈ {I}.",
+              "draw": [
+                {"segment": "TWR", "from": "T", "to": "WR"},
+                {"segment": "TWL", "from": "T", "to": "WL"},
+                {"segment": "ALAR", "from": "AL", "to": "AR"},
+                {"segment": "ALWR", "from": "AL", "to": "WR"},
+                {"segment": "ARWL", "from": "AR", "to": "WL"},
+                {"point": "I", "on": ["TWR", "ALAR"], "labelAt": "sw"}
+              ]
+            },
+            {
+              "text": "Open the compass from T to I and swing it about T. It cuts Γ at the upper left at P ≈ {P}.",
+              "draw": [
+                {"segment": "TI", "from": "T", "to": "I", "style": "compass"},
+                {"circle": "ρ", "center": "T", "compass": ["T", "I"], "arc": {"around": "P", "sweep": 70}},
+                {"point": "P", "on": ["ρ", "Γ"], "pick": "left", "labelAt": "nw"}
+              ]
+            },
+            {
+              "text": "Draw OD and OP. As in the pentagram drawing, the angle from OD, clockwise, to OP is the golden angle minus about 0.11°.",
+              "draw": [
+                {"segment": "OD", "from": "O", "to": "D"},
+                {"segment": "OP", "from": "O", "to": "P"}
+              ]
+            }
+          ]
         }
       ]
     },

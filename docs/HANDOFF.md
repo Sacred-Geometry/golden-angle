@@ -7,6 +7,7 @@ Live on GitHub Pages from `main`. The page has: a phyllotaxis hero (slider, Rese
 ## Chat edits (10 Dec, after S19)
 - Footer "Sacred Geometry" (and the JSON-LD `isPartOf`) now link to the live hub https://sacred-geometry.github.io/golden-section/ instead of the GitHub organisation; the org root sacred-geometry.github.io has no site.
 - "Trisecting in stages" and "Repeated bisection" sit behind the same `details.fold` "Click to expand" control as `#packing`; their tables still fill from the data files.
+- Pentagram P3 has a third method, "Trace a clock face" (Giacomo Aureo's suggestion): the 12-minute marks give the pentagon; corner points are exact text such as `5√(10 + 2√5)/2`. Notes give our own simulation of tracing error (0.1° per mark spreads the angle by about 0.14°).
 ## S19 (10 Dec)
 - D7 decided "explain, don't rank": a passage and table "Repeated bisection: how close halving gets" under the exact-tools section (after "Trisecting in stages"). `data/bisection-steps.json` lists n; `js/bisection.js` (`bisectionRow`, `initBisection`) computes step 180°/2ⁿ, best multiple, error (≤ 90°/2ⁿ). 32 bisections: 3281063053 × 180°/2³² = 137.507764049806°. The validator checks the bound and the page's example. Reported as our own arithmetic; nothing enters the ranking.
 ## S18 (10 Dec)
