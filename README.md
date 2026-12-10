@@ -90,7 +90,7 @@ welcome as well.
 | `js/phyllotaxis.js` | Seed-spiral figure at the top, with its slider and Replay button. |
 | `js/calipers.js` | Golden-ratio calipers (a true linkage) and the golden circle. |
 | `js/exact.js`, `js/exact-drawings.js` | Step player and drawings for the exact tools. |
-| `js/export.js` | Standalone SVG and GeoGebra commands for the open construction (Print, Copy SVG, Copy GeoGebra commands). |
+| `js/export.js` | Standalone SVG and GeoGebra commands (one `Execute` line) for the open construction (Print, Copy SVG, Copy GeoGebra commands). |
 | `tools/validate.mjs`, `tools/ggb-replay.mjs` | Data check (Node 18+, no dependencies); the replay checks the GeoGebra commands. |
 | `tools/smoke.mjs` | Browser smoke test (Playwright, pinned in `.github/workflows/validate.yml`): clean load, picker and table, keyboard on the ladder and step player, 375 px width, no-JavaScript table. Run: `npm install --no-save playwright && node tools/smoke.mjs`. |
 | `docs/adding-a-construction.md` | Data format reference. |

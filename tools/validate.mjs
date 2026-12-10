@@ -14,8 +14,8 @@ import { buildConstruction, scaleEntry, alternativeEntries, exactValue, GOLDEN_A
 import { DRAWINGS } from '../js/exact-drawings.js';
 import { stages } from '../js/staged.js';
 import { bisectionRow } from '../js/bisection.js';
-import { svgDocument, geogebraCommands } from '../js/export.js';
-import { replay } from './ggb-replay.mjs';
+import { svgDocument, geogebraCommands, geogebraScript } from '../js/export.js';
+import { replay, unpackExecute } from './ggb-replay.mjs';
 import { lensModel, separationLevel, MAX_LEVEL } from '../js/lens-math.js';
 import { accuracyLevels } from '../js/ladder.js';
 
@@ -67,7 +67,13 @@ for (const entry of data.constructions || []) {
       if (!cc) continue;
       try {
         const cmds = geogebraCommands(cc);
-        const env = replay(cmds);
+        // The page copies one Execute line; it must hold the same commands, and each command must be
+        // something GeoGebra reads (no line breaks, no double quotes, no Unicode minus).
+        const script = geogebraScript(cc);
+        if (/[\n\r]/.test(script)) problems.push(`Construction ${name}: the ${tag}GeoGebra Execute line holds a line break.`);
+        if (JSON.stringify(unpackExecute(script)) !== JSON.stringify(cmds)) problems.push(`Construction ${name}: the ${tag}GeoGebra Execute line does not unpack to its commands.`);
+        for (const l of cmds) if (/\u2212/.test(l)) problems.push(`Construction ${name}: the ${tag}GeoGebra command "${l}" uses a Unicode minus.`);
+        const env = replay(script);
         const got = env.get('angleDrawn');
         if (Math.abs(got - cc.result.angle) > 1e-9) problems.push(`Construction ${name}: the ${tag}GeoGebra commands give ${got.toFixed(10)}° but the page gives ${cc.result.angle.toFixed(10)}°.`);
         const svg = svgDocument(cc);
@@ -95,7 +101,7 @@ for (const entry of data.constructions || []) {
       for (const [tag, cc] of [['', a], ['×10 ', (() => { const b = scaleEntry(alt); return b && buildConstruction(b); })()]]) {
         if (!cc) continue;
         try {
-          const got = replay(geogebraCommands(cc)).get('angleDrawn');
+          const got = replay(geogebraScript(cc)).get('angleDrawn');
           if (Math.abs(got - cc.result.angle) > 1e-9) problems.push(`Construction ${aname}: the ${tag}GeoGebra commands give ${got.toFixed(10)}° but the page gives ${cc.result.angle.toFixed(10)}°.`);
           const svg = svgDocument(cc);
           if (!svg.startsWith('<svg ') || !svg.endsWith('</svg>') || /NaN|undefined|Infinity/.test(svg)) problems.push(`Construction ${aname}: the ${tag}SVG export has a bad number.`);
