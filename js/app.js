@@ -9,6 +9,7 @@ import { initPhyllotaxis } from './phyllotaxis.js';
 import { initCalipers, drawGoldenCircle } from './calipers.js';
 import { initExact } from './exact.js';
 import { initStaged } from './staged.js';
+import { initBisection } from './bisection.js';
 import { svgDocument, geogebraCommands } from './export.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -34,6 +35,7 @@ initCalipers($('#calipers'), $('#calipers-open'), $('#calipers-readout'));
 drawGoldenCircle($('#golden-circle'));
 initExact($('#exact-tools'));
 initStaged($('#staged'));
+initBisection($('#bisection'));
 
 // Links that leave the page open in a new tab, including any added later from data.
 function openExternalLinksInNewTab(root = document) {

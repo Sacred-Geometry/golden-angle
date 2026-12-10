@@ -30,5 +30,5 @@ Mirrors the public steps in the owner's ledger. One step is one session and one 
 - [x] S12 README, social preview and SEO pass (Haiku · low)
 - [x] S17 Browser checks in CI: a Playwright smoke test (Sonnet · medium)
 - [x] S18 Complete static table for readers without JavaScript (Sonnet · low)
-- [ ] S19 Repeated bisection: how close halving gets, if D7 says so (Sonnet · medium)
+- [x] S19 Repeated bisection: how close halving gets, if D7 says so (Sonnet · medium)
 - [ ] S13 Release v1.0 on GitHub Pages (owner)
