@@ -96,7 +96,38 @@ try {
     await ctx.close();
   }
 
-  // 3. JavaScript off: the static table is there.
+  // 3. Zoomed in or on a phone: through every step of the construction with the longest step text, the Back / Next
+  //    row (or Done on the Completed card) is on screen and so is most of the figure, without any scrolling by the reader.
+  //    Buttons are pressed with a DOM click, which, unlike Playwright's click, does not scroll them into view.
+  {
+    const data = JSON.parse(fs.readFileSync(path.join(root, 'data/constructions.json'), 'utf8'));
+    const longest = data.constructions.reduce((a, c) => (Math.max(...c.steps.map((s) => s.text.length)) > Math.max(...a.steps.map((s) => s.text.length)) ? c : a));
+    for (const [width, height] of [[375, 667], [683, 320], [911, 430]]) {
+      const ctx = await browser.newContext({ viewport: { width, height } });
+      const page = await ctx.newPage();
+      await page.goto(url, { waitUntil: 'networkidle' });
+      await page.waitForSelector('#picker .pick');
+      await page.locator(`#picker .pick[data-id="${longest.id}"]`).click();
+      await page.locator('#start-steps').scrollIntoViewIfNeeded();
+      await page.locator('#start-steps').evaluate((b) => b.click());
+      const bad = [];
+      for (let k = 0; k <= longest.steps.length; k++) {
+        const m = await page.evaluate(() => {
+          const btn = document.querySelector('#panel #next, #panel #done').getBoundingClientRect();
+          const fig = document.querySelector('#figure').getBoundingClientRect();
+          const top = document.querySelector('.site-header').getBoundingClientRect().bottom;
+          const seen = Math.min(fig.bottom, innerHeight) - Math.max(fig.top, top);
+          return { btnOk: btn.top >= top && btn.bottom <= innerHeight, figOk: seen >= Math.min(fig.height, innerHeight - top) / 2 };
+        });
+        if (!m.btnOk || !m.figOk) bad.push(`${k === longest.steps.length ? 'Completed' : `step ${k + 1}`}${m.btnOk ? '' : ' (button)'}${m.figOk ? '' : ' (figure)'}`);
+        if (k < longest.steps.length) await page.locator('#next').evaluate((b) => b.click());
+      }
+      check(bad.length === 0, `${width}×${height}: Next and the figure on screen at every step of ${longest.id}${bad.length ? ': ' + bad.join(', ') : ''}`);
+      await ctx.close();
+    }
+  }
+
+  // 4. JavaScript off: the static table is there.
   {
     const ctx = await browser.newContext({ javaScriptEnabled: false });
     const page = await ctx.newPage();

@@ -28,6 +28,23 @@ const state = {
 
 const figure = new Figure($('#figure'), { readout: $('#readout') });
 const lens = new Lens($('#lens'));
+
+/**
+ * Narrow layout (one column, the same 820 px breakpoint as css/style.css): the panel moves inside the stage,
+ * right under the drawing, so the step text and its Back / Next buttons sit next to the figure instead of
+ * below the figure's switches, export row and conventions. Wide layout: back beside the stage.
+ */
+const narrow = window.matchMedia('(max-width: 820px)');
+function placePanel() {
+  const panel = $('#panel');
+  const focused = panel.contains(document.activeElement) ? document.activeElement : null;
+  if (narrow.matches) $('#zoom-fit').parentElement.after(panel); // after the zoom buttons, so they come first in tab order
+  else $('#figure').closest('.stage').after(panel);
+  focused?.focus({ preventScroll: true });
+}
+placePanel();
+narrow.addEventListener('change', placePanel);
+
 const ladder = new Ladder($('#ladder'), $('#ladder-tip'), { onSelect: (id) => { select(id); $('#explorer').scrollIntoView({ behavior: 'smooth' }); } });
 
 initPhyllotaxis($('#phyllotaxis'), $('#alpha'), $('#alpha-readout'), $('#alpha-reset'), $('#seeds-replay'));
@@ -275,7 +292,7 @@ function showOverview(animate) {
     <button type="button" class="primary" id="start-steps">See steps to construct <span aria-hidden="true">→</span></button>
     ${c.notes?.length ? `<details class="notes"><summary>Why it works</summary>${c.notes.map((n) => `<p>${esc(n)}</p>`).join('')}</details>` : ''}
     <p class="credit">${esc(c.credit)}</p>`;
-  $('#start-steps').addEventListener('click', (e) => goStep(0, { from: e.currentTarget }));
+  $('#start-steps').addEventListener('click', () => goStep(0));
   bindBigSwitch();
   bindMethodSwitch();
 }
@@ -313,33 +330,44 @@ function schedule() {
 function togglePlay() { if (state.playing) stopPlay(); else startPlay(); }
 
 /**
- * Wide layout (sticky panel). The precision lens sits under the figure and is hidden while the steps play, which
- * shortens the page by about 400 px under the reader and can leave the viewport in the next section, with the figure
- * off screen. Bring the figure back with the least scrolling: none when it is already on screen. The scroll is
- * instant and happens in the same frame as the change, so nothing is seen to jump.
+ * Keep the drawing and the Back / Next buttons on screen after a step change, with the least scrolling.
+ * The buttons stick to the bottom of the panel (CSS `#panel .step-nav`), so once the panel's top is on screen
+ * they are too, however long the step text is.
+ * Wide layout (panel sticky beside the figure): the precision lens under the figure hides while the steps play,
+ * which shortens the page by about 400 px and can leave the viewport in the next section; bring the figure back
+ * (none when it is already on screen), then make sure the sticky panel has reached its place under the header.
+ * Narrow layout (panel right under the figure, placePanel()): if the figure's top is off screen or the buttons
+ * are below the fold, put the figure's top just under the header; the buttons then stick to the screen's bottom.
+ * The scroll is instant and happens in the same frame as the change, so nothing is seen to jump.
  */
-function keepFigureInView() {
-  const fig = $('#figure').getBoundingClientRect();
+function keepStepInView({ wide, figureMoved }) {
   const header = document.querySelector('.site-header');
   const top = (header ? header.getBoundingClientRect().bottom : 0) + 6; // just below the sticky header
   const bottom = window.innerHeight - 6;
   const slack = 24; // a sliver of the figure's edge out of view is not worth a scroll
-  let dy = 0;
-  if (fig.top < top - slack) dy = fig.top - top; // above the header: scroll up to its top
-  else if (fig.bottom > bottom + slack) dy = Math.min(fig.bottom - bottom, fig.top - top); // below the fold: show its bottom, never push its top under the header
-  if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: 'instant' });
+  const fig = () => $('#figure').getBoundingClientRect();
+  const nav = () => $('#panel .step-nav')?.getBoundingClientRect();
+  const scroll = (dy) => { if (Math.abs(dy) > 1) window.scrollBy({ top: dy, behavior: 'instant' }); };
+  if (wide) {
+    if (figureMoved) {
+      const f = fig();
+      if (f.top < top - slack) scroll(f.top - top); // above the header: scroll up to its top
+      else if (f.bottom > bottom + slack) scroll(Math.min(f.bottom - bottom, f.top - top)); // below the fold: show its bottom, never push its top under the header
+    }
+    const n = nav();
+    if (n && n.bottom > bottom + 1) scroll(n.bottom - bottom); // the panel has not reached its sticky place yet
+  } else {
+    const f = fig(), n = nav();
+    if (f.top < top - slack || (n && n.bottom > bottom + 1)) scroll(f.top - top);
+  }
 }
 
-function goStep(i, { auto = false, quiet = false, from = null } = {}) {
+function goStep(i, { auto = false, quiet = false } = {}) {
   const c = view();
-  // The panel and the lens change height when the steps start, which can pull the page up or down.
-  // Narrow layout (panel under the figure): remember where the pressed button sat on screen and put the new
-  // focus target back at that spot. That includes Play pressed on the Completed card, which starts with `auto`.
-  // Wide layout (panel sticky, scrolling does not move it): keepFigureInView() below.
-  const sticky = getComputedStyle($('#panel')).position === 'sticky';
+  // The panel and the lens change height when the steps start; keepStepInView() at the end puts the figure and
+  // the Back / Next buttons back on screen. Play's own steps (`auto`) leave the scroll alone once playing.
+  const wide = getComputedStyle($('#panel')).position === 'sticky';
   const lensWasShown = !$('#lens').hidden;
-  const held = sticky ? null : from || ((!auto || lensWasShown) && document.activeElement?.closest?.('#panel') ? document.activeElement : null);
-  const heldTop = held ? held.getBoundingClientRect().top : null;
   if (!auto && !quiet) stopPlay();
   const n = c.steps.length;
   i = Math.max(0, Math.min(i, n));
@@ -405,10 +433,8 @@ function goStep(i, { auto = false, quiet = false, from = null } = {}) {
     $('#done').addEventListener('click', () => { state.step = null; showOverview(false); });
     $('#done').focus({ preventScroll: true });
   }
-  if (heldTop !== null && document.activeElement && $('#panel').contains(document.activeElement)) {
-    const shift = document.activeElement.getBoundingClientRect().top - heldTop;
-    if (Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' });
-  } else if (sticky && lensWasShown && $('#lens').hidden) keepFigureInView();
+  if (!quiet) $('#panel').scrollTop = 0; // wide layout: a new step's text starts at its top
+  if (!quiet && (!auto || lensWasShown)) keepStepInView({ wide, figureMoved: lensWasShown && $('#lens').hidden });
   document.querySelectorAll('#panel .dots .dot').forEach((b) => b.addEventListener('click', () => goStep(Number(b.dataset.step))));
 }
 
