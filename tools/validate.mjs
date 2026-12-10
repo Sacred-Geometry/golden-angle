@@ -10,7 +10,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { buildConstruction, scaleEntry, alternativeEntries, exactValue, GOLDEN_ANGLE, fmtSci, minus } from '../js/geometry.js';
+import { buildConstruction, scaleEntry, alternativeEntries, finaleCircles, exactValue, GOLDEN_ANGLE, fmtSci, minus } from '../js/geometry.js';
 import { DRAWINGS } from '../js/exact-drawings.js';
 import { stages } from '../js/staged.js';
 import { bisectionRow } from '../js/bisection.js';
@@ -49,6 +49,7 @@ for (const entry of data.constructions || []) {
   }
   try {
     const c = buildConstruction(entry);
+    finaleCircles(c); // the optional "finale" names real arcs (throws a readable error if not)
     const exp = entry.expected && entry.expected.angle;
     if (typeof exp === 'number') {
       const tol = entry.expected.tolerance ?? DEFAULT_TOLERANCE;
@@ -87,6 +88,7 @@ for (const entry of data.constructions || []) {
     for (const alt of alternativeEntries(entry)) {
       const aname = `${name} (method \"${alt.method}\")`;
       const a = buildConstruction(alt);
+      finaleCircles(a);
       const aexp = alt.expected && alt.expected.angle;
       if (typeof aexp === 'number') {
         const tol = alt.expected.tolerance ?? DEFAULT_TOLERANCE;
@@ -230,7 +232,7 @@ try {
   }).join('\n');
   const html = `<!-- static-top:start -->
         <div class="table-scroll"><table>
-          <caption>All constructions, most precise first (angle measured clockwise from the upward ray; G = ${GOLDEN_ANGLE.toFixed(6)}°)</caption>
+          <caption>All constructions, most precise first (angle measured clockwise from the upward ray; G ≈ ${GOLDEN_ANGLE.toFixed(6)}°)</caption>
           <thead><tr><th>#</th><th>Construction</th><th>Tools</th><th class="num">Angle</th><th class="num">Error</th><th class="num">Arcsec</th><th class="num">Grid</th></tr></thead>
           <tbody>
 ${rows}

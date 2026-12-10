@@ -348,7 +348,7 @@ function goStep(i, { auto = false, quiet = false, from = null } = {}) {
   state.step = i;
   if (quiet) { /* redraw in place */ }
   const done = i === n;
-  figure.show(done ? n : i + 1, done, forward && !quiet);
+  figure.show(done ? n : i + 1, done, forward && !quiet, { finale: done }); // Completed: zoom out, finish the circles
   if (done) showLens(); else lens.hide();
 
   const dots = c.steps.map((_, k) => `<button type="button" class="dot${k < i ? ' past' : ''}${k === i ? ' now' : ''}" data-step="${k}" aria-label="Step ${k + 1}"></button>`).join('')

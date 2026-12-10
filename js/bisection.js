@@ -22,7 +22,7 @@ export async function initBisection(root) {
   }
   const rows = data.n.map(bisectionRow);
   root.innerHTML = `<div class="table-scroll"><table class="staged">
-    <caption class="muted small">Nearest multiple of 180°/2<sup>n</sup> to G = ${fmtNum(GOLDEN_ANGLE, 6)}°. Every angle in degrees.</caption>
+    <caption class="muted small">Nearest multiple of 180°/2<sup>n</sup> to G ≈ ${fmtNum(GOLDEN_ANGLE, 6)}°. Every angle in degrees.</caption>
     <thead><tr><th>Bisections n</th><th>Step 180°/2<sup>n</sup></th><th>Best multiple</th><th>Angle</th><th>Error</th><th>Bound 90°/2<sup>n</sup></th></tr></thead>
     <tbody>${rows.map((r) => `<tr>
       <td class="num">${r.n}</td>

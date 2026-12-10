@@ -68,7 +68,7 @@ export const DRAWINGS = {
         const q = spiralPt(G);
         g.seg({ x: 0, y: 0 }, q, done ? 'result' : 'main');
         g.point(q.x, q.y, 'Q', 'se');
-        if (done) g.wedge(0, 0, 34, 0, G, `${G.toFixed(5)}° = G`);
+        if (done) g.wedge(0, 0, 34, 0, G, `G ≈ ${G.toFixed(5)}°`);
       },
     ],
   },
@@ -101,7 +101,7 @@ export const DRAWINGS = {
         g.point(0, 0.5, 'U', 'w');
         if (done) {
           g.seg({ x: 0, y: 0 }, { x: X.x * 2, y: X.y * 2 }, 'result');
-          g.wedge(0, 0, 72, 0, G, `G = 90° + ${quadAngle.toFixed(4)}°`);
+          g.wedge(0, 0, 72, 0, G, `G ≈ 90° + ${quadAngle.toFixed(4)}°`);
         }
       },
     ],

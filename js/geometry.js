@@ -360,6 +360,51 @@ export function buildConstruction(entry) {
   return { ...entry, steps, objects, result };
 }
 
+/**
+ * The circles drawn after the last step, once the figure is complete, from the entry's optional "finale":
+ *   left out    every arc of the drawing (not hidden) is drawn on round to a full circle, in drawing order;
+ *   false       none;
+ *   { "complete": ["κ", …], "closingCircle": true }
+ *               "complete" names the arcs to finish, in order ([] for none; left out = every arc), and
+ *               "closingCircle" adds, last, a circle centred on the angle's vertex through its end point,
+ *               drawn clockwise from the first ray as the angle is measured, so it passes the end at G.
+ * Takes a built construction. Returns [{ id, cx, cy, r, start, sweep, style, closing }] in drawing units:
+ * `start` in radians (math convention), `sweep` signed (+ counterclockwise). Throws on bad data.
+ */
+export function finaleCircles(c) {
+  const spec = c.finale;
+  if (spec === false) return [];
+  const ctx = `Construction "${c.id}", finale`;
+  if (spec !== undefined && (spec === null || typeof spec !== 'object' || Array.isArray(spec))) {
+    throw new ConstructionError(`${ctx}: must be false or an object such as {"complete": ["κ"], "closingCircle": true}.`);
+  }
+  const arcs = [...c.objects.values()].filter((o) => o.kind === 'circle' && o.arcMid !== undefined && o.style !== 'hidden');
+  let ids = arcs.map((o) => o.id);
+  if (spec && spec.complete !== undefined) {
+    if (!Array.isArray(spec.complete)) throw new ConstructionError(`${ctx}: "complete" must be a list of arc names.`);
+    for (const id of spec.complete) {
+      const o = c.objects.get(id);
+      if (!o || o.kind !== 'circle') throw new ConstructionError(`${ctx}: "${id}" is not a circle of this drawing.`);
+      if (o.arcMid === undefined) throw new ConstructionError(`${ctx}: "${id}" is already a full circle; "complete" lists arcs.`);
+      if (o.style === 'hidden') throw new ConstructionError(`${ctx}: "${id}" is hidden.`);
+    }
+    ids = spec.complete;
+  }
+  if (spec && spec.closingCircle !== undefined && typeof spec.closingCircle !== 'boolean') {
+    throw new ConstructionError(`${ctx}: "closingCircle" must be true or false.`);
+  }
+  const out = ids.map((id) => {
+    const o = c.objects.get(id);
+    // Carry on from the arc's end, counterclockwise as it was drawn, round to its start.
+    return { id, cx: o.cx, cy: o.cy, r: o.r, start: o.arcMid + o.arcSweep / 2, sweep: 2 * Math.PI - o.arcSweep, style: o.style, closing: false };
+  }).filter((f) => f.sweep > 1e-9);
+  if (spec && spec.closingCircle) {
+    const { vertex: V, from: F, to: T } = c.result;
+    out.push({ id: 'closing', cx: V.x, cy: V.y, r: dist(V, T), start: Math.atan2(F.y - V.y, F.x - V.x), sweep: -2 * Math.PI, style: 'closing', closing: true });
+  }
+  return out;
+}
+
 function measure(entry, objects, pointRef) {
   const r = entry.result || {};
   const ctx = `Construction "${entry.id}", result`;

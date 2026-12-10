@@ -27,7 +27,7 @@ export async function initStaged(root) {
     return { num, den, s, angle, err: angle - GOLDEN_ANGLE };
   }).filter((r) => r.s);
   root.innerHTML = `<div class="table-scroll"><table class="staged">
-    <caption class="muted small">Angles reachable with bisecting and trisecting, nearest to G = ${fmtNum(GOLDEN_ANGLE, 6)}°. Every angle in degrees.</caption>
+    <caption class="muted small">Angles reachable with bisecting and trisecting, nearest to G ≈ ${fmtNum(GOLDEN_ANGLE, 6)}°. Every angle in degrees.</caption>
     <thead><tr><th>Fraction of a turn</th><th>Bisections · trisections</th><th>Angle</th><th>Error</th></tr></thead>
     <tbody>${rows.map((r) => `<tr>
       <td class="num">${r.num} / ${r.den}</td>

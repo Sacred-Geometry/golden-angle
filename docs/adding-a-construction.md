@@ -54,6 +54,7 @@ error yourself.
 | `notes` | no | List of paragraphs shown under "Why it works". |
 | `result` | no | `{ "vertex": "O", "from": "U", "to": "Q" }`. Which points make the finished angle. `vertex` defaults to `O`, `to` defaults to `Q`, and without `from` the reference is the upward ray. |
 | `expected` | no | `{ "angle": 137.5077… }`. The validator fails if the computed angle drifts from this by more than `tolerance` (default 1e-9°, so give about ten decimals). Add it once your construction is right, so later edits can't silently break it. |
+| `finale` | no | What the step player draws after the last step (below, "Optional finale"). Left out: every arc is drawn round to a full circle. |
 
 ## Steps
 
@@ -142,6 +143,24 @@ An entry can add a `scaled` block, which gives the page a "Draw at ×10 for pape
 ```
 
 The page multiplies every `at`, `radius` and line `x`/`y` by `factor` (exact text stays exact: `"√3/2"` becomes `"10 * (√3/2)"`). `steps` gives one caption per step with the scaled numbers (same count as `steps`; omit it to keep the originals). `grid` and `notes` are optional overrides. The validator builds the scaled drawing and checks that it gives the same angle.
+
+### Optional finale
+
+When the steps reach **Completed**, the figure zooms out to fit, then the compass draws the remaining circles one
+after another: each arc carries on from where it stopped, round to a full circle. The pen turns at a steady pace, and
+the next circle starts when the pen has turned the golden angle (or when it closes, if that is sooner). The overview
+keeps the drawing as it is. With reduced motion the circles appear at once.
+
+- Left out: every arc of the drawing (not `hidden`) is completed, in drawing order. A drawing with no arcs, such as
+  the three-circles one, has no finale.
+- `"finale": false`: none.
+- `"finale": { "complete": ["κ", "ρ"], "closingCircle": true }`: `complete` lists the arcs to finish, in order
+  (`[]` for none; left out = every arc). `closingCircle: true` adds, last, a circle centred on the angle's vertex
+  through its end point, drawn clockwise from the first ray as the angle is measured, so the pen passes the end
+  point after turning G. The lattice-point entries use it.
+
+The validator checks that `complete` names arcs of the drawing. An alternative method inherits the entry's `finale`
+unless it gives its own.
 
 ### Optional second (or third) method
 
