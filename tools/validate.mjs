@@ -191,15 +191,20 @@ try {
 }
 
 
-// Static top list inside <noscript> in index.html: generated from the data, so it cannot drift.
+// Static table (every construction, grouped like the page) inside <noscript> in index.html: generated from the data, so it cannot drift.
 // `node tools/validate.mjs --write` rewrites it; without --write a stale block is a problem.
 try {
   const esc = (t) => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
-  const top = built.filter((c) => !c.group).sort((a, b) => Math.abs(a.result.error) - Math.abs(b.result.error)).slice(0, 8);
-  const rows = top.map((c, i) => `            <tr><td>${i + 1}</td><td>${esc(c.label)} · ${esc(c.name)}</td><td>${esc(c.tools ?? '—')}</td><td class="num">${c.result.angle.toFixed(6)}°</td><td class="num">${fmtSci(c.result.error)}°</td><td class="num">${minus(c.result.errorArcsec.toPrecision(2))}″</td><td class="num">${esc(c.grid ?? '—')}</td></tr>`).join('\n');
+  const byError = (x, y) => Math.abs(x.result.error) - Math.abs(y.result.error);
+  const groups = ['', ...new Set(built.filter((c) => c.group).map((c) => c.group))];
+  const rows = groups.map((g) => {
+    const list = built.filter((c) => (c.group || '') === g).sort(byError);
+    const head = g ? `            <tr class="group-row"><th colspan="7" scope="rowgroup">${esc(g)}</th></tr>\n` : '';
+    return head + list.map((c, i) => `            <tr><td>${i + 1}</td><td>${esc(c.label)} · ${esc(c.name)}</td><td>${esc(c.tools ?? '—')}</td><td class="num">${c.result.angle.toFixed(6)}°</td><td class="num">${fmtSci(c.result.error)}°</td><td class="num">${minus(c.result.errorArcsec.toPrecision(2))}″</td><td class="num">${esc(c.grid ?? '—')}</td></tr>`).join('\n');
+  }).join('\n');
   const html = `<!-- static-top:start -->
         <div class="table-scroll"><table>
-          <caption>Most precise constructions (angle measured clockwise from the upward ray; G = ${GOLDEN_ANGLE.toFixed(6)}°)</caption>
+          <caption>All constructions, most precise first (angle measured clockwise from the upward ray; G = ${GOLDEN_ANGLE.toFixed(6)}°)</caption>
           <thead><tr><th>#</th><th>Construction</th><th>Tools</th><th class="num">Angle</th><th class="num">Error</th><th class="num">Arcsec</th><th class="num">Grid</th></tr></thead>
           <tbody>
 ${rows}
@@ -212,12 +217,12 @@ ${rows}
   else {
     const next = page.slice(0, a) + html + page.slice(b + '<!-- static-top:end -->'.length);
     if (next !== page) {
-      if (process.argv.includes('--write')) { await writeFile(join(root, 'index.html'), next); console.log('index.html: static top list updated.'); }
+      if (process.argv.includes('--write')) { await writeFile(join(root, 'index.html'), next); console.log('index.html: static table updated.'); }
       else problems.push('index.html: the static top list in <noscript> is out of date. Run: node tools/validate.mjs --write');
     }
   }
 } catch (err) {
-  problems.push(`static top list: ${err.message}`);
+  problems.push(`static table: ${err.message}`);
 }
 
 if (problems.length) {
