@@ -13,6 +13,7 @@ import { dirname, join } from 'node:path';
 import { buildConstruction, scaleEntry, alternativeEntries, exactValue, GOLDEN_ANGLE, fmtSci, minus } from '../js/geometry.js';
 import { DRAWINGS } from '../js/exact-drawings.js';
 import { stages } from '../js/staged.js';
+import { bisectionRow } from '../js/bisection.js';
 import { svgDocument, geogebraCommands } from '../js/export.js';
 import { replay } from './ggb-replay.mjs';
 import { lensModel, separationLevel, MAX_LEVEL } from '../js/lens-math.js';
@@ -188,6 +189,25 @@ try {
   }
 } catch (err) {
   problems.push(`data/staged-angles.json: ${err.message}`);
+}
+
+
+// "Repeated bisection": error within 90°/2^n, shrinking with n; the 32-bisection example quoted in index.html.
+try {
+  const bs = JSON.parse(await readFile(join(root, 'data/bisection-steps.json'), 'utf8'));
+  let prev = Infinity;
+  for (const n of bs.n) {
+    if (!Number.isInteger(n) || n < 1 || n > 50) { problems.push(`data/bisection-steps.json: n = ${n} is not a whole number from 1 to 50.`); continue; }
+    const r = bisectionRow(n);
+    if (Math.abs(r.error) > r.bound * (1 + 1e-12)) problems.push(`bisection n = ${n}: error ${r.error} exceeds 90°/2^n.`);
+    if (r.bound >= prev) problems.push('data/bisection-steps.json: n must be listed in increasing order.');
+    prev = r.bound;
+  }
+  const r32 = bisectionRow(32);
+  const page = await readFile(join(root, 'index.html'), 'utf8');
+  if (!page.includes(String(r32.m)) || !page.includes(r32.angle.toFixed(12))) problems.push('index.html: the 32-bisection example does not match the arithmetic.');
+} catch (err) {
+  problems.push(`data/bisection-steps.json: ${err.message}`);
 }
 
 

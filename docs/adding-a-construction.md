@@ -185,6 +185,10 @@ optional `note`) and can be edited freely. Each id has a matching drawing in
 `js/exact-drawings.js` with the same number of steps; `node tools/validate.mjs` checks that they
 line up. Adding a new tool therefore needs a drawing there as well as a JSON entry.
 
+## Repeated-bisection table
+
+[`data/bisection-steps.json`](../data/bisection-steps.json) is `{"version":1,"n":[1,2,3,…]}`: the numbers of bisections (whole numbers 1–50, increasing) listed in the table under "Repeated bisection". The rest is computed by `bisectionRow(n)` in `js/bisection.js`: the step 180°/2ⁿ, the nearest multiple of it to G, and the error, which the validator checks stays within 90°/2ⁿ. These rows are explanation only and never enter the ranking.
+
 ## When the page says a construction "could not be drawn"
 
 The page lists the reason above the explorer and skips that entry; the rest still work. The
