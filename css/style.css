@@ -327,6 +327,18 @@ main > section + section { border-top: 1px solid var(--line); }
   .result.enter .wedge, .result.enter .angle-label { animation: fade 0.6s 0.7s ease both; }
 }
 @keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Finale on the Completed card (finaleCircles in geometry.js): the remaining circles, one after another.
+   Each takes --t to draw and starts after --d; its compass fades out when the circle is closed. */
+.shape.style-closing { stroke: var(--gold); stroke-width: 1.4; }
+.finale-compass { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  path.shape.finale.play:not(.style-compass):not(.style-grid) { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw var(--t) linear var(--d) both; }
+  path.shape.finale.play.style-compass, path.shape.finale.play.style-grid { animation: fade var(--t) linear var(--d) both; }
+  .compass.finale-compass.play { display: inline; animation: fade 0.2s ease var(--d) both, fade-out 0.4s ease calc(var(--d) + var(--t)) forwards; }
+  .compass.finale-compass.play .compass-leg { animation: swing var(--t) linear var(--d) both; }
+}
+@keyframes fade-out { to { opacity: 0; } }
 @keyframes fade { from { opacity: 0; } }
 @keyframes pop { from { opacity: 0; transform: scale(0.4); } }
 

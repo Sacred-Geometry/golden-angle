@@ -86,7 +86,7 @@
     <section id="phi" class="phi" aria-labelledby="phi-title">
       <div class="section-head">
         <h2 id="phi-title">Φ and φ: two golden numbers</h2>
-        <p>This page writes the golden ratio two ways. Capital <strong>Φ</strong> is the larger number, about 1.618; small <strong>φ</strong> is its reciprocal, about 0.618. Golden-ratio calipers show both: wherever you open them, the middle tip splits the span into a longer part <span class="key-a">a</span> and a shorter part <span class="key-b">b</span> in the same proportion.</p>
+        <p>This page writes the golden ratio two ways, with the two forms of phi, the 21st letter of the Greek alphabet. Capital <strong>Φ</strong> is the larger number, about 1.618; small <strong>φ</strong> is its reciprocal, about 0.618. Golden-ratio calipers show both: wherever you open them, the middle tip splits the span into a longer part <span class="key-a">a</span> and a shorter part <span class="key-b">b</span> in the same proportion.</p>
       </div>
       <div class="phi-grid">
         <figure class="phi-card calipers-card">
@@ -140,7 +140,7 @@
         <p class="small muted">The explorer, ranking chart and precision lens need JavaScript. Every construction is listed here without it; the full data is in <a href="data/constructions.json" target="_blank" rel="noopener"><code>data/constructions.json</code></a>.</p>
         <!-- static-top:start -->
         <div class="table-scroll"><table>
-          <caption>All constructions, most precise first (angle measured clockwise from the upward ray; G = 137.507764°)</caption>
+          <caption>All constructions, most precise first (angle measured clockwise from the upward ray; G ≈ 137.507764°)</caption>
           <thead><tr><th>#</th><th>Construction</th><th>Tools</th><th class="num">Angle</th><th class="num">Error</th><th class="num">Arcsec</th><th class="num">Grid</th></tr></thead>
           <tbody>
             <tr><td>1</td><td>L6 · Lattice point (6397, −6983)</td><td>2 lines</td><td class="num">137.507764°</td><td class="num">+7.1 × 10⁻⁸°</td><td class="num">0.00026″</td><td class="num">6983</td></tr>
@@ -267,6 +267,8 @@
       <div class="section-head">
         <h2 id="exact-title">Can a construction be exact?</h2>
       </div>
+      <details class="fold">
+        <summary><span class="fold-open">Click to expand</span><span class="fold-close">Click to hide</span></summary>
       <div class="prose">
         <p>A published paper says no. In <a href="https://arxiv.org/abs/2101.10818" target="_blank" rel="noopener">“The Golden Angle is not Constructible”</a> (2021, posted on arXiv), Pedro J. Freitas argues as follows. Every angle θ that compass and straightedge can draw has a cosine built from whole numbers using +, −, ×, ÷ and square roots, so e<sup>iθ</sup> is an algebraic number. Write G in radians, G = π(3 − √5). Then e<sup>iG</sup> = e<sup>iπ(3 − √5)</sup> = (−1)<sup>3 − √5</sup>. The exponent 3 − √5 is irrational and algebraic, so by the Gelfond–Schneider theorem e<sup>iG</sup> is transcendental, and G could not be drawn exactly. The paper also discusses the Portuguese artist Almada Negreiros’s pentagram-based approximation of about 137.40°, an error of 0.08%.</p>
         <p class="aside">We report this as the paper’s claim; it has not been checked independently here. The steps are short enough to follow: the exponent 3 − √5 is algebraic and irrational, so Gelfond–Schneider applies. The claim concerns the ideal compass-and-straightedge procedure, not drawings. On the paper’s argument, combining several constructions would not change this, since intersecting their lines and circles gives constructible numbers again.</p>
@@ -274,6 +276,7 @@
         <p class="aside">Trades meet the same problem. Where G’s ray crosses a square grid, its slope tan G is, on the paper’s argument, transcendental, so the ray passes between grid points; whole-number pairs such as (131, −143) come as close as needed (L1 to L6 in <a href="#explorer">the explorer</a>). Carpenters set angles as rise and run on a <a href="https://chestofbooks.com/home-improvement/woodworking/Ira-S-Griffith/Carpentry/44-Translating-Framing-Problems-From-Protractor-To-Framing.html" target="_blank" rel="noopener">framing square</a>, machinists as a gauge-block height on a <a href="https://en.wikipedia.org/wiki/Sine_bar" target="_blank" rel="noopener">sine bar</a>, clockmakers chose gear teeth the same way (<a href="https://www.ams.org/featurecolumn/archive/stern-brocot.html" target="_blank" rel="noopener">Brocot, 1861</a>), and plotters pick the nearest grid points along a line (<a href="https://xlinux.nist.gov/dads/HTML/bresenham.html" target="_blank" rel="noopener">Bresenham, 1965</a>). Each meets a tolerance rather than an exact value.</p>
         <p>By the same reasoning, the paper’s argument would also cover origami and marked-ruler (neusis) constructions, which solve cubic and quartic equations and so reach only algebraic values.</p>
       </div>
+      </details>
 
       <p class="prose small muted">The approximate constructions are in <a href="#explorer">the explorer</a>, each with its error; the numbers behind G are in <a href="#phi">Φ and φ</a>.</p>
 

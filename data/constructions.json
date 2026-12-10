@@ -183,6 +183,7 @@
       ],
       "expected": { "angle": 137.5077017271 },
       "result": { "vertex": "O", "from": "R", "to": "Q" },
+      "finale": { "closingCircle": true },
       "steps": [
         {
           "text": "Mark the point Q = (131, −143).",
@@ -326,6 +327,7 @@
       ],
       "expected": { "angle": 137.489552922 },
       "result": { "vertex": "O", "from": "R", "to": "Q" },
+      "finale": { "closingCircle": true },
       "steps": [
         {
           "text": "Mark the point Q = (11, −12).",
@@ -365,6 +367,7 @@
       "notes": ["3264/3563 is the second convergent after 131/143: the list runs 11/12, 120/131, 131/143, 3133/3420, 3264/3563. It is better than 131/143 but needs a grid 25 times larger."],
       "expected": {"angle": 137.5077628691},
       "result": {"vertex": "O", "from": "R", "to": "Q"},
+      "finale": { "closingCircle": true },
       "steps": [
         {
           "text": "Mark the point Q = (3264, −3563).",
@@ -545,6 +548,7 @@
       "notes": ["120/131 is the convergent just before 131/143 in the list 11/12, 120/131, 131/143, 3133/3420, 3264/3563."],
       "expected": {"angle": 137.5093647399},
       "result": {"vertex": "O", "from": "R", "to": "Q"},
+      "finale": { "closingCircle": true },
       "steps": [
         {
           "text": "Mark the point Q = (120, −131).",
@@ -584,6 +588,7 @@
       "notes": ["3133/3420 comes right after the large partial quotient 23 of tan(180° − G) and just before 3264/3563. Its error is 1.4 × 10⁻⁶°, about the same as (3264, −3563)."],
       "expected": {"angle": 137.5077654256},
       "result": {"vertex": "O", "from": "R", "to": "Q"},
+      "finale": { "closingCircle": true },
       "steps": [
         {
           "text": "Mark the point Q = (3133, −3420).",
@@ -671,6 +676,7 @@
       ],
       "expected": { "angle": 137.5077641212 },
       "result": { "vertex": "O", "from": "R", "to": "Q" },
+      "finale": { "closingCircle": true },
       "steps": [
         {
           "text": "Mark the point Q = (6397, −6983).",
