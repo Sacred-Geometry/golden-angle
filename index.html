@@ -243,11 +243,11 @@
         <summary>Show as a table</summary>
         <div class="table-scroll">
           <table id="ranking-table">
-            <thead><tr><th>#</th><th>Construction</th><th class="num">Angle</th><th class="num">Error</th><th class="num">Arcsec</th><th class="num">Accuracy</th><th class="num">Grid</th></tr></thead>
+            <thead><tr><th>#</th><th>Construction</th><th class="num">Angle</th><th class="num">Error</th><th class="num">Arcsec</th><th class="num">Accuracy</th><th class="num" title="Largest coordinate or radius used in the drawing">Grid</th></tr></thead>
             <tbody></tbody>
           </table>
         </div>
-        <p class="muted small">Accuracy = 100 × (1 − |error| ÷ G), with G = 137.50776…°. It is a share of the angle, so 99.99% still means an error of about 0.014°.</p>
+        <p class="muted small">Accuracy = 100 × (1 − |error| ÷ G), with G = 137.50776…°. It is a share of the angle, so 99.99% still means an error of about 0.014°. It describes the ideal construction, not how well a pencil can draw it; the Error and Arcsec columns give the size of the gap. Grid is the largest coordinate or radius the drawing uses, in its own units.</p>
       </details>
     </section>
 
@@ -256,7 +256,7 @@
         <h2 id="exact-title">Can a construction be exact?</h2>
       </div>
       <div class="prose">
-        <p>A published paper says no. In <a href="https://arxiv.org/abs/2101.10818" target="_blank" rel="noopener">“The Golden Angle is not Constructible”</a> (2021, posted on arXiv), Pedro J. Freitas argues as follows. Every angle θ that compass and straightedge can draw has a cosine built from whole numbers using +, −, ×, ÷ and square roots, so e<sup>iθ</sup> is an algebraic number. For the golden angle, e<sup>iG</sup> = (−1)<sup>3 − √5</sup>. The exponent 3 − √5 is irrational and algebraic, so by the Gelfond–Schneider theorem e<sup>iG</sup> is transcendental, and G could not be drawn exactly. The paper also discusses the Portuguese artist Almada Negreiros’s pentagram-based approximation of about 137.40°, an error of 0.08%.</p>
+        <p>A published paper says no. In <a href="https://arxiv.org/abs/2101.10818" target="_blank" rel="noopener">“The Golden Angle is not Constructible”</a> (2021, posted on arXiv), Pedro J. Freitas argues as follows. Every angle θ that compass and straightedge can draw has a cosine built from whole numbers using +, −, ×, ÷ and square roots, so e<sup>iθ</sup> is an algebraic number. Write G in radians, G = π(3 − √5). Then e<sup>iG</sup> = e<sup>iπ(3 − √5)</sup> = (−1)<sup>3 − √5</sup>. The exponent 3 − √5 is irrational and algebraic, so by the Gelfond–Schneider theorem e<sup>iG</sup> is transcendental, and G could not be drawn exactly. The paper also discusses the Portuguese artist Almada Negreiros’s pentagram-based approximation of about 137.40°, an error of 0.08%.</p>
         <p class="aside">We report this as the paper’s claim; it has not been checked independently here. The steps are short enough to follow: the exponent 3 − √5 is algebraic and irrational, so Gelfond–Schneider applies. On the paper’s argument, combining several constructions would not change this, since intersecting their lines and circles gives constructible numbers again. Tools beyond compass and straightedge, such as the three below, can reach G exactly in principle.</p>
         <p>By the same reasoning, the paper’s argument would also cover origami and marked-ruler (neusis) constructions, which solve cubic and quartic equations and so reach only algebraic values.</p>
       </div>

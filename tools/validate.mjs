@@ -21,7 +21,7 @@ import { accuracyLevels } from '../js/ladder.js';
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const quiet = process.argv.includes('--quiet');
 const REQUIRED = ['id', 'label', 'name', 'summary', 'credit', 'steps'];
-const DEFAULT_TOLERANCE = 1e-6; // degrees
+const DEFAULT_TOLERANCE = 1e-9; // degrees; L6's error is 7e-8°, so a looser default could not catch a slip in the finest entries
 
 let data;
 try {

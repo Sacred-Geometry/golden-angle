@@ -58,7 +58,7 @@ export class Ladder {
     const hi = Math.max(Math.ceil(Math.log10(Math.max(...errs))), 0);
     const x = (e) => left + ((Math.log10(e) - lo) / (hi - lo)) * (width - left - right);
 
-    const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, width, height, class: 'ladder-svg', role: 'img',
+    const svg = el('svg', { viewBox: `0 0 ${width} ${height}`, width, height, class: 'ladder-svg', role: 'group',
       'aria-label': 'Dot plot of each construction’s angle error on a logarithmic scale; the table below lists the same values.' });
     const plotBottom = top + this.list.length * rowH;
 

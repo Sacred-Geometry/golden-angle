@@ -379,7 +379,9 @@ function measure(entry, objects, pointRef) {
     angle,
     error,
     errorArcsec: error * 3600,
-    // Aim along the drawn ray instead of the true one: how far until you are 1 mm off?
+    // Aim along the drawn ray instead of the true one: the distance d along the true ray at which the
+    // drawn ray's point is 1 mm (0.001 m) to the side of it, d·tan(error) = 0.001. Measured along the true
+    // ray, not along the drawn one (that would use sin); the two differ by about error²/2.
     oneMillimetreAt: rad > 0 ? 0.001 / Math.tan(rad) : Infinity,
   };
 }
