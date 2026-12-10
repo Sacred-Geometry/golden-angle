@@ -122,7 +122,7 @@
       "notes": [
         "Q lies on Γ (radius 13) at height √2 − 11, so the cosine of the angle from the upward ray is (√2 − 11)/13."
       ],
-      "expected": { "angle": 137.507705484 },
+      "expected": { "angle": 137.5077054753 },
       "result": { "vertex": "O", "from": "U", "to": "Q" },
       "steps": [
         {
@@ -181,7 +181,7 @@
         "131/143 is a continued-fraction convergent of tan(180° − G) = 0.91608191550… = [0; 1, 10, 1, 10, 1, 23, 1, 1, 8, …]. The large partial quotient 23 is why it is unusually good for its size.",
         "The next convergents are (3133, −3420) and (3264, −3563). Points between them, such as (1692, −1847), are a little closer than (131, −143) but need a grid over ten times larger and are not convergents, so the page lists only convergents (see “Which lattice points are listed” in docs/adding-a-construction.md)."
       ],
-      "expected": { "angle": 137.507702 },
+      "expected": { "angle": 137.5077017271 },
       "result": { "vertex": "O", "from": "R", "to": "Q" },
       "steps": [
         {
@@ -223,7 +223,7 @@
         "The circle meets y = −1 where (x + 5)² + 1 = 36, so x = √35 − 5 = 0.91608…, which is tan(180° − G) to six digits.",
         "Q lies close to O, so drawing errors are magnified. For a physical drawing, scale everything by 10: C = (−50, 0), radius 60, line y = −10."
       ],
-      "expected": { "angle": 137.5078305 },
+      "expected": { "angle": 137.5078304797 },
       "result": { "vertex": "O", "from": "U", "to": "Q" },
       "scaled": {
         "factor": 10,
@@ -281,7 +281,7 @@
       "notes": [
         "The second circle's centre sits one unit to the right of the bottom of the first circle."
       ],
-      "expected": { "angle": 137.5087613 },
+      "expected": { "angle": 137.5087612902 },
       "result": { "vertex": "O", "from": "U", "to": "Q" },
       "steps": [
         {

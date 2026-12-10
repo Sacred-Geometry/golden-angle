@@ -53,7 +53,7 @@ error yourself.
 | `tools` | no | Plain description, e.g. `2 circles, 1 line`. |
 | `notes` | no | List of paragraphs shown under "Why it works". |
 | `result` | no | `{ "vertex": "O", "from": "U", "to": "Q" }`. Which points make the finished angle. `vertex` defaults to `O`, `to` defaults to `Q`, and without `from` the reference is the upward ray. |
-| `expected` | no | `{ "angle": 137.5077… }`. The validator fails if the computed angle drifts from this by more than `tolerance` (default 1e-6°). Add it once your construction is right, so later edits can't silently break it. |
+| `expected` | no | `{ "angle": 137.5077… }`. The validator fails if the computed angle drifts from this by more than `tolerance` (default 1e-9°, so give about ten decimals). Add it once your construction is right, so later edits can't silently break it. |
 
 ## Steps
 
