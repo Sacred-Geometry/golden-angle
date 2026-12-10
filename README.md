@@ -92,6 +92,7 @@ welcome as well.
 | `js/exact.js`, `js/exact-drawings.js` | Step player and drawings for the exact tools. |
 | `js/export.js` | Standalone SVG and GeoGebra commands for the open construction (Print, Copy SVG, Copy GeoGebra commands). |
 | `tools/validate.mjs`, `tools/ggb-replay.mjs` | Data check (Node 18+, no dependencies); the replay checks the GeoGebra commands. |
+| `tools/smoke.mjs` | Browser smoke test (Playwright, pinned in `.github/workflows/validate.yml`): clean load, picker and table, keyboard on the ladder and step player, 375 px width, no-JavaScript table. Run: `npm install --no-save playwright && node tools/smoke.mjs`. |
 | `docs/adding-a-construction.md` | Data format reference. |
 | `AGENTS.md`, `CLAUDE.md`, `.claude/commands/`, `docs/BUILD-PLAN.md`, `docs/HANDOFF.md` | Session kit for coding agents (`/start-session S<n>`, `/end-session`). |
 
