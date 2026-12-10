@@ -213,8 +213,10 @@ main > section + section { border-top: 1px solid var(--line); }
 }
 .badge.large { min-width: 2.8rem; height: 2.8rem; font-size: 1.15rem; }
 
-.stage { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
-.figure { display: block; width: 100%; height: clamp(360px, 64vh, 680px); cursor: grab; user-select: none; }
+/* overflow: clip (not hidden) keeps the rounded corners without making the stage a scroll box, so the step buttons
+   of a panel placed inside it (narrow layout) can stick to the screen. */
+.stage { position: relative; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; overflow: clip; }
+.figure { display: block; width: 100%; height: clamp(300px, 64vh, 680px); cursor: grab; user-select: none; }
 .figure.is-dragging { cursor: grabbing; }
 .figure-tools { position: absolute; top: 10px; right: 10px; display: flex; gap: 6px; }
 .figure-tools button {
@@ -255,6 +257,8 @@ main > section + section { border-top: 1px solid var(--line); }
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
   box-shadow: var(--shadow); padding: 1.3rem 1.3rem 1.1rem;
   position: sticky; top: 76px;
+  /* Never taller than the screen: long text scrolls inside the panel, and the step buttons stick to its bottom. */
+  max-height: calc(100vh - 88px); max-height: calc(100dvh - 88px); overflow-y: auto;
 }
 .panel-head { display: flex; gap: 0.9rem; align-items: flex-start; margin-bottom: 0.9rem; }
 .panel-head h3 { font-size: 1.45rem; }
@@ -285,6 +289,11 @@ main > section + section { border-top: 1px solid var(--line); }
 .dots .dot.end.now { background: var(--gold); border-color: var(--gold); transform: rotate(45deg) scale(1.2); }
 .step-nav { display: flex; gap: 0.5rem; margin-bottom: 0.6rem; }
 .step-nav > * { flex: 1; }
+/* Back / Next stay on screen however long the step text is: they stick to the bottom of the panel (wide layout,
+   where the panel scrolls inside itself) or of the screen (narrow layout, panel under the figure). The fade above
+   them shows that text runs on underneath. */
+#panel .step-nav { position: sticky; bottom: 0; z-index: 1; padding: 0.5rem 0 max(0.5rem, env(safe-area-inset-bottom)); background: var(--surface); }
+#panel .step-nav::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 0.9rem; background: linear-gradient(color-mix(in srgb, var(--surface) 0%, transparent), var(--surface)); pointer-events: none; }
 .hint { margin: 0.4rem 0 0; font: 0.78rem var(--sans); color: var(--muted); }
 .completed { font: 600 0.95rem var(--sans); color: var(--gold-strong); margin: 0; display: flex; align-items: center; gap: 0.5rem; }
 .check { display: inline-grid; place-items: center; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--gold); color: var(--on-gold); font-size: 0.9rem; }
@@ -429,8 +438,11 @@ th.num, td.num { text-align: right; }
   .exact-grid { grid-template-columns: 1fr; }
   .seeds-wrap { max-width: 340px; }
   .explorer-grid { grid-template-columns: minmax(0, 1fr); }
-  .panel { position: static; }
-  .figure { height: min(92vw, 520px); }
+  .panel { position: static; max-height: none; overflow: visible; }
+  /* The panel sits inside the stage, right under the figure (placePanel in js/app.js). */
+  .figure-wrap > .panel { border: 0; border-top: 1px solid var(--line); border-radius: 0; box-shadow: none; }
+  /* Leave room under the figure for the panel's heading and the step buttons on a short screen (high zoom). */
+  .figure { height: min(92vw, 520px); height: min(92vw, 520px, max(180px, 100vh - 220px)); height: min(92vw, 520px, max(180px, 100svh - 220px)); }
   .site-header nav a:nth-child(n+3) { display: none; }
 }
 @media (max-width: 520px) {
@@ -459,6 +471,10 @@ th.num, td.num { text-align: right; }
 .method-switch button[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); box-shadow: inset 0 0 0 1px var(--gold); }
 .step-nav .play { flex: 1 1 100%; order: 3; }
 .step-nav { flex-wrap: wrap; }
+/* Short screens (high zoom): Play joins Back / Next in one row where it fits, so the sticky row stays small. */
+@media (max-height: 560px) {
+  #panel .step-nav .play { flex: 1 1 auto; order: 0; }
+}
 
 .conv-note { margin: 0.6rem 0 0; max-width: 60ch; line-height: 1.45; }
 /* Angle conventions fold (under the Export row): same side padding as the rows above (0.9rem), a rule and

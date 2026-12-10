@@ -20,7 +20,7 @@ Live on GitHub Pages from `main`. The page has: a phyllotaxis hero (slider, Rese
 Triangular grid ticks and colours, exact numbers in the data (`exactValue`), the precision chart's accuracy lines (`accuracyLevels`), `keepFigureInView()` for the wide layout, wording of the impossibility notes. Details: git log.
 ## Known problems
 - The GeoGebra commands are checked by `tools/ggb-replay.mjs` and against the manual, but have not been pasted into GeoGebra itself.
-- Narrow layout (phone, or zoom of about 250% and up): the step panel sits about 600 px below the figure, so the drawing is off screen while tapping Next. A layout change (panel above the Angle conventions block, or a sticky figure) would fix it.
+- Fixed (Dec 10): in the narrow layout (phone, or high zoom) the step panel now sits right under the figure, and Back / Next stick to the bottom of the screen or panel with long step text.
 - Point labels can overlap where points sit close together (F near the bottom of the circle, B near (0, −10), A's U and T); zoom separates them.
 - The exact-tool figures have no pan or zoom. Math view: step captions still say "upward axis".
 - Pentagram: credited to Johannes Memmer; Freitas 2021's Almada Negreiros pentagram (137.40°) not compared step by step.
