@@ -102,7 +102,7 @@ try {
     const page = await ctx.newPage();
     await page.goto(url);
     const n = await page.evaluate(() => document.querySelectorAll('table tbody tr').length);
-    const visible = await page.locator('table caption', { hasText: 'Most precise constructions' }).count();
+    const visible = await page.locator('table caption', { hasText: 'All constructions' }).count();
     check(visible === 1 && n >= 19, `no JavaScript: static table present (${n} rows)`);
     await ctx.close();
   }
