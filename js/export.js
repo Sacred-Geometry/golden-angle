@@ -216,9 +216,10 @@ export function ggbNames(ids) {
 }
 
 /**
- * GeoGebra input-bar commands for a built construction: one per draw item, in order,
- * then the measured angle and its error against 360° / Φ². Paste them into the Input
- * Bar of GeoGebra Classic or the Calculator Suite.
+ * GeoGebra commands for a built construction: one per draw item, in order, then the
+ * measured angle and its error against 360° / Φ². GeoGebra's input takes one command per
+ * row and drops the line breaks of a pasted block, so the page copies them wrapped in one
+ * Execute command (geogebraScript below) rather than as separate lines.
  */
 export function geogebraCommands(c) {
   const names = ggbNames([...c.objects.keys()]);
@@ -302,4 +303,14 @@ export function geogebraCommands(c) {
   lines.push('golden = 360° / ((1 + sqrt(5)) / 2)^2');
   lines.push('angleError = angleDrawn - golden');
   return lines;
+}
+
+/**
+ * The commands as one line, Execute({"…", "…"}), which GeoGebra's Input Bar (Classic,
+ * Graphing, Geometry, Calculator Suite) runs in order after one paste and Enter.
+ */
+export function geogebraScript(c) {
+  const lines = geogebraCommands(c);
+  for (const l of lines) if (l.includes('"')) throw new Error(`A GeoGebra command holds a double quote: ${l}`);
+  return `Execute({${lines.map((l) => `"${l}"`).join(', ')}})`;
 }

@@ -48,7 +48,20 @@ function meetings(a, b) {
   return [{ x: a.p.x + t * a.d.x, y: a.p.y + t * a.d.y }];
 }
 
-export function replay(lines) {
+/** The commands inside one Execute({"…", "…"}) line, in order. */
+export function unpackExecute(script) {
+  const m = /^Execute\(\{(.*)\}\)$/.exec(script);
+  if (!m) throw new Error(`Not an Execute command: ${script.slice(0, 40)}…`);
+  const out = [];
+  const re = /\s*"([^"]*)"\s*(,|$)/y;
+  let hit;
+  while (re.lastIndex < m[1].length && (hit = re.exec(m[1]))) out.push(hit[1]);
+  if (re.lastIndex !== m[1].length) throw new Error('Execute list is not a list of quoted texts.');
+  return out;
+}
+
+export function replay(input) {
+  const lines = typeof input === 'string' ? unpackExecute(input) : input;
   const env = new Map();
   env.set('pi', Math.PI);
   const ev = (src) => {

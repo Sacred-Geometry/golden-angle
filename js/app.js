@@ -10,7 +10,7 @@ import { initCalipers, drawGoldenCircle } from './calipers.js';
 import { initExact } from './exact.js';
 import { initStaged } from './staged.js';
 import { initBisection } from './bisection.js';
-import { svgDocument, geogebraCommands } from './export.js';
+import { svgDocument, geogebraCommands, geogebraScript } from './export.js';
 
 const $ = (sel) => document.querySelector(sel);
 const esc = (s) => String(s).replace(/[&<>"]/g, (ch) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
@@ -498,6 +498,6 @@ $('#export-svg').addEventListener('click', async () => {
 });
 $('#export-ggb').addEventListener('click', async () => {
   if (!state.current) return;
-  const lines = geogebraCommands(view());
-  exportStatus(await copyText(lines.join('\n')) ? `Copied ${lines.length} commands. Paste them into GeoGebra's input bar.` : 'Could not copy. Your browser blocked the clipboard.');
+  const n = geogebraCommands(view()).length;
+  exportStatus(await copyText(geogebraScript(view())) ? `Copied one Execute command that runs ${n} steps. In GeoGebra, paste it into a single input row and press Enter.` : 'Could not copy. Your browser blocked the clipboard.');
 });
