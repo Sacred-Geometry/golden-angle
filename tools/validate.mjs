@@ -10,7 +10,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { buildConstruction, scaleEntry, exactValue, GOLDEN_ANGLE, fmtSci, minus } from '../js/geometry.js';
+import { buildConstruction, scaleEntry, alternativeEntries, exactValue, GOLDEN_ANGLE, fmtSci, minus } from '../js/geometry.js';
 import { DRAWINGS } from '../js/exact-drawings.js';
 import { stages } from '../js/staged.js';
 import { svgDocument, geogebraCommands } from '../js/export.js';
@@ -73,6 +73,34 @@ for (const entry of data.constructions || []) {
         if (!svg.startsWith('<svg ') || !svg.endsWith('</svg>') || /NaN|undefined|Infinity/.test(svg)) problems.push(`Construction ${name}: the ${tag}SVG export has a bad number.`);
       } catch (err) {
         problems.push(`Construction ${name}: ${tag}export failed: ${err.message}`);
+      }
+    }
+    // Other methods of the same construction: each must build, meet its own \"expected\" value, draw the same
+    // angle as the main drawing, and export cleanly.
+    for (const alt of alternativeEntries(entry)) {
+      const aname = `${name} (method \"${alt.method}\")`;
+      const a = buildConstruction(alt);
+      const aexp = alt.expected && alt.expected.angle;
+      if (typeof aexp === 'number') {
+        const tol = alt.expected.tolerance ?? DEFAULT_TOLERANCE;
+        if (Math.abs(a.result.angle - aexp) > tol) problems.push(`Construction ${aname}: computed angle ${a.result.angle.toFixed(10)}° but \"expected\" says ${aexp}° (tolerance ${tol}°).`);
+      }
+      if (Math.abs(a.result.angle - c.result.angle) > 1e-9) {
+        problems.push(`Construction ${aname}: draws ${a.result.angle.toFixed(10)}° but the main drawing gives ${c.result.angle.toFixed(10)}°. A method that draws a different angle is a different construction.`);
+      }
+      const ar = a.result;
+      const aL = Math.max(Math.hypot(ar.from.x - ar.vertex.x, ar.from.y - ar.vertex.y), Math.hypot(ar.to.x - ar.vertex.x, ar.to.y - ar.vertex.y));
+      if (separationLevel(lensModel(ar, aL), 300) === null) problems.push(`Construction ${aname}: the precision lens cannot separate the two rays within ×10^${MAX_LEVEL}.`);
+      for (const [tag, cc] of [['', a], ['×10 ', (() => { const b = scaleEntry(alt); return b && buildConstruction(b); })()]]) {
+        if (!cc) continue;
+        try {
+          const got = replay(geogebraCommands(cc)).get('angleDrawn');
+          if (Math.abs(got - cc.result.angle) > 1e-9) problems.push(`Construction ${aname}: the ${tag}GeoGebra commands give ${got.toFixed(10)}° but the page gives ${cc.result.angle.toFixed(10)}°.`);
+          const svg = svgDocument(cc);
+          if (!svg.startsWith('<svg ') || !svg.endsWith('</svg>') || /NaN|undefined|Infinity/.test(svg)) problems.push(`Construction ${aname}: the ${tag}SVG export has a bad number.`);
+        } catch (err) {
+          problems.push(`Construction ${aname}: ${tag}export failed: ${err.message}`);
+        }
       }
     }
     const big = scaleEntry(entry);

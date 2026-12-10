@@ -441,6 +441,10 @@ th.num, td.num { text-align: right; }
 .switch { display: flex; align-items: flex-start; gap: 0.5rem; margin: 0.6rem 0 0; font: 0.88rem/1.35 var(--sans); cursor: pointer; }
 .switch input { width: 1.15rem; height: 1.15rem; margin: 0.1rem 0 0; accent-color: var(--gold); flex: none; }
 .panel .switch, #panel .switch { margin: 0 0 0.8rem; }
+/* Method switch: a construction that can be drawn more than one way (data field "alternatives"). */
+.method-switch { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1rem; }
+.method-switch button { flex: 1 1 auto; padding: 0.55em 0.9em; font-size: 0.85rem; line-height: 1.25; text-align: center; }
+.method-switch button[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); box-shadow: inset 0 0 0 1px var(--gold); }
 .step-nav .play { flex: 1 1 100%; order: 3; }
 .step-nav { flex-wrap: wrap; }
 

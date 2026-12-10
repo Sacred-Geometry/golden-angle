@@ -1,7 +1,7 @@
 // Page controller: loads data/constructions.json, builds the picker, the
 // figure, the info panel with its step player, and the precision ladder.
 
-import { buildConstruction, scaleEntry, GOLDEN_ANGLE, fmtSci, fmtAccuracy, fmtDistance, minus } from './geometry.js';
+import { buildConstruction, scaleEntry, alternativeEntries, GOLDEN_ANGLE, fmtSci, fmtAccuracy, fmtDistance, minus } from './geometry.js';
 import { Figure } from './figure.js';
 import { Ladder } from './ladder.js';
 import { Lens } from './lens.js';
@@ -18,6 +18,7 @@ const state = {
   list: [],
   current: null,
   big: false, // show the ×10 drawing where a construction has one
+  method: 0, // which way of drawing the open construction (0 = its main drawing); see c.methods
   playing: false,
   timer: null,
   math: false, // counterclockwise from +x
@@ -68,6 +69,16 @@ async function load() {
       const c = buildConstruction(entry);
       const big = scaleEntry(entry);
       if (big) c.big = buildConstruction(big);
+      // Other ways to draw it ("alternatives"): c.methods lists every build, the main drawing first.
+      const alts = alternativeEntries(entry);
+      if (alts.length) {
+        c.methods = [c, ...alts.map((a) => {
+          const m = buildConstruction(a);
+          const mb = scaleEntry(a);
+          if (mb) m.big = buildConstruction(mb);
+          return m;
+        })];
+      }
       state.list.push(c);
     } catch (err) { broken.push(err.message); console.error(err); }
   }
@@ -85,7 +96,12 @@ async function load() {
     c.rank = seen.get(key);
     c.rankOf = sizes.get(key);
   });
-  state.list.forEach((c) => { if (c.big) { c.big.rank = c.rank; c.big.rankOf = c.rankOf; } });
+  state.list.forEach((c) => {
+    for (const m of c.methods || [c]) {
+      m.rank = c.rank; m.rankOf = c.rankOf;
+      if (m.big) { m.big.rank = c.rank; m.big.rankOf = c.rankOf; }
+    }
+  });
 
   if (broken.length) {
     const box = $('#data-errors');
@@ -153,6 +169,7 @@ function select(id, { updateHash = true } = {}) {
   if (!c) return;
   stopPlay();
   state.current = c;
+  state.method = 0;
   state.step = null;
   document.querySelectorAll('.pick').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
   if (updateHash) history.replaceState(null, '', `#${encodeURIComponent(id)}`);
@@ -165,7 +182,7 @@ function select(id, { updateHash = true } = {}) {
 
 /** The lens belongs to the finished figure: it opens when a construction is shown or completed. */
 function showLens() {
-  lens.set(state.current, figure.resultRays().L);
+  lens.set(methodBuild(), figure.resultRays().L);
 }
 
 // ---------- panel ----------
@@ -179,8 +196,35 @@ function tier(err) {
   return ['coarse', 'Visible in a careful drawing'];
 }
 
-/** What is drawn now: the unit drawing, or the ×10 one when it is on and the construction has it. */
-function view() { return state.big && state.current.big ? state.current.big : state.current; }
+/** The build for the open way of drawing: the construction itself, or the chosen one of its other methods. */
+function methodBuild() { return state.current.methods?.[state.method] || state.current; }
+
+/** What is drawn now: the open method's unit drawing, or its ×10 one when that is on and it has one. */
+function view() { const m = methodBuild(); return state.big && m.big ? m.big : m; }
+
+/** Name for screen readers: the construction, and its method when it has more than one. */
+const fullName = (c) => (state.current.methods ? `${c.name}, ${c.method}` : c.name);
+
+/** One button per way of drawing the open construction; nothing when it has only one. */
+function methodSwitch() {
+  const ms = state.current.methods;
+  if (!ms) return '';
+  return `<div class="method-switch" role="group" aria-label="Method of construction">${ms.map((m, i) =>
+    `<button type="button" class="secondary" data-method="${i}" aria-pressed="${i === state.method}">${esc(m.method)}</button>`).join('')}</div>`;
+}
+function bindMethodSwitch() {
+  document.querySelectorAll('#panel .method-switch button').forEach((b) => b.addEventListener('click', () => {
+    const i = Number(b.dataset.method);
+    if (i === state.method) return;
+    const wasDone = state.step !== null && state.step >= view().steps.length;
+    stopPlay();
+    state.method = i;
+    figure.set(view());
+    if (state.step === null) showOverview(false);
+    else { state.step = null; goStep(wasDone ? view().steps.length : 0, { quiet: true }); } // the methods have different steps
+    document.querySelector('#panel .method-switch [aria-pressed="true"]')?.focus({ preventScroll: true });
+  }));
+}
 
 const BIG_SWITCH = '<label class="switch"><input type="checkbox" id="x10"> <span>Draw at ×10 for paper</span></label>';
 function bindBigSwitch() {
@@ -203,7 +247,7 @@ function showOverview(animate) {
   const [tierClass, tierText] = tier(r.error);
   figure.show(c.steps.length, true, animate);
   showLens();
-  $('#figure').setAttribute('aria-label', `${c.name}: finished construction, angle ${r.angle.toFixed(7)} degrees.`);
+  $('#figure').setAttribute('aria-label', `${fullName(c)}: finished construction, angle ${r.angle.toFixed(7)} degrees.`);
   $('#panel').innerHTML = `
     <div class="panel-head">
       <span class="badge large">${esc(c.label)}</span>
@@ -213,6 +257,7 @@ function showOverview(animate) {
         ${c.formula ? `<p class="formula">${esc(c.formula)}</p>` : ''}
       </div>
     </div>
+    ${methodSwitch()}
     <p class="summary">${esc(c.summary)}</p>
     <dl class="stats">
       <div><dt>Angle drawn</dt><dd class="num">${r.angle.toFixed(7)}°</dd></div>
@@ -224,12 +269,13 @@ function showOverview(animate) {
       <div><dt>Steps</dt><dd>${c.steps.length}</dd></div>
     </dl>
     <p class="tier tier-${tierClass}">${tierText}</p>
-    ${state.current.big ? BIG_SWITCH : ''}
+    ${methodBuild().big ? BIG_SWITCH : ''}
     <button type="button" class="primary" id="start-steps">See steps to construct <span aria-hidden="true">→</span></button>
     ${c.notes?.length ? `<details class="notes"><summary>Why it works</summary>${c.notes.map((n) => `<p>${esc(n)}</p>`).join('')}</details>` : ''}
     <p class="credit">${esc(c.credit)}</p>`;
   $('#start-steps').addEventListener('click', (e) => goStep(0, { from: e.currentTarget }));
   bindBigSwitch();
+  bindMethodSwitch();
 }
 
 // ---------- Play ----------
@@ -307,9 +353,10 @@ function goStep(i, { auto = false, quiet = false, from = null } = {}) {
     + `<button type="button" class="dot end${done ? ' now' : ''}" data-step="${n}" aria-label="Completed"></button>`;
 
   if (!done) {
-    $('#figure').setAttribute('aria-label', `${c.name}, step ${i + 1} of ${n}: ${c.steps[i].caption}`);
+    $('#figure').setAttribute('aria-label', `${fullName(c)}, step ${i + 1} of ${n}: ${c.steps[i].caption}`);
     $('#panel').innerHTML = `
       <div class="panel-head compact"><span class="badge">${esc(c.label)}</span><h3>${esc(c.name)}</h3></div>
+      ${methodSwitch()}
       <p class="eyebrow">Step ${i + 1} of ${n}</p>
       <p class="step-text" aria-live="polite">${esc(c.steps[i].caption)}</p>
       <div class="dots">${dots}</div>
@@ -318,7 +365,7 @@ function goStep(i, { auto = false, quiet = false, from = null } = {}) {
         <button type="button" class="primary" id="next">${i === n - 1 ? 'Complete' : 'Next'} <span aria-hidden="true">→</span></button>
         <button type="button" class="secondary play" id="play" aria-pressed="false">${PLAY_LABEL}</button>
       </div>
-      ${c.big || state.current.big ? BIG_SWITCH : ''}
+      ${methodBuild().big ? BIG_SWITCH : ''}
       <button type="button" class="link" id="exit">Show the finished construction</button>
       <p class="hint">Tip: use the ← → keys; P plays or pauses.</p>`;
     $('#next').addEventListener('click', () => goStep(i + 1));
@@ -326,14 +373,16 @@ function goStep(i, { auto = false, quiet = false, from = null } = {}) {
     $('#exit').addEventListener('click', () => { state.step = null; showOverview(false); });
     $('#play').addEventListener('click', togglePlay);
     bindBigSwitch();
+    bindMethodSwitch();
     if (state.playing) { $('#play').setAttribute('aria-pressed', 'true'); $('#play').innerHTML = PAUSE_LABEL; schedule(); $('#play').focus({ preventScroll: true }); }
     else $('#next').focus({ preventScroll: true });
   } else {
     stopPlay();
     const r = c.result;
-    $('#figure').setAttribute('aria-label', `${c.name}: completed, angle ${r.angle.toFixed(7)} degrees.`);
+    $('#figure').setAttribute('aria-label', `${fullName(c)}: completed, angle ${r.angle.toFixed(7)} degrees.`);
     $('#panel').innerHTML = `
       <div class="panel-head compact"><span class="badge">${esc(c.label)}</span><h3>${esc(c.name)}</h3></div>
+      ${methodSwitch()}
       <p class="completed" aria-live="polite"><span class="check" aria-hidden="true">✓</span> Completed</p>
       <p class="big-angle num">${r.angle.toFixed(7)}°</p>
       <p class="compare">Golden angle <span class="num">${GOLDEN_ANGLE.toFixed(7)}°</span><br>
@@ -345,9 +394,10 @@ function goStep(i, { auto = false, quiet = false, from = null } = {}) {
         <button type="button" class="primary" id="done">Done</button>
         <button type="button" class="secondary play" id="play" aria-pressed="false">${PLAY_LABEL}</button>
       </div>
-      ${state.current.big ? BIG_SWITCH : ''}`;
+      ${methodBuild().big ? BIG_SWITCH : ''}`;
     $('#play').addEventListener('click', () => { state.step = null; startPlay(); });
     bindBigSwitch();
+    bindMethodSwitch();
     $('#back').addEventListener('click', () => goStep(n - 1));
     $('#replay').addEventListener('click', () => { state.step = null; goStep(0); });
     $('#done').addEventListener('click', () => { state.step = null; showOverview(false); });
@@ -420,7 +470,7 @@ function buildPrintSheet() {
   if (!c) return;
   const r = c.result;
   $('#print-sheet').innerHTML = `
-    <h1>${esc(c.label)} · ${esc(c.name)}</h1>
+    <h1>${esc(c.label)} · ${esc(c.name)}${state.current.methods ? ` (${esc(c.method)})` : ''}</h1>
     <p class="ps-sub">Golden Angle: ${state.current.group ? `${esc(state.current.group)} · ` : 'rank '}${state.current.rank} of ${state.current.rankOf}${c.formula ? ` · ${esc(c.formula)}` : ''}</p>
     <div class="ps-figure">${svgDocument(c)}</div>
     <dl>

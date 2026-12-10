@@ -143,6 +143,30 @@ An entry can add a `scaled` block, which gives the page a "Draw at ×10 for pape
 
 The page multiplies every `at`, `radius` and line `x`/`y` by `factor` (exact text stays exact: `"√3/2"` becomes `"10 * (√3/2)"`). `steps` gives one caption per step with the scaled numbers (same count as `steps`; omit it to keep the originals). `grid` and `notes` are optional overrides. The validator builds the scaled drawing and checks that it gives the same angle.
 
+### Optional second method
+
+A construction that can be drawn in more than one way keeps both in one entry. The entry names its own drawing with
+`method`, and `alternatives` lists the other ways. The card then shows one button per method above the summary, in the
+overview, while stepping and on the Completed card.
+
+```json
+"method": "Pentagram, as submitted",
+"alternatives": [
+  { "method": "Shortcut: a √5 height",
+    "formula": "…", "summary": "…", "grid": 20, "tools": "2 circles, 1 line",
+    "credit": "…", "notes": ["…"],
+    "expected": { "angle": 137.3975360045 },
+    "result": { "vertex": "O", "from": "D", "to": "P" },
+    "steps": [ { "text": "…", "draw": [ … ] } ] }
+]
+```
+
+- Each alternative needs its own `method` name (different from the others), `steps` and `result`: its points have their own names.
+- Anything else it leaves out (`formula`, `summary`, `grid`, `tools`, `credit`, `notes`, `expected`) is the entry's. An alternative can have its own `scaled` block; the main drawing's `scaled` block is not inherited.
+- Every method must draw the **same angle** (within 10⁻⁹°). A way of drawing a different angle is a different construction: give it its own entry. The validator checks this, and builds, exports and lens-checks every method.
+- Rank, name, badge, chart dot and `#id` link belong to the entry, so all methods share them. The chosen method is not part of the page link.
+- Keep point names the same across methods where they mean the same thing (O, D, P above), so the final angle reads alike.
+
 ### Caption placeholders
 
 | Placeholder | Becomes |

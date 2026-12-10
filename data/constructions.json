@@ -807,6 +807,7 @@
       "label": "P3",
       "group": "Earlier drawings",
       "name": "Pentagram",
+      "method": "Pentagram, as submitted",
       "formula": "compass about the top vertex through an inner point",
       "summary": "Draw a pentagram in its circle. A compass centred on the top vertex and opened to an inner crossing lands on the circle at an angle about 0.11° short of the golden angle.",
       "grid": 10,
@@ -875,6 +876,62 @@
           "draw": [
             {"segment": "OD", "from": "O", "to": "D"},
             {"segment": "OP", "from": "O", "to": "P"}
+          ]
+        }
+      ],
+      "alternatives": [
+        {
+          "method": "Shortcut: a √5 height",
+          "formula": "P lies on Γ at height 10√5 − 15 above O",
+          "summary": "The same point P without drawing the pentagon. In the pentagram drawing the chord TP is the pentagon’s side divided by Φ, which is 10 · tan 36°. That puts P on the circle at height 10√5 − 15, so one compass opening between two grid points, one swing and one horizontal line are enough.",
+          "grid": 20,
+          "tools": "2 circles, 1 line",
+          "credit": "The pentagram drawing is credited under the first method. This shortcut was worked out for this page by Claude (December 2026) from that drawing, and lands on the same point P.",
+          "notes": [
+            "Why it works: in the pentagram drawing TP equals TI, and TI is the pentagon’s side divided by Φ. For a circle of radius R that is R · tan 36° = R√(5 − 2√5) ≈ 0.7265 R.",
+            "A point of Γ at height h above O is at angle θ from the upward ray with cos θ = h / R, and its chord from T has length R√(2 − 2 cos θ). Setting that equal to R√(5 − 2√5) gives h = R(√5 − 3/2), which is 10√5 − 15 ≈ 7.3607 for R = 10.",
+            "Both methods give 137.3975360°, about 0.11° short of G. This is a shorter way to the same point, not a closer angle."
+          ],
+          "expected": {"angle": 137.3975360045},
+          "result": {"vertex": "O", "from": "D", "to": "P"},
+          "steps": [
+            {
+              "text": "Draw the circle Γ with centre O and radius 10. Mark D = (0, −10) at the bottom.",
+              "draw": [
+                {"circle": "Γ", "center": "O", "radius": 10},
+                {"point": "D", "at": [0, -10], "labelAt": "se"}
+              ]
+            },
+            {
+              "text": "Mark K = (0, −15) on the downward axis, below the circle. Put the compass point on O and open it to the grid point S = (10, 20); the opening is 10√5 ≈ {len:O,S}.",
+              "draw": [
+                {"point": "K", "at": [0, -15], "labelAt": "sw"},
+                {"point": "S", "at": [10, 20], "labelAt": "se"},
+                {"segment": "OS", "from": "O", "to": "S", "style": "compass"}
+              ]
+            },
+            {
+              "text": "Keeping that opening, put the point on K and swing an arc up across the vertical axis. It lands at L = (0, 10√5 − 15) ≈ {L}.",
+              "draw": [
+                {"line": "axis", "x": 0, "style": "hidden"},
+                {"circle": "κ", "center": "K", "compass": ["O", "S"], "arc": {"around": "L", "sweep": 70}},
+                {"point": "L", "on": ["κ", "axis"], "pick": "upper", "labelAt": "ne"}
+              ]
+            },
+            {
+              "text": "Draw the horizontal line through L. It meets Γ on the left at P ≈ {P}.",
+              "draw": [
+                {"line": "h", "through": "L", "dir": "horizontal"},
+                {"point": "P", "on": ["h", "Γ"], "pick": "left", "labelAt": "nw"}
+              ]
+            },
+            {
+              "text": "Draw OD and OP. As in the pentagram drawing, the angle from OD, clockwise, to OP is the golden angle minus about 0.11°.",
+              "draw": [
+                {"segment": "OD", "from": "O", "to": "D"},
+                {"segment": "OP", "from": "O", "to": "P"}
+              ]
+            }
           ]
         }
       ]

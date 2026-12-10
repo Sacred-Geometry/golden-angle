@@ -193,6 +193,36 @@ export function scaleEntry(entry) {
 
 
 /**
+ * Other ways to draw the same construction, from the entry's optional "alternatives" list.
+ * The entry's own "method" names its main drawing; each alternative has its own "method" name, "steps" and
+ * "result" (its points have their own names) and may replace any other field (formula, summary, grid, tools,
+ * credit, notes, expected, scaled). What it leaves out is the entry's. Every method must draw the same angle;
+ * a way of drawing a different angle is a different construction. Returns one complete entry per alternative
+ * ([] when the entry has none), each ready for buildConstruction().
+ */
+export function alternativeEntries(entry) {
+  const alts = entry && entry.alternatives;
+  if (alts === undefined) return [];
+  const id = entry.id;
+  if (!Array.isArray(alts) || alts.length === 0) throw new ConstructionError(`Construction "${id}": "alternatives" must be a list with at least one item.`);
+  if (typeof entry.method !== 'string' || !entry.method.trim()) throw new ConstructionError(`Construction "${id}": "method" (the name of its main drawing) is needed when there are "alternatives".`);
+  const { alternatives, scaled, method, ...base } = entry; // the ×10 drawing belongs to the main drawing only
+  const names = new Set([method]);
+  return alts.map((a, i) => {
+    const ctx = `Construction "${id}", alternative ${i + 1}`;
+    if (!a || typeof a !== 'object') throw new ConstructionError(`${ctx}: is not an object.`);
+    if (typeof a.method !== 'string' || !a.method.trim()) throw new ConstructionError(`${ctx}: needs a "method" name.`);
+    if (names.has(a.method)) throw new ConstructionError(`${ctx}: the method name "${a.method}" is already used.`);
+    names.add(a.method);
+    if (!Array.isArray(a.steps) || a.steps.length === 0) throw new ConstructionError(`${ctx} ("${a.method}") has no "steps".`);
+    if (!a.result) throw new ConstructionError(`${ctx} ("${a.method}") needs its own "result".`);
+    if (a.alternatives !== undefined) throw new ConstructionError(`${ctx} ("${a.method}") cannot have "alternatives" of its own.`);
+    return { ...base, ...a };
+  });
+}
+
+
+/**
  * Build one construction from its JSON entry.
  * Returns { ...entry, steps: [{ text, caption, elements }], objects, result }.
  * Throws ConstructionError with a readable message if the data is wrong.
