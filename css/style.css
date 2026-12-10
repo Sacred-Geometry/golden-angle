@@ -489,7 +489,7 @@ th.num, td.num { text-align: right; }
   .print-sheet .ps-foot { margin-top: 5mm; font-size: 9pt; color: #444; border-top: 0.3mm solid #bbb; padding-top: 2mm; }
 }
 
-/* Collapsible text blocks (packing section). */
+/* Collapsible text blocks (packing, trisecting in stages, repeated bisection). */
 .fold > summary { cursor: pointer; font: 600 0.88rem var(--sans); color: var(--gold-strong); }
 .fold > summary .fold-close, .fold[open] > summary .fold-open { display: none; }
 .fold[open] > summary .fold-close { display: inline; }

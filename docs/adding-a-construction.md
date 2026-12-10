@@ -143,10 +143,10 @@ An entry can add a `scaled` block, which gives the page a "Draw at ×10 for pape
 
 The page multiplies every `at`, `radius` and line `x`/`y` by `factor` (exact text stays exact: `"√3/2"` becomes `"10 * (√3/2)"`). `steps` gives one caption per step with the scaled numbers (same count as `steps`; omit it to keep the originals). `grid` and `notes` are optional overrides. The validator builds the scaled drawing and checks that it gives the same angle.
 
-### Optional second method
+### Optional second (or third) method
 
 A construction that can be drawn in more than one way keeps both in one entry. The entry names its own drawing with
-`method`, and `alternatives` lists the other ways. The card then shows one button per method above the summary, in the
+`method`, and `alternatives` lists the other ways (one or more; the pentagram P3 has three methods). The card then shows one button per method above the summary, in the
 overview, while stepping and on the Completed card.
 
 ```json

@@ -30,7 +30,7 @@
     "isAccessibleForFree": true,
     "learningResourceType": "Interactive drawing",
     "author": { "@type": "Person", "name": "Giacomo Aureo" },
-    "isPartOf": { "@type": "WebSite", "name": "Sacred Geometry", "url": "https://github.com/Sacred-Geometry" },
+    "isPartOf": { "@type": "WebSite", "name": "Sacred Geometry", "url": "https://sacred-geometry.github.io/golden-section/" },
     "about": { "@type": "Thing", "name": "Golden angle" },
     "image": "https://sacred-geometry.github.io/golden-angle/og-image.png",
     "sameAs": "https://github.com/Sacred-Geometry/golden-angle"
@@ -269,7 +269,9 @@
       </div>
       <div class="prose">
         <p>A published paper says no. In <a href="https://arxiv.org/abs/2101.10818" target="_blank" rel="noopener">“The Golden Angle is not Constructible”</a> (2021, posted on arXiv), Pedro J. Freitas argues as follows. Every angle θ that compass and straightedge can draw has a cosine built from whole numbers using +, −, ×, ÷ and square roots, so e<sup>iθ</sup> is an algebraic number. Write G in radians, G = π(3 − √5). Then e<sup>iG</sup> = e<sup>iπ(3 − √5)</sup> = (−1)<sup>3 − √5</sup>. The exponent 3 − √5 is irrational and algebraic, so by the Gelfond–Schneider theorem e<sup>iG</sup> is transcendental, and G could not be drawn exactly. The paper also discusses the Portuguese artist Almada Negreiros’s pentagram-based approximation of about 137.40°, an error of 0.08%.</p>
-        <p class="aside">We report this as the paper’s claim; it has not been checked independently here. The steps are short enough to follow: the exponent 3 − √5 is algebraic and irrational, so Gelfond–Schneider applies. On the paper’s argument, combining several constructions would not change this, since intersecting their lines and circles gives constructible numbers again. Tools beyond compass and straightedge, such as the three below, can reach G exactly in principle.</p>
+        <p class="aside">We report this as the paper’s claim; it has not been checked independently here. The steps are short enough to follow: the exponent 3 − √5 is algebraic and irrational, so Gelfond–Schneider applies. The claim concerns the ideal compass-and-straightedge procedure, not drawings. On the paper’s argument, combining several constructions would not change this, since intersecting their lines and circles gives constructible numbers again.</p>
+        <p class="aside">On paper every drawing carries some error, these constructions included, so at the drawing board the question is how close, not whether exact. Tracing is a fair method when the source is already exact, or close enough: a printed clock dial or one of the tools below carries its precision across. A skilled hand and eye may draw G freehand or with a straightedge as closely as a construction, and chance could land on it too, say three darts on a wall, however unlikely; the paper’s argument says nothing against that. Tools beyond compass and straightedge, such as the three below, can reach G exactly in principle.</p>
+        <p class="aside">Trades meet the same problem. Where G’s ray crosses a square grid, its slope tan G is, on the paper’s argument, transcendental, so the ray passes between grid points; whole-number pairs such as (131, −143) come as close as needed (L1 to L6 in <a href="#explorer">the explorer</a>). Carpenters set angles as rise and run on a <a href="https://chestofbooks.com/home-improvement/woodworking/Ira-S-Griffith/Carpentry/44-Translating-Framing-Problems-From-Protractor-To-Framing.html" target="_blank" rel="noopener">framing square</a>, machinists as a gauge-block height on a <a href="https://en.wikipedia.org/wiki/Sine_bar" target="_blank" rel="noopener">sine bar</a>, clockmakers chose gear teeth the same way (<a href="https://www.ams.org/featurecolumn/archive/stern-brocot.html" target="_blank" rel="noopener">Brocot, 1861</a>), and plotters pick the nearest grid points along a line (<a href="https://xlinux.nist.gov/dads/HTML/bresenham.html" target="_blank" rel="noopener">Bresenham, 1965</a>). Each meets a tolerance rather than an exact value.</p>
         <p>By the same reasoning, the paper’s argument would also cover origami and marked-ruler (neusis) constructions, which solve cubic and quartic equations and so reach only algebraic values.</p>
       </div>
 
@@ -286,18 +288,24 @@
       </div>
 
       <h3 class="subhead">Trisecting in stages: close, but not exact</h3>
+      <details class="fold">
+        <summary><span class="fold-open">Click to expand</span><span class="fold-close">Click to hide</span></summary>
       <div class="prose">
         <p>A trisector (origami, a marked ruler or a tomahawk) splits any angle into three equal parts. Used again and again, together with bisecting, it reaches every angle of 360° × m / (2<sup>a</sup>·3<sup>b</sup>), and these fractions come as close to G as you like. On the paper’s argument they would not reach it: each trisection solves a cubic, so every angle stays algebraic, and the argument above applies again. The table shows the nearest fraction for a few denominators.</p>
         <p>Compass and straightedge alone can’t trisect a general angle (Wantzel, 1837), and by the same theory they can’t draw 137.5° (55/144 of a turn) exactly: the whole-degree angles they draw are the multiples of 3°, such as 135° and 138°, and halving gets closer to 137.5° without landing on it. Each stage also adds drawing error, so the deeper rows are limits on paper, not on a real sheet.</p>
       </div>
       <div id="staged" class="staged-wrap"></div>
+      </details>
 
       <h3 class="subhead">Repeated bisection: how close halving gets</h3>
+      <details class="fold">
+        <summary><span class="fold-open">Click to expand</span><span class="fold-close">Click to hide</span></summary>
       <div class="prose">
         <p>Compass and straightedge can bisect any angle, so starting from 180° and halving n times gives the step 180°/2<sup>n</sup>, and every multiple of it can be drawn. The multiple nearest to G is never more than half a step away, so the error is at most 90°/2<sup>n</sup>. Each extra bisection halves that bound, which is about 0.3 decimal digits of accuracy per step. With 32 bisections the best multiple is 3281063053 × 180°/2<sup>32</sup> = 137.507764049806°, about 2×10<sup>−10</sup>° from G. Since G is irrational, no n lands on it exactly.</p>
         <p class="aside">This is our own arithmetic, not a claim from a source. It describes ideal bisections: drawing 32 of them, and then the multiple, would add far more error than the gap it closes. Nothing here enters the ranking, because the angle is found by arithmetic on 180°/2<sup>n</sup>, not by a short construction.</p>
       </div>
       <div id="bisection" class="staged-wrap"></div>
+      </details>
     </section>
 
     <section id="contribute" class="contribute" aria-labelledby="contribute-title">
@@ -314,7 +322,7 @@
   </main>
 
   <footer class="site-footer">
-    <p>By Giacomo Aureo. Part of <a href="https://github.com/Sacred-Geometry" target="_blank" rel="noopener">Sacred Geometry</a>. Sibling page: <a href="https://sacred-geometry.github.io/nine-square/" target="_blank" rel="noopener">Nine Square</a>. Source on <a href="https://github.com/Sacred-Geometry/golden-angle" target="_blank" rel="noopener">GitHub</a>.</p>
+    <p>By Giacomo Aureo. Part of <a href="https://sacred-geometry.github.io/golden-section/" target="_blank" rel="noopener">Sacred Geometry</a>. Sibling page: <a href="https://sacred-geometry.github.io/nine-square/" target="_blank" rel="noopener">Nine Square</a>. Source on <a href="https://github.com/Sacred-Geometry/golden-angle" target="_blank" rel="noopener">GitHub</a>.</p>
     <p class="muted small">Notation: Φ = 1.618…, φ = 0.618…. Constructions A, B, C and E came from a computer search in this project; no earlier published source was found for A, B or C. Errors are computed in double precision from each construction’s geometry.</p>
   </footer>
 
