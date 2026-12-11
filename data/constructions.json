@@ -1105,6 +1105,150 @@
       ]
     },
     {
+      "id": "root-five-plus-root-two",
+      "label": "L",
+      "name": "Slope (√5 + √2) / 4",
+      "formula": "tan(180° − G) ≈ (√5 + √2) / 4",
+      "summary": "Scale by 4: the ray goes to (√5 + √2, −4). Two circles add √5 and √2 along the axis; two grid lines finish it. About 0.11° too large.",
+      "grid": 5,
+      "tools": "2 circles, 2 lines",
+      "credit": "Suggested in a second outside Gemini reading of this page (December 2026), which gave a 4-way division and an angle of 137.642°; the one-step version here and its angle were redrawn and recomputed by this page’s engine.",
+      "notes": [
+        "tan(180° − G) = 0.916082…, and (√5 + √2)/4 = 0.912570…, so the ray is about 0.110° (395 arcseconds) from G.",
+        "No division is needed: with a drop of 4 the run is the sum √5 + √2 itself. √5 is the diagonal of the 1 × 2 rectangle and √2 the diagonal of the unit square, and the compass adds them along the axis."
+      ],
+      "expected": {
+        "angle": 137.6173483717
+      },
+      "result": {
+        "vertex": "O",
+        "from": "U",
+        "to": "Q"
+      },
+      "steps": [
+        {
+          "text": "Mark U = (0, 4) and the grid point E = (1, 2). Draw the circle Γ with centre O through E. Its radius is √5 ≈ {len:O,E}.",
+          "draw": [
+            {
+              "point": "U",
+              "at": [
+                0,
+                4
+              ],
+              "labelAt": "w"
+            },
+            {
+              "point": "E",
+              "at": [
+                1,
+                2
+              ],
+              "labelAt": "nw"
+            },
+            {
+              "circle": "Γ",
+              "center": "O",
+              "through": "E",
+              "style": "compass"
+            }
+          ]
+        },
+        {
+          "text": "Γ cuts the horizontal axis on the right at S = (√5, 0) ≈ {S}.",
+          "draw": [
+            {
+              "line": "axis",
+              "y": 0,
+              "style": "light"
+            },
+            {
+              "point": "S",
+              "on": [
+                "Γ",
+                "axis"
+              ],
+              "pick": "right",
+              "labelAt": "s"
+            }
+          ]
+        },
+        {
+          "text": "Mark the grid point F = (1, 1). The compass opening from O to F is √2 ≈ {len:O,F}.",
+          "draw": [
+            {
+              "point": "F",
+              "at": [
+                1,
+                1
+              ],
+              "labelAt": "nw"
+            },
+            {
+              "segment": "OF",
+              "from": "O",
+              "to": "F",
+              "style": "compass"
+            }
+          ]
+        },
+        {
+          "text": "Keep that opening and draw the circle with centre S. Its right crossing with the axis is D = (√5 + √2, 0) ≈ {D}.",
+          "draw": [
+            {
+              "circle": "κ",
+              "center": "S",
+              "compass": [
+                "O",
+                "F"
+              ],
+              "style": "compass"
+            },
+            {
+              "point": "D",
+              "on": [
+                "κ",
+                "axis"
+              ],
+              "pick": "right",
+              "labelAt": "s"
+            }
+          ]
+        },
+        {
+          "text": "Draw the vertical line through D and the horizontal grid line y = −4. They meet at Q = (√5 + √2, −4) ≈ {Q}.",
+          "draw": [
+            {
+              "line": "v",
+              "through": "D",
+              "dir": "vertical"
+            },
+            {
+              "line": "y=−4",
+              "y": -4
+            },
+            {
+              "point": "Q",
+              "on": [
+                "v",
+                "y=−4"
+              ],
+              "labelAt": "se"
+            }
+          ]
+        },
+        {
+          "text": "Draw the ray from O through Q. The angle from OU is {result}: {error} from the golden angle.",
+          "draw": [
+            {
+              "ray": "OQ",
+              "from": "O",
+              "through": "Q"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "earlier-two-circle",
       "label": "P1",
       "group": "Earlier drawings",
