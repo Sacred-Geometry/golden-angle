@@ -120,7 +120,7 @@ export class Ladder {
     const t = this.tooltip;
     t.innerHTML = `<strong>${c.label} · ${c.name}</strong>
       <span>Angle ${c.result.angle.toFixed(9)}°</span>
-      <span>Error ${fmtSci(c.result.error)}° (${minus((c.result.errorArcsec >= 0 ? '+' : '') + c.result.errorArcsec.toPrecision(2))}″)</span>
+      <span>Error ${fmtSci(c.result.error)}° (${minus((c.result.errorArcsec >= 0 ? '+' : '') + (Math.abs(c.result.errorArcsec) >= 100 ? String(Number(c.result.errorArcsec.toPrecision(2))) : c.result.errorArcsec.toPrecision(2)))}″)</span>
       <span>Grid ${c.grid ?? '—'}${c.tools ? ` · ${c.tools}` : ''}</span>
       <span class="tip-hint">Click to open it with the precision lens</span>`;
     t.hidden = false;
