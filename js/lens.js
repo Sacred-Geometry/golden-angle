@@ -183,7 +183,9 @@ export class Lens {
     const r = c.result;
     const px = gapPixels(model, this.width, level);
     const apart = px >= SEPARATE_PX;
-    const pencil = model.pencilFraction >= 0.5
+    const pencil = model.pencilFraction >= 1.5
+      ? `about ${Number(model.pencilFraction.toPrecision(2)).toLocaleString('en-US')} times the width of the pencil line`
+      : model.pencilFraction >= 0.5
       ? 'about the width of the pencil line'
       : `about 1/${Number(((1 / model.pencilFraction)).toPrecision(2)).toLocaleString('en-US')} of the pencil line’s width`;
 
