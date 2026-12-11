@@ -18,7 +18,7 @@
       "result": { "vertex": "O", "from": "U", "to": "Q" },
       "steps": [
         {
-          "text": "Draw circle Γ with centre O and radius 19. Mark U = (0, 19), where Γ crosses the upward ray.",
+          "text": "Draw circle Γ with center O and radius 19. Mark U = (0, 19), where Γ crosses the upward ray.",
           "draw": [
             { "circle": "Γ", "center": "O", "radius": 19 },
             { "point": "U", "at": [0, 19], "labelAt": "nw" }
@@ -69,7 +69,7 @@
       "label": "E",
       "name": "Two lattice circles",
       "formula": "r² = 52 at O,  r² = 205 at (5, 9)",
-      "summary": "Two circles, each opened from its centre to a grid point, cross almost exactly on the golden ray. Every compass setting goes from one grid point to another, so nothing has to be measured.",
+      "summary": "Two circles, each opened from its center to a grid point, cross almost exactly on the golden ray. Every compass setting goes from one grid point to another, so nothing has to be measured.",
       "grid": 15,
       "tools": "2 circles",
       "credit": "Found by a computer search in Giacomo Aureo’s Sacred Geometry project (December 2026).",
@@ -126,7 +126,7 @@
       "result": { "vertex": "O", "from": "U", "to": "Q" },
       "steps": [
         {
-          "text": "Draw circle Γ with centre O and radius 13. Mark U = (0, 13) at the top.",
+          "text": "Draw circle Γ with center O and radius 13. Mark U = (0, 13) at the top.",
           "draw": [
             { "circle": "Γ", "center": "O", "radius": 13 },
             { "point": "U", "at": [0, 13], "labelAt": "nw" }
@@ -234,21 +234,21 @@
           "Every length is ten times the unit drawing: the circle meets y = −10 where (x + 50)² + 100 = 3600, so x = 10·(√35 − 5) = 9.1608…. The angle is the same, and Q sits ten times farther from O, so the width of a pencil line is a smaller share of every length."
         ],
         "steps": [
-          "Mark the centre C = (−50, 0).",
-          "Draw the circle with centre C through the grid point E = (10, 0). Its radius is 60.",
+          "Mark the center C = (−50, 0).",
+          "Draw the circle with center C through the grid point E = (10, 0). Its radius is 60.",
           "Draw the horizontal grid line y = −10. The circle meets it on the right at Q = (10·(√35 − 5), −10) ≈ {Q}.",
           "Mark U = (0, 60) on the upward axis and draw the ray from O through Q. The angle from OU to that ray is the golden angle to within 0.24 arcseconds."
         ]
       },
       "steps": [
         {
-          "text": "Mark the centre C = (−5, 0).",
+          "text": "Mark the center C = (−5, 0).",
           "draw": [
             { "point": "C", "at": [-5, 0], "labelAt": "nw" }
           ]
         },
         {
-          "text": "Draw the circle with centre C through the grid point E = (1, 0). Its radius is 6.",
+          "text": "Draw the circle with center C through the grid point E = (1, 0). Its radius is 6.",
           "draw": [
             { "point": "E", "at": [1, 0], "labelAt": "ne" },
             { "circle": "κ", "center": "C", "through": "E" }
@@ -278,22 +278,22 @@
       "summary": "A small two-circle drawing that fits on a 4-unit grid and is finer than most pencil drawings can show.",
       "grid": 4,
       "tools": "2 circles",
-      "credit": "Refined from Giacomo Aureo’s two-circle drawing (centre (8, 0), radius √37), which was off by 0.28°. Moving the second circle cut the error to 0.001°.",
+      "credit": "Refined from Giacomo Aureo’s two-circle drawing (center (8, 0), radius √37), which was off by 0.28°. Moving the second circle cut the error to 0.001°.",
       "notes": [
-        "The second circle's centre sits one unit to the right of the bottom of the first circle."
+        "The second circle's center sits one unit to the right of the bottom of the first circle."
       ],
       "expected": { "angle": 137.5087612902 },
       "result": { "vertex": "O", "from": "U", "to": "Q" },
       "steps": [
         {
-          "text": "Draw the circle with centre O and radius 4. Mark U = (0, 4) at the top.",
+          "text": "Draw the circle with center O and radius 4. Mark U = (0, 4) at the top.",
           "draw": [
             { "circle": "Γ", "center": "O", "radius": 4 },
             { "point": "U", "at": [0, 4], "labelAt": "nw" }
           ]
         },
         {
-          "text": "Mark M = (1, −4), one unit right of the bottom of the first circle. Draw the circle with centre M and radius 2 (compass point on M, pencil on the grid point (3, −4)).",
+          "text": "Mark M = (1, −4), one unit right of the bottom of the first circle. Draw the circle with center M and radius 2 (compass point on M, pencil on the grid point (3, −4)).",
           "draw": [
             { "point": "M", "at": [1, -4], "labelAt": "s" },
             { "circle": "κ", "center": "M", "radius": 2 }
@@ -405,12 +405,12 @@
       "grid": 10,
       "tools": "6 circles, 4 lines",
       "credit": "Found by Claude’s computer search in Giacomo Aureo’s Sacred Geometry project (December 2026).",
-      "notes": ["7.5° = 60° / 8 comes from three bisections. atan(7/10) = 34.992°. Their sum is 42.492°, and 180° minus that is within 0.0003° of G.", "The angle is copied with the compass: a circle centred on E with radius equal to the chord D–T₇.₅ cuts Γ at 7.5° from E."],
+      "notes": ["7.5° = 60° / 8 comes from three bisections. atan(7/10) = 34.992°. Their sum is 42.492°, and 180° minus that is within 0.0003° of G.", "The angle is copied with the compass: a circle centered on E with radius equal to the chord D–T₇.₅ cuts Γ at 7.5° from E."],
       "expected": {"angle": 137.5079798014},
       "result": {"vertex": "O", "from": "U", "to": "Q"},
       "steps": [
         {
-          "text": "Draw the circle Γ with centre O and radius 10. Mark U = (0, 10) at the top and D = (0, −10) at the bottom.",
+          "text": "Draw the circle Γ with center O and radius 10. Mark U = (0, 10) at the top and D = (0, −10) at the bottom.",
           "draw": [
             {"circle": "Γ", "center": "O", "radius": 10},
             {"point": "U", "at": [0, 10], "labelAt": "nw"},
@@ -492,14 +492,14 @@
       "result": {"vertex": "O", "from": "U", "to": "Q"},
       "steps": [
         {
-          "text": "Draw circle Γ with centre O and radius 8. Mark U = (0, 8) at the top.",
+          "text": "Draw circle Γ with center O and radius 8. Mark U = (0, 8) at the top.",
           "draw": [
             {"circle": "Γ", "center": "O", "radius": 8},
             {"point": "U", "at": [0, 8], "labelAt": "nw"}
           ]
         },
         {
-          "text": "Draw the circle Δ with centre O and radius 5, and the vertical line x = 1. They meet at S = (1, √24) ≈ {S}, the upper crossing.",
+          "text": "Draw the circle Δ with center O and radius 5, and the vertical line x = 1. They meet at S = (1, √24) ≈ {S}, the upper crossing.",
           "draw": [
             {"circle": "Δ", "center": "O", "radius": 5, "style": "light"},
             {"line": "x=1", "x": 1, "style": "grid"},
@@ -620,9 +620,9 @@
     {
       "id": "H",
       "label": "H",
-      "name": "Two lattice circles, centre (13, 6)",
+      "name": "Two lattice circles, center (13, 6)",
       "formula": "r² = 49 at O,  r² = 193 at (13, 6)",
-      "summary": "Two circles, each opened from its centre to a grid point, cross close to the golden ray. It is in the same family as E but uses a different centre and different radii, and every compass setting again goes from one grid point to another.",
+      "summary": "Two circles, each opened from its center to a grid point, cross close to the golden ray. It is in the same family as E but uses a different center and different radii, and every compass setting again goes from one grid point to another.",
       "grid": 20,
       "tools": "2 circles",
       "credit": "Found by Grok AI while testing the contribute feature (December 2026). Posted by Giacomo Aureo.",
@@ -729,7 +729,7 @@
       },
       "steps": [
         {
-          "text": "Draw the circle Γ with centre O and radius 4. Mark U = (0, 4) at the top.",
+          "text": "Draw the circle Γ with center O and radius 4. Mark U = (0, 4) at the top.",
           "draw": [
             {
               "circle": "Γ",
@@ -747,7 +747,7 @@
           ]
         },
         {
-          "text": "Build √5: mark the grid point K = (1, 2) and draw the circle κ with centre O through K. Its radius is √5 ≈ {len:O,K}.",
+          "text": "Build √5: mark the grid point K = (1, 2) and draw the circle κ with center O through K. Its radius is √5 ≈ {len:O,K}.",
           "draw": [
             {
               "point": "K",
@@ -785,7 +785,7 @@
           ]
         },
         {
-          "text": "Draw the circle with centre S and radius 1. Its left crossing with the axis is M = (√5 − 1, 0) ≈ {M}.",
+          "text": "Draw the circle with center S and radius 1. Its left crossing with the axis is M = (√5 − 1, 0) ≈ {M}.",
           "draw": [
             {
               "circle": "λ",
@@ -829,7 +829,7 @@
           ]
         },
         {
-          "text": "Draw the circle with centre T through O. Its radius is 4, so it meets Γ 60° on each side of T. Mark the crossing on the right as W.",
+          "text": "Draw the circle with center T through O. Its radius is 4, so it meets Γ 60° on each side of T. Mark the crossing on the right as W.",
           "draw": [
             {
               "circle": "μ",
@@ -849,7 +849,7 @@
           ]
         },
         {
-          "text": "Draw the circle with centre W through O. It meets Γ again 60° beyond W. The lower crossing is V, 120° from T.",
+          "text": "Draw the circle with center W through O. It meets Γ again 60° beyond W. The lower crossing is V, 120° from T.",
           "draw": [
             {
               "circle": "ν",
@@ -903,7 +903,7 @@
       },
       "steps": [
         {
-          "text": "Mark U = (0, 10) on the upward axis and the grid point K = (5, 10). Draw the circle Γ with centre O through K. Its radius is √125 = 5√5 ≈ {len:O,K}.",
+          "text": "Mark U = (0, 10) on the upward axis and the grid point K = (5, 10). Draw the circle Γ with center O through K. Its radius is √125 = 5√5 ≈ {len:O,K}.",
           "draw": [
             {
               "point": "U",
@@ -949,7 +949,7 @@
           ]
         },
         {
-          "text": "Draw the circle with centre S and radius 2. Its left crossing with the axis is D = (5√5 − 2, 0) ≈ {D}.",
+          "text": "Draw the circle with center S and radius 2. Its left crossing with the axis is D = (5√5 − 2, 0) ≈ {D}.",
           "draw": [
             {
               "circle": "κ",
@@ -1025,7 +1025,7 @@
       },
       "steps": [
         {
-          "text": "Mark U = (0, 17) on the upward axis and the grid point E = (11, 11). Draw the circle Γ with centre O through E. Its radius is 11√2 ≈ {len:O,E}.",
+          "text": "Mark U = (0, 17) on the upward axis and the grid point E = (11, 11). Draw the circle Γ with center O through E. Its radius is 11√2 ≈ {len:O,E}.",
           "draw": [
             {
               "point": "U",
@@ -1127,7 +1127,7 @@
       },
       "steps": [
         {
-          "text": "Mark U = (0, 4) and the grid point E = (1, 2). Draw the circle Γ with centre O through E. Its radius is √5 ≈ {len:O,E}.",
+          "text": "Mark U = (0, 4) and the grid point E = (1, 2). Draw the circle Γ with center O through E. Its radius is √5 ≈ {len:O,E}.",
           "draw": [
             {
               "point": "U",
@@ -1192,7 +1192,7 @@
           ]
         },
         {
-          "text": "Keep that opening and draw the circle with centre S. Its right crossing with the axis is D = (√5 + √2, 0) ≈ {D}.",
+          "text": "Keep that opening and draw the circle with center S. Its right crossing with the axis is D = (√5 + √2, 0) ≈ {D}.",
           "draw": [
             {
               "circle": "κ",
@@ -1254,16 +1254,16 @@
       "group": "Earlier drawings",
       "name": "Two-circle drawing (2023)",
       "formula": "r = 4 at O,  r = √37 at (8, 0)",
-      "summary": "Giacomo Aureo’s first two-circle drawing: a circle of radius 4 and one of radius √37 whose centre and edge both sit on grid points. About 0.28° too large.",
+      "summary": "Giacomo Aureo’s first two-circle drawing: a circle of radius 4 and one of radius √37 whose center and edge both sit on grid points. About 0.28° too large.",
       "grid": 8,
       "tools": "2 circles",
       "credit": "Giacomo Aureo, 2023. The sheet labels the angle ~137.788°.",
-      "notes": ["The second circle is centred on (8, 0) and passes through the grid point (2, 1), so its radius is √37 and the compass never needs measuring.", "The same 2023 sheet continues the line to a second crossing at ~137.489°, the lattice point (11, −12) (L2). Construction D moves the second circle to cut the error from 0.28° to 0.001°."],
+      "notes": ["The second circle is centered on (8, 0) and passes through the grid point (2, 1), so its radius is √37 and the compass never needs measuring.", "The same 2023 sheet continues the line to a second crossing at ~137.489°, the lattice point (11, −12) (L2). Construction D moves the second circle to cut the error from 0.28° to 0.001°."],
       "expected": {"angle": 137.7880563425},
       "result": {"vertex": "O", "from": "U", "to": "Q"},
       "steps": [
         {
-          "text": "Draw the circle with centre O and radius 4. Mark U = (0, 4) at the top.",
+          "text": "Draw the circle with center O and radius 4. Mark U = (0, 4) at the top.",
           "draw": [
             {"circle": "Γ", "center": "O", "radius": 4},
             {"point": "U", "at": [0, 4], "labelAt": "nw"}
@@ -1302,7 +1302,7 @@
       "grid": 3,
       "tools": "3 circles, 2 lines",
       "credit": "Giacomo Aureo. The figure labels the angle 137.896°.",
-      "notes": ["The three circles have radius 2 and centres A = (−1, 0), O and B = (1, 0). V = (0, √3) is where the circles about A and B cross above O, so OV is the upward reference ray.", "F is the lower crossing of the circles about A and O. The line CF, with C = (3, 0), meets the vertical through B at I."],
+      "notes": ["The three circles have radius 2 and centers A = (−1, 0), O and B = (1, 0). V = (0, √3) is where the circles about A and B cross above O, so OV is the upward reference ray.", "F is the lower crossing of the circles about A and O. The line CF, with C = (3, 0), meets the vertical through B at I."],
       "expected": {"angle": 137.8960013403},
       "result": {"vertex": "O", "from": "V", "to": "I"},
       "steps": [
@@ -1359,7 +1359,7 @@
       "name": "Pentagram",
       "method": "Pentagram, as submitted",
       "formula": "compass about the top vertex through an inner point",
-      "summary": "Draw a pentagram in its circle. A compass centred on the top vertex and opened to an inner crossing lands on the circle at an angle about 0.11° short of the golden angle.",
+      "summary": "Draw a pentagram in its circle. A compass centered on the top vertex and opened to an inner crossing lands on the circle at an angle about 0.11° short of the golden angle.",
       "grid": 10,
       "tools": "6 circles, 6 lines",
       "credit": "Submitted by Johannes Memmer as a comment on a Sacred Geometry post on Facebook. The figure labels the angle α = 137.398°. The construction itself may be older: see the note.",
@@ -1368,7 +1368,7 @@
       "result": {"vertex": "O", "from": "D", "to": "P"},
       "steps": [
         {
-          "text": "Draw the circle Γ with centre O and radius 10. Mark T = (0, 10) at the top and D = (0, −10) at the bottom.",
+          "text": "Draw the circle Γ with center O and radius 10. Mark T = (0, 10) at the top and D = (0, −10) at the bottom.",
           "draw": [
             {"circle": "Γ", "center": "O", "radius": 10},
             {"point": "T", "at": [0, 10], "labelAt": "nw"},
@@ -1446,7 +1446,7 @@
           "result": {"vertex": "O", "from": "D", "to": "P"},
           "steps": [
             {
-              "text": "Draw the circle Γ with centre O and radius 10. Mark D = (0, −10) at the bottom.",
+              "text": "Draw the circle Γ with center O and radius 10. Mark D = (0, −10) at the bottom.",
               "draw": [
                 {"circle": "Γ", "center": "O", "radius": 10},
                 {"point": "D", "at": [0, -10], "labelAt": "se"}
@@ -1498,7 +1498,7 @@
           "result": {"vertex": "O", "from": "D", "to": "P"},
           "steps": [
             {
-              "text": "Lay a clock face on the paper, or draw round it. Its minute ring is the circle Γ, with centre O at the spindle; call its radius 10. Trace the mark at 12 as T and the 30-minute mark as D.",
+              "text": "Lay a clock face on the paper, or draw round it. Its minute ring is the circle Γ, with center O at the spindle; call its radius 10. Trace the mark at 12 as T and the 30-minute mark as D.",
               "draw": [
                 {"circle": "Γ", "center": "O", "radius": 10},
                 {"point": "T", "at": [0, 10], "labelAt": "nw"},
@@ -1549,17 +1549,17 @@
       "label": "P4",
       "group": "Earlier drawings",
       "name": "Atalanta Fugiens, Emblem XXI",
-      "formula": "apex at height 5(2 + √2) above the square’s centre",
+      "formula": "apex at height 5(2 + √2) above the square’s center",
       "summary": "A square, the circle through its corners and a triangle, read from the emblem. The angle at B comes out 0.058° too large.",
       "grid": 17,
       "tools": "2 circles, 3 lines",
       "credit": "Emblem XXI of Michael Maier’s Atalanta Fugiens (1617), by an unknown artist. Michael H. Frenda read the golden angle in it; George Leoniak of Knew Geometry drew it in GeoGebra, which labels 137.56602°. The rebuild here is Claude’s (December 2026) and is checked against that label.",
-      "notes": ["The labelled value 137.56602° is the one printed on the GeoGebra drawing. The rebuild computes 137.566022°, so the two agree to the figure printed.", "The rebuild takes a square of side 10 and a triangle whose base lies on the square’s bottom side, whose sides pass through the square’s top corners, and whose apex is 5(2 + √2) above the centre. The base then reaches 5(2√2 − 1) either side of the axis. It fits the printed value; the original does not state these lengths, so this is a reading of the drawing and not the author’s own steps.", "The circle inscribed in the square and the outer circle through the triangle’s corners are not needed for the angle, so neither is drawn."],
+      "notes": ["The labeled value 137.56602° is the one printed on the GeoGebra drawing. The rebuild computes 137.566022°, so the two agree to the figure printed.", "The rebuild takes a square of side 10 and a triangle whose base lies on the square’s bottom side, whose sides pass through the square’s top corners, and whose apex is 5(2 + √2) above the center. The base then reaches 5(2√2 − 1) either side of the axis. It fits the printed value; the original does not state these lengths, so this is a reading of the drawing and not the author’s own steps.", "The circle inscribed in the square and the outer circle through the triangle’s corners are not needed for the angle, so neither is drawn."],
       "expected": {"angle": 137.5660220265},
       "result": {"vertex": "B", "from": "A", "to": "C"},
       "steps": [
         {
-          "text": "Draw a square of side 10 centred on O, with corners TL = (−5, 5), TR = (5, 5), BR = (5, −5) and BL = (−5, −5). Mark B = (0, 5), the middle of the top side.",
+          "text": "Draw a square of side 10 centered on O, with corners TL = (−5, 5), TR = (5, 5), BR = (5, −5) and BL = (−5, −5). Mark B = (0, 5), the middle of the top side.",
           "draw": [
             {"point": "TL", "at": [-5, 5], "labelAt": "nw"},
             {"point": "TR", "at": [5, 5], "labelAt": "ne"},
@@ -1620,7 +1620,7 @@
       "result": {"vertex": "A1", "from": "PR", "to": "PL"},
       "steps": [
         {
-          "text": "Draw the circle with centre O and radius 10. Mark L = (−10, 0), R = (10, 0) and A₁ = (0, 10).",
+          "text": "Draw the circle with center O and radius 10. Mark L = (−10, 0), R = (10, 0) and A₁ = (0, 10).",
           "draw": [
             {"circle": "Γ", "center": "O", "radius": 10},
             {"point": "L", "at": [-10, 0], "labelAt": "sw"},

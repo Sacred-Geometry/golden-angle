@@ -9,7 +9,7 @@
 // constructed ray. All lengths here are in grid units.
 
 export const MAX_LEVEL = 12; // ×10¹²
-export const SEPARATE_PX = 10; // the two rays count as apart when their centre lines are this far apart
+export const SEPARATE_PX = 10; // the two rays count as apart when their center lines are this far apart
 export const RAY_FRACTION = 0.62; // at ×1 the ray is this fraction of the lens width
 export const PENCIL_MM = 0.3; // width of a sharp pencil line
 export const PENCIL_RAY_MM = 100; // the ray is taken to be drawn this long on paper

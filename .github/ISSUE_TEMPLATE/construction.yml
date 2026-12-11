@@ -14,7 +14,7 @@ body:
       label: Steps
       description: One step per line. Start from O = (0, 0) and one unit of length. Say which tool each step uses (compass, straightedge) and name every point you create.
       placeholder: |
-        1. Draw a circle with centre O and radius 1.
+        1. Draw a circle with center O and radius 1.
         2. Draw the vertical line through O; it meets the circle at A (above) and B (below).
         3. …
     validations:

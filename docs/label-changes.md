@@ -15,7 +15,7 @@ an earlier export) can find the new name here.
 | Date | Construction | Steps | Old label | New label | Why |
 | --- | --- | --- | --- | --- | --- |
 | 9 Dec 2026 | P4 `earlier-atalanta` | 1–5 | P1, P2, P3, P4 (the square's corners; named in the captions but not shown on the figure) | TL, TR, BR, BL (now shown) | A reader could not tell which corners "P1 to P2" meant, and P1–P5 are also the badges of the earlier drawings. |
-| 9 Dec 2026 | P4 `earlier-atalanta` | 2–3 | X (not shown) | K (now shown) | X read as a position on the x axis, but the point sits on the y axis. K is the name B and G give to the compass centre on the axis. |
+| 9 Dec 2026 | P4 `earlier-atalanta` | 2–3 | X (not shown) | K (now shown) | X read as a position on the x axis, but the point sits on the y axis. K is the name B and G give to the compass center on the axis. |
 | 9 Dec 2026 | P2 `earlier-three-circles` | 2, 6 | G | V | G stands for the golden angle everywhere else on the page. V is the name P5 gives to the matching crossing above O. |
 
 Internal names that changed with them: segment `P1P2` → `TLTR` (P4); segment `OG` → `OV` (P2).
