@@ -103,7 +103,7 @@
           ]
         },
         {
-          "text": "Draw OQ. The angle from the upward ray is the golden angle to within 0.1 arcseconds.",
+          "text": "Draw OQ. The angle from the upward ray is the golden angle to about 0.1 arcseconds.",
           "draw": [
             { "segment": "OQ", "from": "O", "to": "Q" }
           ]
@@ -161,7 +161,7 @@
           ]
         },
         {
-          "text": "Draw OQ. The angle from the upward ray is the golden angle to within 0.21 arcseconds.",
+          "text": "Draw OQ. The angle from the upward ray is the golden angle to about 0.21 arcseconds.",
           "draw": [
             { "segment": "OQ", "from": "O", "to": "Q" }
           ]
@@ -221,7 +221,7 @@
       "tools": "1 circle",
       "credit": "Found by a computer search in Giacomo Aureo’s Sacred Geometry project (December 2026). No earlier published source was found.",
       "notes": [
-        "The circle meets y = −1 where (x + 5)² + 1 = 36, so x = √35 − 5 = 0.91608…, which is tan(180° − G) to six digits.",
+        "The circle meets y = −1 where (x + 5)² + 1 = 36, so x = √35 − 5 = 0.91608…, which is tan(180° − G) to five decimal places.",
         "Q lies close to O, so drawing errors are magnified. For a physical drawing, scale everything by 10: C = (−50, 0), radius 60, line y = −10."
       ],
       "expected": { "angle": 137.5078304797 },
