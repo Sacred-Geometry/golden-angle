@@ -45,7 +45,7 @@ function placePanel() {
 placePanel();
 narrow.addEventListener('change', placePanel);
 
-const ladder = new Ladder($('#ladder'), $('#ladder-tip'), { onSelect: (id) => { select(id); $('#explorer').scrollIntoView({ behavior: 'smooth' }); } });
+const ladder = new Ladder($('#ladder'), $('#ladder-tip'), { onSelect: (id) => { select(id); $('#explorer').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } });
 
 initPhyllotaxis($('#phyllotaxis'), $('#alpha'), $('#alpha-readout'), $('#alpha-reset'), $('#seeds-replay'));
 initCalipers($('#calipers'), $('#calipers-open'), $('#calipers-readout'));
@@ -133,7 +133,7 @@ async function load() {
   ladder.set(state.list);
   $('#count').textContent = sizes.get('') || 0;
 
-  const fromHash = decodeURIComponent(location.hash.slice(1));
+  const fromHash = hashId();
   select(state.list.some((c) => c.id === fromHash) ? fromHash : state.list[0]?.id, { updateHash: false });
 }
 
@@ -178,8 +178,11 @@ function renderTable() {
   }).join('');
 }
 
+// A hash with a stray % would make decodeURIComponent throw; read it as it is then.
+function hashId() { const h = location.hash.slice(1); try { return decodeURIComponent(h); } catch { return h; } }
+
 window.addEventListener('hashchange', () => {
-  const id = decodeURIComponent(location.hash.slice(1));
+  const id = hashId();
   if (state.list.some((c) => c.id === id) && id !== state.current?.id) select(id, { updateHash: false });
 });
 
@@ -190,7 +193,7 @@ function select(id, { updateHash = true } = {}) {
   state.current = c;
   state.method = 0;
   state.step = null;
-  document.querySelectorAll('.pick').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
+  document.querySelectorAll('#picker .pick').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
   if (updateHash) history.replaceState(null, '', `#${encodeURIComponent(id)}`);
   figure.set(view());
   ladder.select(id);
@@ -206,7 +209,8 @@ function showLens() {
 
 // ---------- panel ----------
 
-const arcsec = (v) => `${minus((v >= 0 ? '+' : '') + (Math.abs(v) < 0.01 ? v.toPrecision(1) : v.toPrecision(2)))}″`;
+// Two significant figures, never in e-notation (toPrecision(2) writes 210 as 2.1e+2).
+const arcsec = (v) => `${minus((v >= 0 ? '+' : '') + (Math.abs(v) < 0.01 ? v.toPrecision(1) : Math.abs(v) >= 100 ? String(Number(v.toPrecision(2))) : v.toPrecision(2)))}″`;
 
 function tier(err) {
   const e = Math.abs(err);
@@ -379,8 +383,8 @@ function goStep(i, { auto = false, quiet = false } = {}) {
   figure.show(done ? n : i + 1, done, forward && !quiet, { finale: done }); // Completed: zoom out, finish the circles
   if (done) showLens(); else lens.hide();
 
-  const dots = c.steps.map((_, k) => `<button type="button" class="dot${k < i ? ' past' : ''}${k === i ? ' now' : ''}" data-step="${k}" aria-label="Step ${k + 1}"></button>`).join('')
-    + `<button type="button" class="dot end${done ? ' now' : ''}" data-step="${n}" aria-label="Completed"></button>`;
+  const dots = c.steps.map((_, k) => `<button type="button" class="dot${k < i ? ' past' : ''}${k === i ? ' now' : ''}" data-step="${k}" aria-label="Step ${k + 1}"${k === i ? ' aria-current="step"' : ''}></button>`).join('')
+    + `<button type="button" class="dot end${done ? ' now' : ''}" data-step="${n}" aria-label="Completed"${done ? ' aria-current="step"' : ''}></button>`;
 
   if (!done) {
     $('#figure').setAttribute('aria-label', `${fullName(c)}, step ${i + 1} of ${n}: ${c.steps[i].caption}`);
@@ -441,10 +445,12 @@ function goStep(i, { auto = false, quiet = false } = {}) {
 document.addEventListener('keydown', (e) => {
   if (state.step === null || !state.current) return;
   if (e.target.closest('input, textarea, select, #exact-tools')) return;
+  if (e.altKey || e.ctrlKey || e.metaKey) return; // Alt+← is the browser's Back; Ctrl+P prints
+  // P also works with focus on Next, Play or a dot (goStep focuses Next), as the hint says.
   if (e.key === 'ArrowRight') { e.preventDefault(); goStep(state.step + 1); }
   if (e.key === 'ArrowLeft') { e.preventDefault(); goStep(state.step - 1); }
   if (e.key === 'Escape') { state.step = null; showOverview(false); }
-  if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey && !e.target.closest('button, a, label')) { e.preventDefault(); if (state.step >= view().steps.length) { state.step = null; } togglePlay(); }
+  if ((e.key === 'p' || e.key === 'P') && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); if (state.step >= view().steps.length) { state.step = null; } togglePlay(); }
 });
 
 // ---------- angle convention (D2) ----------

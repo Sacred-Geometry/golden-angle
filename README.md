@@ -50,9 +50,9 @@ Errors are from `node tools/validate.mjs` (degrees, double precision).
 | 13 | L4 | Lattice point (120, −131) | 137.5093647399 | +1.6 × 10⁻³ |
 | 14 | L2 | Lattice point (11, −12) | 137.4895529220 | −0.018 |
 
-Under **Earlier drawings** the page lists five older drawings (P1–P5), ranked among themselves:
-the two-circle drawing (2023), three circles, a pentagram, the Atalanta Fugiens emblem and Hunter
-Halo’s four circles.
+Under **Earlier drawings** the page lists five older drawings (P1–P5: the two-circle drawing (2023),
+three circles, a pentagram, the Atalanta Fugiens emblem and Hunter Halo’s four circles) and ranks
+them among themselves.
 
 The page also shows a precision lens and an export (SVG, GeoGebra commands) for each construction.
 
