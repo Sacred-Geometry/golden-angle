@@ -323,7 +323,8 @@
       "tools": "2 lines",
       "credit": "A continued-fraction convergent of tan(180° − G); the starting point in Giacomo Aureo’s reference drawing.",
       "notes": [
-        "The convergents of tan(180° − G) are 1/1, 10/11, 11/12, 120/131, 131/143, … Each one is the best lattice point for its size."
+        "The convergents of tan(180° − G) are 1/1, 10/11, 11/12, 120/131, 131/143, … Each one is the best lattice point for its size.",
+        "The same ray is the 45° diagonal turned on by a 1 : 23 slope: 135° + arctan(1/23), since tan(135° + arctan(1/23)) = (−1 + 1/23)/(1 + 1/23) = −11/12."
       ],
       "expected": { "angle": 137.489552922 },
       "result": { "vertex": "O", "from": "R", "to": "Q" },
@@ -700,6 +701,405 @@
           "text": "Connect R to the origin O. The angle ROQ is {angle:R,O,Q}.",
           "draw": [
             { "segment": "OR", "from": "O", "to": "R" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "whole-degree-138",
+      "label": "I",
+      "name": "The whole-degree angle 138°",
+      "formula": "138° = 120° + 18°,  sin 18° = (√5 − 1) / 4",
+      "summary": "The nearest whole-degree angle that compass and straightedge can draw: 18° from sin 18° = (√5 − 1)/4, plus two 60° steps. It is a drawn angle, not a search result, and sits about half a degree above G.",
+      "grid": 5,
+      "tools": "5 circles, 1 line",
+      "credit": "Suggested in an outside Gemini reading of this page (December 2026), which listed it without a drawing; the steps and numbers here were redrawn and recomputed by this page’s engine. The audit’s own figures were not used.",
+      "notes": [
+        "Compass and straightedge draw the whole-degree angles that are multiples of 3°, so 135° and 138° bracket G; 138° is the closer one (error +0.49°, 1,772 arcseconds), 135° is 2.51° short.",
+        "sin 18° = (√5 − 1)/4, so on a circle of radius 4 the point at 18° from the upward axis has x = √5 − 1. The next two circles turn that ray by 60° twice, which adds 120°: 18° + 120° = 138°.",
+        "It is exact as an angle (138° is constructible), but about 0.49° from G, so it ranks below every search result and lattice point on this page. It is listed as the plain whole-degree baseline."
+      ],
+      "expected": {
+        "angle": 138
+      },
+      "result": {
+        "vertex": "O",
+        "from": "U",
+        "to": "V"
+      },
+      "steps": [
+        {
+          "text": "Draw the circle Γ with centre O and radius 4. Mark U = (0, 4) at the top.",
+          "draw": [
+            {
+              "circle": "Γ",
+              "center": "O",
+              "radius": 4
+            },
+            {
+              "point": "U",
+              "at": [
+                0,
+                4
+              ],
+              "labelAt": "nw"
+            }
+          ]
+        },
+        {
+          "text": "Build √5: mark the grid point K = (1, 2) and draw the circle κ with centre O through K. Its radius is √5 ≈ {len:O,K}.",
+          "draw": [
+            {
+              "point": "K",
+              "at": [
+                1,
+                2
+              ],
+              "labelAt": "nw"
+            },
+            {
+              "circle": "κ",
+              "center": "O",
+              "through": "K",
+              "style": "compass"
+            }
+          ]
+        },
+        {
+          "text": "The circle κ cuts the horizontal axis on the right at S = (√5, 0).",
+          "draw": [
+            {
+              "line": "axis",
+              "y": 0,
+              "style": "light"
+            },
+            {
+              "point": "S",
+              "on": [
+                "κ",
+                "axis"
+              ],
+              "pick": "right",
+              "labelAt": "s"
+            }
+          ]
+        },
+        {
+          "text": "Draw the circle with centre S and radius 1. Its left crossing with the axis is M = (√5 − 1, 0) ≈ {M}.",
+          "draw": [
+            {
+              "circle": "λ",
+              "center": "S",
+              "radius": 1,
+              "style": "compass"
+            },
+            {
+              "point": "M",
+              "on": [
+                "λ",
+                "axis"
+              ],
+              "pick": "left",
+              "labelAt": "s"
+            }
+          ]
+        },
+        {
+          "text": "Draw the vertical line through M. It meets Γ at the top in T. The angle from OU to OT is 18°, because the sine of the angle is x/4 = (√5 − 1)/4.",
+          "draw": [
+            {
+              "line": "v",
+              "through": "M",
+              "dir": "vertical"
+            },
+            {
+              "point": "T",
+              "on": [
+                "Γ",
+                "v"
+              ],
+              "pick": "upper",
+              "labelAt": "ne"
+            },
+            {
+              "segment": "OT",
+              "from": "O",
+              "to": "T"
+            }
+          ]
+        },
+        {
+          "text": "Draw the circle with centre T through O. Its radius is 4, so it meets Γ 60° on each side of T. Mark the crossing on the right as W.",
+          "draw": [
+            {
+              "circle": "μ",
+              "center": "T",
+              "through": "O",
+              "style": "compass"
+            },
+            {
+              "point": "W",
+              "on": [
+                "Γ",
+                "μ"
+              ],
+              "pick": "right",
+              "labelAt": "ne"
+            }
+          ]
+        },
+        {
+          "text": "Draw the circle with centre W through O. It meets Γ again 60° beyond W. The lower crossing is V, 120° from T.",
+          "draw": [
+            {
+              "circle": "ν",
+              "center": "W",
+              "through": "O",
+              "style": "compass"
+            },
+            {
+              "point": "V",
+              "on": [
+                "Γ",
+                "ν"
+              ],
+              "pick": "lower",
+              "labelAt": "se"
+            }
+          ]
+        },
+        {
+          "text": "Draw the ray from O through V. The angle from OU is 18° + 120° = 138°, which is {result}: {error} from the golden angle.",
+          "draw": [
+            {
+              "ray": "OV",
+              "from": "O",
+              "through": "V"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "phi-plus-three-tenths",
+      "label": "J",
+      "name": "Slope φ + 3/10",
+      "formula": "tan(180° − G) ≈ φ + 3/10 = (5√5 − 2) / 10",
+      "summary": "A ray whose run is 10φ + 3 = 5√5 − 2 for a drop of 10: one circle through a grid point for √125, one short compass step, and two grid lines. About 0.06° too small.",
+      "grid": 12,
+      "tools": "2 circles, 2 lines",
+      "credit": "Suggested in an outside Gemini reading of this page (December 2026), which listed it without a drawing; the steps and numbers here were redrawn and recomputed by this page’s engine. The audit’s own figures were not used.",
+      "notes": [
+        "tan(180° − G) = 0.916082…, and φ + 3/10 = 0.918034…, so the slope is off by 0.002 and the ray by about 0.06° (219 arcseconds). That is a little worse than the Atalanta Fugiens drawing (P4) and better than the pentagram drawing (P3).",
+        "The run is 10φ + 3 = 5√5 − 5 + 3 = 5√5 − 2. √125 = 5√5 is the diagonal of the 5 × 10 rectangle, so the circle through (5, 10) reaches it with no measuring."
+      ],
+      "expected": {
+        "angle": 137.447011274
+      },
+      "result": {
+        "vertex": "O",
+        "from": "U",
+        "to": "Q"
+      },
+      "steps": [
+        {
+          "text": "Mark U = (0, 10) on the upward axis and the grid point K = (5, 10). Draw the circle Γ with centre O through K. Its radius is √125 = 5√5 ≈ {len:O,K}.",
+          "draw": [
+            {
+              "point": "U",
+              "at": [
+                0,
+                10
+              ],
+              "labelAt": "w"
+            },
+            {
+              "point": "K",
+              "at": [
+                5,
+                10
+              ],
+              "labelAt": "ne"
+            },
+            {
+              "circle": "Γ",
+              "center": "O",
+              "through": "K",
+              "style": "compass"
+            }
+          ]
+        },
+        {
+          "text": "Γ cuts the horizontal axis on the right at S = (5√5, 0).",
+          "draw": [
+            {
+              "line": "axis",
+              "y": 0,
+              "style": "light"
+            },
+            {
+              "point": "S",
+              "on": [
+                "Γ",
+                "axis"
+              ],
+              "pick": "right",
+              "labelAt": "s"
+            }
+          ]
+        },
+        {
+          "text": "Draw the circle with centre S and radius 2. Its left crossing with the axis is D = (5√5 − 2, 0) ≈ {D}.",
+          "draw": [
+            {
+              "circle": "κ",
+              "center": "S",
+              "radius": 2,
+              "style": "compass"
+            },
+            {
+              "point": "D",
+              "on": [
+                "κ",
+                "axis"
+              ],
+              "pick": "left",
+              "labelAt": "s"
+            }
+          ]
+        },
+        {
+          "text": "Draw the vertical line through D and the horizontal grid line y = −10. They meet at Q = (5√5 − 2, −10) ≈ {Q}.",
+          "draw": [
+            {
+              "line": "v",
+              "through": "D",
+              "dir": "vertical"
+            },
+            {
+              "line": "y=−10",
+              "y": -10
+            },
+            {
+              "point": "Q",
+              "on": [
+                "v",
+                "y=−10"
+              ],
+              "labelAt": "se"
+            }
+          ]
+        },
+        {
+          "text": "Draw the ray from O through Q. The angle from OU is {result}: {error} from the golden angle.",
+          "draw": [
+            {
+              "ray": "OQ",
+              "from": "O",
+              "through": "Q"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "root-two-eleven-seventeenths",
+      "label": "K",
+      "name": "Slope 11√2 / 17",
+      "formula": "tan(180° − G) ≈ 11√2 / 17",
+      "summary": "One circle through a grid point gives 11√2 as the diagonal of an 11 × 11 square; two grid lines finish the ray. About 0.03° too large.",
+      "grid": 17,
+      "tools": "1 circle, 2 lines",
+      "credit": "Suggested in a second outside Gemini reading of this page (December 2026); the ray, its angle and the steps were recomputed by this page’s engine. The reading’s own angle (137.545°) was not used.",
+      "notes": [
+        "tan(180° − G) = 0.916082…, and 11√2/17 = 0.915079…, a difference of 0.001, so the ray is about 0.031° (112 arcseconds) from G.",
+        "11√2 is the diagonal of the 11 × 11 square with corner at O, so the circle through (11, 11) reaches it with no measuring. The drop of 17 is a grid line."
+      ],
+      "expected": {
+        "angle": 137.5390115919
+      },
+      "result": {
+        "vertex": "O",
+        "from": "U",
+        "to": "Q"
+      },
+      "steps": [
+        {
+          "text": "Mark U = (0, 17) on the upward axis and the grid point E = (11, 11). Draw the circle Γ with centre O through E. Its radius is 11√2 ≈ {len:O,E}.",
+          "draw": [
+            {
+              "point": "U",
+              "at": [
+                0,
+                17
+              ],
+              "labelAt": "w"
+            },
+            {
+              "point": "E",
+              "at": [
+                11,
+                11
+              ],
+              "labelAt": "nw"
+            },
+            {
+              "circle": "Γ",
+              "center": "O",
+              "through": "E",
+              "style": "compass"
+            }
+          ]
+        },
+        {
+          "text": "Γ cuts the horizontal axis on the right at S = (11√2, 0) ≈ {S}.",
+          "draw": [
+            {
+              "line": "axis",
+              "y": 0,
+              "style": "light"
+            },
+            {
+              "point": "S",
+              "on": [
+                "Γ",
+                "axis"
+              ],
+              "pick": "right",
+              "labelAt": "ne"
+            }
+          ]
+        },
+        {
+          "text": "Draw the vertical line through S and the horizontal grid line y = −17. They meet at Q = (11√2, −17) ≈ {Q}.",
+          "draw": [
+            {
+              "line": "v",
+              "through": "S",
+              "dir": "vertical"
+            },
+            {
+              "line": "y=−17",
+              "y": -17
+            },
+            {
+              "point": "Q",
+              "on": [
+                "v",
+                "y=−17"
+              ],
+              "labelAt": "se"
+            }
+          ]
+        },
+        {
+          "text": "Draw the ray from O through Q. The angle from OU is {result}: {error} from the golden angle.",
+          "draw": [
+            {
+              "ray": "OQ",
+              "from": "O",
+              "through": "Q"
+            }
           ]
         }
       ]
