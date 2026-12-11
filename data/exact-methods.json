@@ -8,7 +8,7 @@
       "steps": [
         { "text": "Draw one full turn of the Archimedean spiral r = R·θ/360°, starting at O and turning clockwise from the upward ray. It ends at E on the upward ray, at radius R." },
         { "text": "Divide OE in the golden ratio with compass and straightedge. Keep the smaller part: OF = R·φ² ≈ 0.382 R (gold), with FE = R·φ ≈ 0.618 R (blue)." },
-        { "text": "Draw the circle with centre O through F. Its radius is R·φ²." },
+        { "text": "Draw the circle with center O through F. Its radius is R·φ²." },
         { "text": "The circle meets the spiral once, at Q. There r = R·φ², so the spiral has turned φ² of a full turn: θ = 360° × φ² = G. The geometry itself adds no approximation." }
       ],
       "note": "The spiral is not a compass-and-straightedge curve; it has to be drawn by another tool."

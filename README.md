@@ -43,7 +43,7 @@ Errors are from `node tools/validate.mjs` (degrees, double precision).
 | 6 | B | Square-root-of-two drop | 137.5077054753 | −5.9 × 10⁻⁵ |
 | 7 | L1 | Lattice point (131, −143) | 137.5077017271 | −6.2 × 10⁻⁵ |
 | 8 | C | One circle, one line | 137.5078304797 | +6.6 × 10⁻⁵ |
-| 9 | H | Two lattice circles, centre (13, 6) | 137.5078384061 | +7.4 × 10⁻⁵ |
+| 9 | H | Two lattice circles, center (13, 6) | 137.5078384061 | +7.4 × 10⁻⁵ |
 | 10 | F | 7.5° plus a 7 : 10 slope | 137.5079798014 | +2.2 × 10⁻⁴ |
 | 11 | G | Square root of 24 | 137.5080658117 | +3.0 × 10⁻⁴ |
 | 12 | D | Two circles, radii 4 and 2 | 137.5087612902 | +1.0 × 10⁻³ |
@@ -71,7 +71,7 @@ The same check runs on GitHub for every push and pull request.
 
 **Not comfortable with JSON?** Use the [Submit a construction](https://github.com/Sacred-Geometry/golden-angle/issues/new?template=construction.yml)
 form (the page links to it too). Steps in plain words, the angle you claim, a drawing and the
-credit you want are enough; it is labelled `construction`. A maintainer turns an accepted
+credit you want are enough; it is labeled `construction`. A maintainer turns an accepted
 submission into a data entry (see "What happens to a submission" in the guide). Pull requests are
 welcome as well.
 

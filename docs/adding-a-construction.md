@@ -110,7 +110,7 @@ carry the decimals (15 significant digits).
 | `{ "circle": "κ", "center": "C", "through": "E" }` | Through a point. |
 | `{ "circle": "κ", "center": "T", "compass": ["T", "S"] }` | Radius = distance between two points (a compass opened from T to S). |
 
-Add `"arc": { "around": "H", "sweep": 50 }` to draw only a 50° arc centred on the direction of H,
+Add `"arc": { "around": "H", "sweep": 50 }` to draw only a 50° arc centered on the direction of H,
 like a compass swing. `around` may name a point defined later in the same step.
 
 ### line, segment, ray
@@ -155,7 +155,7 @@ keeps the drawing as it is. With reduced motion the circles appear at once.
   the three-circles one, has no finale.
 - `"finale": false`: none.
 - `"finale": { "complete": ["κ", "ρ"], "closingCircle": true }`: `complete` lists the arcs to finish, in order
-  (`[]` for none; left out = every arc). `closingCircle: true` adds, last, a circle centred on the angle's vertex
+  (`[]` for none; left out = every arc). `closingCircle: true` adds, last, a circle centered on the angle's vertex
   through its end point, drawn clockwise from the first ray as the angle is measured, so the pen passes the end
   point after turning G. The lattice-point entries use it.
 
@@ -222,7 +222,7 @@ The ranking lists a lattice point (a point (x, −y) on the grid joined to O) on
 ## What happens to a submission
 
 Most people use the [Submit a construction](https://github.com/Sacred-Geometry/golden-angle/issues/new?template=construction.yml) form
-(`.github/ISSUE_TEMPLATE/construction.yml`); it opens an issue labelled `construction`. Pull requests that add an entry directly are welcome too and skip steps 1–3.
+(`.github/ISSUE_TEMPLATE/construction.yml`); it opens an issue labeled `construction`. Pull requests that add an entry directly are welcome too and skip steps 1–3.
 
 1. **Read.** A maintainer redraws the steps from the plain-words description and the drawing. Unclear steps are asked about in the issue.
 2. **Check.** The maintainer writes the entry (this guide) and runs `node tools/validate.mjs`. The angle on the page is the computed one; if it differs from the claimed angle, the issue says so. A lattice point (a point (x, −y) joined to O) is listed only under the rule in "Which lattice points are listed".

@@ -11,7 +11,7 @@ Live on GitHub Pages from `main`. The page has: a phyllotaxis hero (slider, Rese
 ## Chat edit (11 Dec)
 - Share card `og-image.png`: the byline "by Giacomo Aureo" (and the " ·" before it) was taken off the card at the owner's request; it was edited from the previous image (same size, layout and figure). The credit stays in the page, README and JSON-LD. `og:image` and `twitter:image` carry `?v=2` so social sites fetch the new card.
 ## Chat edits (10 Dec, after S19)
-- Footer "Sacred Geometry" (and the JSON-LD `isPartOf`) now link to the live hub https://sacred-geometry.github.io/golden-section/ instead of the GitHub organisation; the org root sacred-geometry.github.io has no site.
+- Footer "Sacred Geometry" (and the JSON-LD `isPartOf`) now link to the live hub https://sacred-geometry.github.io/golden-section/ instead of the GitHub organization; the org root sacred-geometry.github.io has no site.
 - "Trisecting in stages" and "Repeated bisection" sit behind the same `details.fold` "Click to expand" control as `#packing`; their tables still fill from the data files.
 - Pentagram P3 has a third method, "Trace a clock face" (Giacomo Aureo's suggestion): the 12-minute marks give the pentagon; corner points are exact text such as `5√(10 + 2√5)/2`. Notes give our own simulation of tracing error (0.1° per mark spreads the angle by about 0.14°).
 - "Can a construction be exact?": the aside under the Freitas summary is now three paragraphs (Duke's wording notes): the claim is about the ideal procedure; tracing from an exact source is fair, and a skilled hand or chance is not ruled out; trades approximate slopes on grids (framing square, sine bar, Brocot 1861, Bresenham 1965, each linked).
@@ -23,7 +23,7 @@ Live on GitHub Pages from `main`. The page has: a phyllotaxis hero (slider, Rese
 - `tools/smoke.mjs` (one file, serves the root itself) runs in a new `browser` job in `.github/workflows/validate.yml`; Playwright is pinned to 1.63.0 there only (`npm install --no-save`). It checks: clean load (no console errors, page errors, failed requests or HTTP 4xx), picker and ranking table fill, Tab/Enter on ladder rows, Enter/Next/ArrowRight/Escape in the step player, no horizontal scroll at 375 px, and the static top-8 table with JavaScript off. Both jobs passed on PR 35.
 - Local run: `PLAYWRIGHT_MODULE=<path to playwright> node tools/smoke.mjs`.
 ## Earlier (7–8 Dec)
-Triangular grid ticks and colours, exact numbers in the data (`exactValue`), the precision chart's accuracy lines (`accuracyLevels`), `keepFigureInView()` for the wide layout, wording of the impossibility notes. Details: git log.
+Triangular grid ticks and colors, exact numbers in the data (`exactValue`), the precision chart's accuracy lines (`accuracyLevels`), `keepFigureInView()` for the wide layout, wording of the impossibility notes. Details: git log.
 ## Known problems
 - The GeoGebra commands are checked by `tools/ggb-replay.mjs` and against the manual, but have not been pasted into GeoGebra itself.
 - Fixed (Dec 10): in the narrow layout (phone, or high zoom) the step panel now sits right under the figure, and Back / Next stick to the bottom of the screen or panel with long step text.

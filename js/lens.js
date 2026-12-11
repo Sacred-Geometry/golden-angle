@@ -201,6 +201,6 @@ export class Lens {
     p(apart
       ? `<strong>At ${levelText(level)} the two rays are apart.</strong> At the tip the true golden-angle ray lies ${sci(model.gap)} grid units ${model.delta > 0 ? 'to the counter-clockwise side' : 'to the clockwise side'} of the constructed one: an angle error of ${err}.`
       : `<strong>At ${levelText(level)} the rays still look like one line.</strong> They differ by ${err}, which is ${sci(model.gap)} grid units at the tip, or ${plain(px)} px here. Zoom in with +, or press Replay.`);
-    p(`The grey band is a ${PENCIL_MM} mm pencil line on a ray drawn ${PENCIL_RAY_MM} mm long (${plain(model.pencil)} grid units wide). The gap is ${pencil}. The scale bar is the sideways size of ${minus(plain(bar.deg))}° (${minus(plain(bar.deg * 3600))}″) at the tip.`);
+    p(`The gray band is a ${PENCIL_MM} mm pencil line on a ray drawn ${PENCIL_RAY_MM} mm long (${plain(model.pencil)} grid units wide). The gap is ${pencil}. The scale bar is the sideways size of ${minus(plain(bar.deg))}° (${minus(plain(bar.deg * 3600))}″) at the tip.`);
   }
 }
