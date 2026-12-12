@@ -111,7 +111,8 @@ carry the decimals (15 significant digits).
 | `{ "circle": "κ", "center": "T", "compass": ["T", "S"] }` | Radius = distance between two points (a compass opened from T to S). |
 
 Add `"arc": { "around": "H", "sweep": 50 }` to draw only a 50° arc centered on the direction of H,
-like a compass swing. `around` may name a point defined later in the same step.
+like a compass swing. `around` may name a point defined later in the same step. The page draws every circle
+and arc clockwise (house rule): a full circle from the top, an arc clockwise across the direction of `around`.
 
 ### line, segment, ray
 
@@ -147,7 +148,7 @@ The page multiplies every `at`, `radius` and line `x`/`y` by `factor` (exact tex
 ### Optional finale
 
 When the steps reach **Completed**, the figure zooms out to fit, then the compass draws the remaining circles one
-after another: each arc carries on from where it stopped, round to a full circle. The pen turns at a steady pace, and
+after another: each arc carries on clockwise from where it stopped, round to a full circle. The pen turns at a steady pace, and
 the next circle starts when the pen has turned the golden angle (or when it closes, if that is sooner). The overview
 keeps the drawing as it is. With reduced motion the circles appear at once.
 
