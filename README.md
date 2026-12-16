@@ -5,8 +5,9 @@ An interactive page of compass-and-straightedge constructions of the golden angl
 its accuracy, then step through how to draw it until the finished angle appears.
 
 By Giacomo Aureo. Live at https://sacred-geometry.github.io/golden-angle/. Part of
-[Sacred Geometry](https://github.com/Sacred-Geometry), with the sibling page
-[Nine Square](https://sacred-geometry.github.io/nine-square/).
+[Sacred Geometry](https://github.com/Sacred-Geometry), with the sibling pages
+[Nine Square](https://sacred-geometry.github.io/nine-square/) and
+[Phi Checker](https://sacred-geometry.github.io/phi-checker/).
 
 **Notation.** Capital **Φ** = (1 + √5)/2 = 1.618… is the golden ratio; small **φ** = (√5 − 1)/2
 = 0.618… = 1/Φ is its reciprocal. Used this way throughout the site and the code.
