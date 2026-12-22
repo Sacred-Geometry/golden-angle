@@ -118,3 +118,7 @@ GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / root**.
 - Constructions A, B, C and E were found by a computer search in Giacomo Aureo's Sacred Geometry
   project (December 2026). No earlier published source was found for A, B or C. Construction D
   refines Giacomo Aureo's earlier two-circle drawing.
+
+## License
+
+[MIT](LICENSE).
