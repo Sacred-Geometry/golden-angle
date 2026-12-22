@@ -23,7 +23,7 @@ By Giacomo Aureo. Live at https://sacred-geometry.github.io/golden-angle/. Part 
   walkthrough (Back / Next / Completed) on a zoomable grid.
 - **Precision ladder**: every construction's error on one log scale, with the typical limit of
   a careful pencil drawing marked.
-- **Can a construction be exact?**: the published impossibility argument (Freitas 2021),
+- **Can a construction be exact?**: the impossibility argument of a 2021 arXiv paper (Freitas),
   reported as the paper's claim, and step-by-step drawings of three tools that give G exactly in
   principle (Archimedean spiral, quadratrix of Hippias, rolling the circle).
 
@@ -34,8 +34,10 @@ drift from the drawings. Links that leave the page open in a new tab.
 ## Ranking
 
 Constructions are ranked by the size of their error against G = 137.50776405…°, smallest first.
-Errors are from `node tools/validate.mjs` (degrees, double precision).
+Errors are in degrees, in double precision. The table is written by `node tools/validate.mjs --write`,
+and the check fails if it falls behind the data.
 
+<!-- ranking:start -->
 | Rank | Id | Construction | Angle (°) | Error (°) |
 | ---: | --- | --- | ---: | ---: |
 | 1 | L6 | Lattice point (6397, −6983) | 137.5077641212 | +7.1 × 10⁻⁸ |
@@ -52,6 +54,11 @@ Errors are from `node tools/validate.mjs` (degrees, double precision).
 | 12 | D | Two circles, radii 4 and 2 | 137.5087612902 | +1.0 × 10⁻³ |
 | 13 | L4 | Lattice point (120, −131) | 137.5093647399 | +1.6 × 10⁻³ |
 | 14 | L2 | Lattice point (11, −12) | 137.4895529220 | −0.018 |
+| 15 | K | Slope 11√2 / 17 | 137.5390115919 | +0.031 |
+| 16 | J | Slope φ + 3/10 | 137.4470112740 | −0.061 |
+| 17 | L | Slope (√5 + √2) / 4 | 137.6173483717 | +0.11 |
+| 18 | I | The whole-degree angle 138° | 138.0000000000 | +0.49 |
+<!-- ranking:end -->
 
 Under **Earlier drawings** the page lists five older drawings (P1–P5: the two-circle drawing (2023),
 three circles, a pentagram, the Atalanta Fugiens emblem and Hunter Halo’s four circles) and ranks
@@ -113,3 +120,7 @@ GitHub Pages: **Settings → Pages → Deploy from a branch → `main` / root**.
 - Constructions A, B, C and E were found by a computer search in Giacomo Aureo's Sacred Geometry
   project (December 2026). No earlier published source was found for A, B or C. Construction D
   refines Giacomo Aureo's earlier two-circle drawing.
+
+## License
+
+[MIT](LICENSE).

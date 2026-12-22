@@ -869,7 +869,7 @@
           ]
         },
         {
-          "text": "Draw the ray from O through V. The angle from OU is 18° + 120° = 138°, which is {result}: {error} from the golden angle.",
+          "text": "Draw the ray from O through V. The angle from OU is 18° + 120° = 138°: {error} from the golden angle.",
           "draw": [
             {
               "ray": "OV",

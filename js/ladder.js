@@ -1,6 +1,6 @@
 // "Precision ladder": a dot plot of each construction's angle error on a log scale.
 
-import { fmtSci, minus, GOLDEN_ANGLE } from './geometry.js';
+import { fmtSci, fmtArcsec, minus, GOLDEN_ANGLE } from './geometry.js';
 
 const NS = 'http://www.w3.org/2000/svg';
 const el = (name, attrs = {}, parent) => {
@@ -49,7 +49,7 @@ export class Ladder {
     const narrow = width < 560;
     const rowH = 38;
     const top = 78;
-    const left = narrow ? 44 : 230;
+    const left = narrow ? 44 : 254;
     const right = narrow ? 64 : 92;
     const height = top + this.list.length * rowH + 50;
     const errs = this.list.map((c) => Math.abs(c.result.error)).filter((e) => e > 0);
@@ -92,12 +92,12 @@ export class Ladder {
       const cy = top + i * rowH + rowH / 2;
       const err = Math.abs(c.result.error);
       const row = el('g', { class: `row${c.id === this.selected ? ' is-selected' : ''}`, tabindex: 0, role: 'button',
-        'aria-label': `${c.name}: error ${fmtSci(c.result.error)} degrees. Open it with the precision lens.` }, svg);
+        'aria-label': `${c.label} ${narrow ? '' : `${c.name} `}${fmtSci(c.result.error)}° from the golden angle${narrow ? `, ${c.name}` : ''}. Open it with the precision lens.` }, svg);
       el('rect', { x: 0, y: cy - rowH / 2, width, height: rowH, class: 'row-hit' }, row);
       el('path', { d: `M${left} ${cy}H${width - right + 40}`, class: 'guide' }, row);
       const badge = el('text', { x: 8, y: cy + 5, class: 'row-badge' }, row);
-      badge.textContent = c.label;
-      if (!narrow) el('text', { x: 44, y: cy + 5, class: 'row-name' }, row).textContent = c.name;
+      badge.textContent = `${c.label} `; // the space keeps the row’s text and its accessible name alike
+      if (!narrow) el('text', { x: 44, y: cy + 5, class: 'row-name' }, row).textContent = `${c.name} `;
       el('circle', { cx: x(err), cy, r: 6, class: 'dot' }, row);
       el('text', { x: x(err) + 12, y: cy + 5, class: 'row-value' }, row).textContent = `${fmtSci(c.result.error)}°`;
 
@@ -120,7 +120,7 @@ export class Ladder {
     const t = this.tooltip;
     t.innerHTML = `<strong>${c.label} · ${c.name}</strong>
       <span>Angle ${c.result.angle.toFixed(9)}°</span>
-      <span>Error ${fmtSci(c.result.error)}° (${minus((c.result.errorArcsec >= 0 ? '+' : '') + (Math.abs(c.result.errorArcsec) >= 100 ? String(Number(c.result.errorArcsec.toPrecision(2))) : c.result.errorArcsec.toPrecision(2)))}″)</span>
+      <span>Error ${fmtSci(c.result.error)}° (${fmtArcsec(c.result.errorArcsec)})</span>
       <span>Grid ${c.grid ?? '—'}${c.tools ? ` · ${c.tools}` : ''}</span>
       <span class="tip-hint">Click to open it with the precision lens</span>`;
     t.hidden = false;
