@@ -10,7 +10,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
-import { buildConstruction, scaleEntry, alternativeEntries, finaleCircles, exactValue, GOLDEN_ANGLE, fmtSci, minus } from '../js/geometry.js';
+import { buildConstruction, scaleEntry, alternativeEntries, finaleCircles, exactValue, GOLDEN_ANGLE, fmtSci, fmtArcsec } from '../js/geometry.js';
 import { DRAWINGS } from '../js/exact-drawings.js';
 import { stages } from '../js/staged.js';
 import { bisectionRow } from '../js/bisection.js';
@@ -134,7 +134,7 @@ if (!quiet && built.length) {
       name: c.name,
       angle: c.result.angle.toFixed(10),
       'error (°)': fmtSci(c.result.error),
-      'error (″)': c.result.errorArcsec.toPrecision(2),
+      'error (″)': fmtArcsec(c.result.errorArcsec),
       steps: c.steps.length,
       lens: c.lensLevel === null ? '—' : `×10^${c.lensLevel}`,
     }));
@@ -228,7 +228,7 @@ try {
   const rows = groups.map((g) => {
     const list = built.filter((c) => (c.group || '') === g).sort(byError);
     const head = g ? `            <tr class="group-row"><th colspan="7" scope="rowgroup">${esc(g)}</th></tr>\n` : '';
-    return head + list.map((c, i) => `            <tr><td>${i + 1}</td><td>${esc(c.label)} · ${esc(c.name)}</td><td>${esc(c.tools ?? '—')}</td><td class="num">${c.result.angle.toFixed(6)}°</td><td class="num">${fmtSci(c.result.error)}°</td><td class="num">${minus(c.result.errorArcsec.toPrecision(2))}″</td><td class="num">${esc(c.grid ?? '—')}</td></tr>`).join('\n');
+    return head + list.map((c, i) => `            <tr><td>${i + 1}</td><td>${esc(c.label)} · ${esc(c.name)}</td><td>${esc(c.tools ?? '—')}</td><td class="num">${c.result.angle.toFixed(6)}°</td><td class="num">${fmtSci(c.result.error)}°</td><td class="num">${fmtArcsec(c.result.errorArcsec)}</td><td class="num">${esc(c.grid ?? '—')}</td></tr>`).join('\n');
   }).join('\n');
   const html = `<!-- static-top:start -->
         <div class="table-scroll"><table>
@@ -251,6 +251,26 @@ ${rows}
   }
 } catch (err) {
   problems.push(`static table: ${err.message}`);
+}
+
+// README ranking table: generated from the data in the same way, so it cannot fall behind.
+try {
+  const start = '<!-- ranking:start -->', end = '<!-- ranking:end -->';
+  const readme = await readFile(join(root, 'README.md'), 'utf8');
+  const a = readme.indexOf(start), b = readme.indexOf(end);
+  if (a < 0 || b < 0) problems.push('README.md: the ranking markers are missing.');
+  else {
+    const rows = built.filter((c) => !c.group).sort((x, y) => Math.abs(x.result.error) - Math.abs(y.result.error))
+      .map((c, i) => `| ${i + 1} | ${c.label} | ${c.name} | ${c.result.angle.toFixed(10)} | ${fmtSci(c.result.error)} |`);
+    const table = ['| Rank | Id | Construction | Angle (°) | Error (°) |', '| ---: | --- | --- | ---: | ---: |', ...rows].join('\n');
+    const next = `${readme.slice(0, a)}${start}\n${table}\n${readme.slice(b)}`;
+    if (next !== readme) {
+      if (process.argv.includes('--write')) { await writeFile(join(root, 'README.md'), next); console.log('README.md: ranking updated.'); }
+      else problems.push('README.md: the ranking table is out of date. Run: node tools/validate.mjs --write');
+    }
+  }
+} catch (err) {
+  problems.push(`README ranking: ${err.message}`);
 }
 
 if (problems.length) {

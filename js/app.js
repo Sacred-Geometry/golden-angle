@@ -1,7 +1,7 @@
 // Page controller: loads data/constructions.json, builds the picker, the
 // figure, the info panel with its step player, and the precision ladder.
 
-import { buildConstruction, scaleEntry, alternativeEntries, GOLDEN_ANGLE, fmtSci, fmtAccuracy, fmtDistance, minus } from './geometry.js';
+import { buildConstruction, scaleEntry, alternativeEntries, GOLDEN_ANGLE, fmtSci, fmtArcsec, fmtAccuracy, fmtDistance } from './geometry.js';
 import { Figure } from './figure.js';
 import { Ladder } from './ladder.js';
 import { Lens } from './lens.js';
@@ -171,7 +171,7 @@ function renderTable() {
       <td><a href="#${esc(c.id)}">${esc(c.label)} · ${esc(c.name)}</a></td>
       <td class="num">${c.result.angle.toFixed(9)}°</td>
       <td class="num">${fmtSci(c.result.error)}°</td>
-      <td class="num">${arcsec(c.result.errorArcsec)}</td>
+      <td class="num">${fmtArcsec(c.result.errorArcsec)}</td>
       <td class="num">${fmtAccuracy(c.result.error)}</td>
       <td class="num">${esc(c.grid ?? '—')}</td>
     </tr>`;
@@ -209,8 +209,6 @@ function showLens() {
 
 // ---------- panel ----------
 
-// Two significant figures, never in e-notation (toPrecision(2) writes 210 as 2.1e+2).
-const arcsec = (v) => `${minus((v >= 0 ? '+' : '') + (Math.abs(v) < 0.01 ? v.toPrecision(1) : Math.abs(v) >= 100 ? String(Number(v.toPrecision(2))) : v.toPrecision(2)))}″`;
 
 function tier(err) {
   const e = Math.abs(err);
@@ -285,7 +283,7 @@ function showOverview(animate) {
     <dl class="stats">
       <div><dt>Angle drawn</dt><dd class="num">${r.angle.toFixed(7)}°</dd></div>
       <div><dt>Accuracy</dt><dd class="num">${fmtAccuracy(r.error)}</dd></div>
-      <div><dt>Error</dt><dd class="num">${fmtSci(r.error)}° <span class="muted">${arcsec(r.errorArcsec)}</span></dd></div>
+      <div><dt>Error</dt><dd class="num">${fmtSci(r.error)}° <span class="muted">${fmtArcsec(r.errorArcsec)}</span></dd></div>
       <div><dt>1 mm off after</dt><dd class="num">${fmtDistance(r.oneMillimetreAt)}</dd></div>
       <div><dt>Grid</dt><dd>${esc(c.grid ?? '—')} units</dd></div>
       ${c.tools ? `<div><dt>Uses</dt><dd>${esc(c.tools)}</dd></div>` : ''}
@@ -420,7 +418,7 @@ function goStep(i, { auto = false, quiet = false } = {}) {
       <p class="completed" aria-live="polite"><span class="check" aria-hidden="true">✓</span> Completed</p>
       <p class="big-angle num">${r.angle.toFixed(7)}°</p>
       <p class="compare">Golden angle <span class="num">${GOLDEN_ANGLE.toFixed(7)}°</span><br>
-        Error <span class="num">${fmtSci(r.error)}°</span> <span class="muted">(${arcsec(r.errorArcsec)})</span></p>
+        Error <span class="num">${fmtSci(r.error)}°</span> <span class="muted">(${fmtArcsec(r.errorArcsec)})</span></p>
       <div class="dots">${dots}</div>
       <div class="step-nav">
         <button type="button" class="secondary" id="back"><span aria-hidden="true">←</span> Back</button>
@@ -510,7 +508,7 @@ function buildPrintSheet() {
     <dl>
       <div><dt>Angle drawn</dt><dd class="num">${r.angle.toFixed(7)}°</dd></div>
       <div><dt>Golden angle</dt><dd class="num">${GOLDEN_ANGLE.toFixed(7)}°</dd></div>
-      <div><dt>Error</dt><dd class="num">${fmtSci(r.error)}° (${arcsec(r.errorArcsec)})</dd></div>
+      <div><dt>Error</dt><dd class="num">${fmtSci(r.error)}° (${fmtArcsec(r.errorArcsec)})</dd></div>
       <div><dt>Accuracy</dt><dd class="num">${fmtAccuracy(r.error)}</dd></div>
       <div><dt>1 mm off after</dt><dd class="num">${fmtDistance(r.oneMillimetreAt)}</dd></div>
       <div><dt>Grid</dt><dd>${esc(c.grid ?? '—')} units</dd></div>
