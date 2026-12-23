@@ -1,3 +1,5 @@
+<img src="favicon.svg" width="72" height="72" alt="">
+
 # The Golden Angle
 
 An interactive page of compass-and-straightedge constructions of the golden angle,
