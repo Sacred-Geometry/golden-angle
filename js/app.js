@@ -516,7 +516,7 @@ function buildPrintSheet() {
     <h2>Steps</h2>
     <ol>${c.steps.map((st) => `<li>${esc(st.caption)}</li>`).join('')}</ol>
     ${c.tools ? `<p><strong>Uses:</strong> ${esc(c.tools)}</p>` : ''}
-    <p class="ps-foot">${esc(c.credit)}<br>Golden Angle by Giacomo Aureo · ${esc(location.origin + location.pathname)}#${encodeURIComponent(state.current.id)}</p>`;
+    <p class="ps-foot">${esc(c.credit)}<br>Golden Angle by Giacomo Aureo · Made with AI · ${esc(location.origin + location.pathname)}#${encodeURIComponent(state.current.id)}</p>`;
 }
 
 // Ctrl+P and the browser's own Print menu use the same sheet.
